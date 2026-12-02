@@ -1,4 +1,4 @@
-/* touched.page aecf16a blue-glass Light & Dark tokens */
+/* touched.page Porcelain Light & Pure Carbon Gallery Dark tokens */
 :root {
   --vp-font-family-base: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "PingFang SC", "PingFang TC", "Hiragino Sans", "Pretendard", "Noto Sans SC", "Noto Sans TC", "Noto Sans JP", "Noto Sans KR", "Microsoft YaHei", sans-serif;
   --vp-font-family-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
@@ -44,41 +44,41 @@
 }
 
 .dark {
-  /* Dark palette matching touched.page :root */
-  --vp-c-bg: #0B0E14;
-  --vp-c-bg-alt: #0E131D;
-  --vp-c-bg-elv: rgba(18, 24, 36, 0.94);
-  --vp-c-bg-soft: #121824;
+  /* Dark palette matching touched.page Pure Carbon Gallery (:root) */
+  --vp-c-bg: #09090B;
+  --vp-c-bg-alt: #0E0E12;
+  --vp-c-bg-elv: rgba(20, 20, 25, 0.92);
+  --vp-c-bg-soft: #131317;
 
-  --vp-c-text-1: #F1F5F9;
-  --vp-c-text-2: #94A3B8;
-  --vp-c-text-3: #94A3B8;
+  --vp-c-text-1: #F4F4F5;
+  --vp-c-text-2: #A1A1AA;
+  --vp-c-text-3: #787882;
 
   --vp-c-brand-1: #60A5FA;
   --vp-c-brand-2: #93C5FD;
   --vp-c-brand-3: #3B82F6;
-  --vp-c-brand-soft: rgba(59, 130, 246, 0.16);
+  --vp-c-brand-soft: rgba(96, 165, 250, 0.12);
 
   --vp-code-color: #93C5FD;
-  --vp-code-bg: rgba(59, 130, 246, 0.14);
+  --vp-code-bg: rgba(96, 165, 250, 0.12);
 
-  --vp-c-border: rgba(255, 255, 255, 0.10);
+  --vp-c-border: rgba(255, 255, 255, 0.085);
   --vp-c-divider: rgba(255, 255, 255, 0.08);
   --vp-c-gutter: rgba(255, 255, 255, 0.06);
 
-  --vp-home-hero-name-background: linear-gradient(125deg, #F8FAFC 0%, #93C5FD 58%, #60A5FA 100%);
+  --vp-home-hero-name-background: linear-gradient(125deg, #F4F4F5 0%, #93C5FD 58%, #60A5FA 100%);
 
-  --tp-doc-card-bg: rgba(18, 24, 36, 0.76);
-  --tp-doc-card-border: rgba(255, 255, 255, 0.09);
-  --tp-doc-card-border-hover: rgba(96, 165, 250, 0.42);
-  --tp-doc-shadow: 0 22px 48px -14px rgba(0, 0, 0, 0.65), 0 4px 18px rgba(59, 130, 246, 0.12);
-  --tp-doc-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(18, 24, 36, 0.72) 55%, rgba(59, 130, 246, 0.12) 100%);
-  --tp-doc-pill-bg: rgba(18, 24, 36, 0.76);
-  --tp-doc-pill-active-bg: #2563EB;
+  --tp-doc-card-bg: linear-gradient(180deg, #17171C 0%, #121216 100%);
+  --tp-doc-card-border: rgba(255, 255, 255, 0.085);
+  --tp-doc-card-border-hover: rgba(96, 165, 250, 0.36);
+  --tp-doc-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.075), 0 16px 40px rgba(0, 0, 0, 0.56);
+  --tp-doc-glass: linear-gradient(180deg, #17171C 0%, #121216 100%);
+  --tp-doc-pill-bg: #1A1A20;
+  --tp-doc-pill-active-bg: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
   --tp-doc-pill-active-ink: #FFFFFF;
   --tp-doc-frame-bezel: rgba(255, 255, 255, 0.12);
-  --tp-doc-frame-bar: rgba(15, 21, 32, 0.94);
-  --tp-doc-stage-bg: rgba(13, 18, 28, 0.76);
+  --tp-doc-frame-bar: rgba(20, 20, 25, 0.94);
+  --tp-doc-stage-bg: #0E0E12;
   --tp-badge-ok-ink: #6EE7B7;
   --tp-badge-err-ink: #FDA4AF;
 }
@@ -254,7 +254,7 @@ html {
 }
 
 .dark .VPHome::before {
-  background: radial-gradient(64% 85% at 50% 0%, rgba(59, 130, 246, 0.18) 0%, rgba(59, 130, 246, 0.04) 52%, transparent 100%);
+  background: radial-gradient(64% 85% at 50% 0%, rgba(255, 255, 255, 0.04) 0%, rgba(96, 165, 250, 0.03) 48%, transparent 100%);
 }
 
 .VPHome .VPHero {
@@ -373,6 +373,10 @@ html {
   transition: border-color 0.18s ease, transform 0.18s ease;
 }
 
+.dark .tp-pillar-card {
+  box-shadow: var(--tp-doc-shadow);
+}
+
 .tp-pillar-card:hover {
   border-color: var(--tp-doc-card-border-hover);
   transform: translateY(-1px);
@@ -470,7 +474,7 @@ html {
   position: fixed;
   inset: 0;
   z-index: 1200;
-  background: rgba(8, 12, 20, 0.86);
+  background: rgba(9, 9, 11, 0.88);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   display: flex;
@@ -488,7 +492,7 @@ html {
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 12px;
-  color: #F1F5F9;
+  color: #F4F4F5;
 }
 
 .tp-lightbox-title {
@@ -506,9 +510,9 @@ html {
   width: 36px;
   height: 36px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(18, 24, 36, 0.82);
-  color: #F8FAFC;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(20, 20, 25, 0.86);
+  color: #F4F4F5;
   cursor: pointer;
   flex-shrink: 0;
   transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -524,9 +528,9 @@ html {
   max-height: calc(100vh - 96px);
   overflow: auto;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.68);
-  background: #0B0E14;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.075), 0 28px 64px rgba(0, 0, 0, 0.72);
+  background: #09090B;
 }
 
 .tp-lightbox-img {

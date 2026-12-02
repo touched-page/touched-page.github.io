@@ -318,7 +318,7 @@ onBeforeUnmount(() => {
 .tp-chrome-spacer { width: 34px; flex-shrink: 0; }
 .tp-showcase-zoom-btn { position: relative; flex: 1; min-height: 0; width: 100%; padding: 0; margin: 0; border: none; background: transparent; cursor: zoom-in; display: block; overflow: hidden; }
 .tp-showcase-img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-.tp-zoom-badge { position: absolute; right: 10px; bottom: 10px; width: 30px; height: 30px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: rgba(15, 23, 42, 0.72); color: #F8FAFC; border: 1px solid rgba(255, 255, 255, 0.2); backdrop-filter: blur(6px); opacity: 0.82; transition: opacity 0.16s ease, transform 0.16s ease; }
+.tp-zoom-badge { position: absolute; right: 10px; bottom: 10px; width: 30px; height: 30px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; background: rgba(9, 9, 11, 0.78); color: #F4F4F5; border: 1px solid rgba(255, 255, 255, 0.18); backdrop-filter: blur(6px); opacity: 0.82; transition: opacity 0.16s ease, transform 0.16s ease; }
 .tp-showcase-zoom-btn:hover .tp-zoom-badge, .tp-showcase-zoom-btn:focus-visible .tp-zoom-badge { opacity: 1; transform: scale(1.06); }
 .tp-showcase-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; margin-top: 14px; }
 .tp-showcase-caption { margin: 0 !important; font-size: 0.92rem; line-height: 1.62; color: var(--vp-c-text-2); max-width: 760px; }
