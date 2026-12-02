@@ -1,4 +1,15 @@
 import type { Diagnostic } from './protocol-validator';
+import {
+  BADGE_ALLOWED_KEYS,
+  BADGE_HEX_RE,
+  BADGE_ICON_KEYS,
+  BADGE_ICON_SET,
+  BADGE_LABEL_RE,
+  type BadgeIconKey,
+  type ValidatedRuleBadge,
+} from './badge-preview';
+
+export { BADGE_ICON_KEYS, type BadgeIconKey, type ValidatedRuleBadge };
 
 const RULE_PROTOCOL = 'touched.page/site-rules/v1';
 const MAX_PACK_BYTES = 512 * 1024;
@@ -129,6 +140,7 @@ export interface ValidatedRule {
   category: string;
   subtype?: string;
   canonicalUrlTemplate?: string;
+  badge?: ValidatedRuleBadge;
   externalId: { from: string; pattern?: string; group?: number; param?: string };
 }
 
@@ -221,6 +233,48 @@ export function validateRulePack(rawText: string, locale: 'en' | 'zh'): RulePack
       if (r.canonicalUrlTemplate !== undefined && !/^https?:\/\//.test(String(r.canonicalUrlTemplate))) {
         diagnostics.push({ level: 'error', path: `${p}.canonicalUrlTemplate`, message: isZh ? 'canonicalUrlTemplate 必须以 http(s):// 开头' : 'canonicalUrlTemplate must start with http(s)://' });
       }
+      let validatedBadge: ValidatedRuleBadge | undefined;
+      if (r.badge !== undefined) {
+        if (!r.badge || typeof r.badge !== 'object' || Array.isArray(r.badge)) {
+          diagnostics.push({ level: 'error', path: `${p}.badge`, message: isZh ? 'badge 必须是声明式对象 { label, bg, fg, icon? }' : 'badge must be a declarative object { label, bg, fg, icon? }' });
+          ruleOk = false;
+        } else {
+          const b = r.badge as Record<string, unknown>;
+          let badgeOk = true;
+          for (const key of Object.keys(b)) {
+            if (!BADGE_ALLOWED_KEYS.has(key)) {
+              diagnostics.push({ level: 'error', path: `${p}.badge.${key}`, message: isZh ? `不允许的 badge 字段 "${key}"（严禁注入自定义 SVG/HTML/URL）` : `Unknown badge field "${key}" (raw SVG/HTML/URL fields are forbidden)` });
+              badgeOk = false;
+            }
+          }
+          if (typeof b.label !== 'string' || !BADGE_LABEL_RE.test(b.label)) {
+            diagnostics.push({ level: 'error', path: `${p}.badge.label`, message: isZh ? 'badge.label 必须为 1–3 位 ASCII 字符（A-Z, a-z, 0-9, ., +）' : 'badge.label must be 1-3 ASCII chars (A-Z, a-z, 0-9, ., +)' });
+            badgeOk = false;
+          }
+          if (typeof b.bg !== 'string' || !BADGE_HEX_RE.test(b.bg)) {
+            diagnostics.push({ level: 'error', path: `${p}.badge.bg`, message: isZh ? 'badge.bg 必须为 6 位十六进制颜色（如 #132E53）' : 'badge.bg must be a 6-digit hex color (e.g. #132E53)' });
+            badgeOk = false;
+          }
+          if (typeof b.fg !== 'string' || !BADGE_HEX_RE.test(b.fg)) {
+            diagnostics.push({ level: 'error', path: `${p}.badge.fg`, message: isZh ? 'badge.fg 必须为 6 位十六进制颜色（如 #FFFFFF）' : 'badge.fg must be a 6-digit hex color (e.g. #FFFFFF)' });
+            badgeOk = false;
+          }
+          if (b.icon !== undefined && (typeof b.icon !== 'string' || !BADGE_ICON_SET.has(b.icon))) {
+            diagnostics.push({ level: 'error', path: `${p}.badge.icon`, message: isZh ? `badge.icon 必须来自 17 个白名单内置图标键（如 steam / bangumi / book / globe）` : `badge.icon must be one of the 17 allowlisted icon keys (e.g. steam, bangumi, book, globe)` });
+            badgeOk = false;
+          }
+          if (badgeOk) {
+            validatedBadge = {
+              label: b.label as string,
+              bg: b.bg as string,
+              fg: b.fg as string,
+              ...(typeof b.icon === 'string' ? { icon: b.icon as BadgeIconKey } : {}),
+            };
+          } else {
+            ruleOk = false;
+          }
+        }
+      }
       const ext = r.externalId && typeof r.externalId === 'object' ? (r.externalId as Record<string, unknown>) : null;
       if (!ext || typeof ext.from !== 'string' || !VALID_EXTERNAL_ID_FROM.has(ext.from)) {
         diagnostics.push({ level: 'error', path: `${p}.externalId.from`, message: isZh ? 'externalId.from 必须为 path / query / selector / meta' : 'externalId.from must be path / query / selector / meta' });
@@ -265,6 +319,7 @@ export function validateRulePack(rawText: string, locale: 'en' | 'zh'): RulePack
           category: String(r.category),
           subtype: typeof r.subtype === 'string' ? r.subtype : undefined,
           canonicalUrlTemplate: typeof r.canonicalUrlTemplate === 'string' ? r.canonicalUrlTemplate : undefined,
+          badge: validatedBadge,
           externalId: {
             from: String(ext.from),
             pattern: typeof ext.pattern === 'string' ? ext.pattern : undefined,
@@ -299,6 +354,7 @@ export interface UrlMatchResult {
   externalId?: string;
   category?: string;
   canonicalUrl?: string;
+  badge?: ValidatedRuleBadge;
   reason?: string;
 }
 
@@ -352,6 +408,7 @@ export function testUrlAgainstRules(sampleUrl: string, rules: ValidatedRule[], l
       sourceKey: externalId && !externalId.startsWith('(') ? `${rule.namespace}:${externalId}` : `${rule.namespace}:<dom-id>`,
       category: rule.subtype ? `${mappedCategory} · ${rule.subtype}` : mappedCategory,
       canonicalUrl,
+      badge: rule.badge,
     };
   }
   return {

@@ -2,11 +2,11 @@ export const PROTOCOL_PRESETS = {
   valid: JSON.stringify(
     {
       protocol: 'touched.page/v1',
-      generatedAt: '2026-12-01T14:20:00.000Z',
+      generatedAt: '2026-12-02T14:20:00.000Z',
       profile: {
         handle: 'lin',
         displayName: '林深 · Lin',
-        bio: 'Games, anime, books, and late-night records.',
+        bio: 'CRPGs, old anime, sci-fi paperbacks, and records.',
         spaceUrl: 'https://library.lin.example',
         touchedJsonUrl: 'https://library.lin.example/touched.json',
         tierLabels: { '5': '夯', '4': '顶级', '3': '人上人', '2': 'NPC', '1': '拉完了' },
@@ -17,8 +17,8 @@ export const PROTOCOL_PRESETS = {
           rating: 5,
           tierLabel: '夯',
           statusText: '二周目通关',
-          note: '真正打动我的从来不是破案，而是你在废墟里如何重新捡起自己。',
-          updatedAt: '2026-11-30T10:30:00.000Z',
+          note: '开局摘领带死了两次，对话树写得真绝，冰面上看到竹节虫那段直接坐直了。',
+          updatedAt: '2026-12-01T10:30:00.000Z',
           work: {
             publicId: 'k7m4p9x2',
             title: '极乐迪斯科 / Disco Elysium',
@@ -33,7 +33,7 @@ export const PROTOCOL_PRESETS = {
           rating: 3,
           tierLabel: '人上人',
           statusText: '一周目通路线',
-          note: '三十年系列收官作，把庞大的角色群像与策略调度塞进同一套系统。',
+          note: '系列三十年收官真没糊弄人，策略深度放到今天还是独一档。',
           contentWarning: 'nsfw',
           updatedAt: '2026-11-22T09:00:00.000Z',
           work: {
@@ -48,12 +48,12 @@ export const PROTOCOL_PRESETS = {
       ],
       posts: [
         {
-          id: 'post-revachol',
-          slug: 'revachol-in-rain',
-          title: '雨停之前，再走一次瑞瓦肖',
-          summary: '有些游戏不是为了赢，而是为了学会和破碎的自己相处。',
-          url: 'https://library.lin.example/articles/revachol-in-rain',
-          publishedAt: '2026-11-29T08:00:00.000Z',
+          id: 'post-disco-inland',
+          slug: 'disco-inland-empire-run',
+          title: '二周目《极乐迪斯科》：为什么内陆帝国线最值得走',
+          summary: '一周目靠逻辑和视觉计算硬推主线，二周目拉满内陆帝国和感同身受，整个马丁内斯的对话走向完全变了样。',
+          url: 'https://library.lin.example/articles/disco-inland-empire-run',
+          publishedAt: '2026-11-30T08:00:00.000Z',
           workSources: [{ workPublicId: 'k7m4p9x2', namespace: 'steam', externalId: '632470', canonicalUrl: 'https://store.steampowered.com/app/632470/' }],
         },
       ],
@@ -64,7 +64,7 @@ export const PROTOCOL_PRESETS = {
   minimal: JSON.stringify(
     {
       protocol: 'touched.page/v1',
-      generatedAt: '2026-12-01T00:00:00.000Z',
+      generatedAt: '2026-12-02T00:00:00.000Z',
       profile: {
         handle: 'static-reader',
         displayName: 'Static Blog Reader',
@@ -77,7 +77,7 @@ export const PROTOCOL_PRESETS = {
           rating: 5,
           tierLabel: 'S',
           statusText: 'Finished',
-          note: 'A solar system that runs on curiosity alone.',
+          note: 'Go in completely blind. Flying into Dark Bramble for the first time with zero spoilers is unforgettable.',
           updatedAt: '2026-11-28T12:00:00.000Z',
           work: {
             title: 'Outer Wilds',
@@ -133,8 +133,8 @@ export const RULE_PRESETS = {
         protocol: 'touched.page/site-rules/v1',
         id: 'steam-bangumi-sample',
         name: 'Steam & Bangumi Sample Pack',
-        description: 'Sample declarative capture rules for Steam apps and Bangumi subjects.',
-        version: '1.0.0',
+        description: 'Sample declarative capture rules with v1.2.0 circular badges.',
+        version: '1.2.0',
         author: 'your-github-handle',
         rules: [
           {
@@ -145,6 +145,7 @@ export const RULE_PRESETS = {
             pathPattern: '^/app/(\\d+)(?:/|$)',
             category: 'game',
             subtype: 'pc',
+            badge: { label: 'ST', bg: '#132E53', fg: '#FFFFFF', icon: 'steam' },
             externalId: { from: 'path', pattern: '^/app/(\\d+)(?:/|$)', group: 1 },
             canonicalUrlTemplate: 'https://store.steampowered.com/app/{id}/',
             extract: {
@@ -160,6 +161,7 @@ export const RULE_PRESETS = {
             pathPattern: '^/subject/(\\d+)(?:/|$)',
             category: 'video',
             subtype: 'anime',
+            badge: { label: 'BG', bg: '#F09199', fg: '#FFFFFF', icon: 'bangumi' },
             externalId: { from: 'path', pattern: '^/subject/(\\d+)(?:/|$)', group: 1 },
             canonicalUrlTemplate: 'https://bgm.tv/subject/{id}',
             extract: {
@@ -181,8 +183,8 @@ export const RULE_PRESETS = {
         protocol: 'touched.page/site-rules/v1',
         id: 'indie-books-pack',
         name: 'Indie Books Catalog',
-        description: 'Minimal starter rule pack for an independent book catalog.',
-        version: '1.0.0',
+        description: 'Minimal starter rule pack with custom circular monogram badge.',
+        version: '1.2.0',
         author: 'your-github-handle',
         rules: [
           {
@@ -193,6 +195,7 @@ export const RULE_PRESETS = {
             pathPattern: '^/work/([a-z0-9-]+)(?:/|$)',
             category: 'book',
             subtype: 'novel',
+            badge: { label: 'IB', bg: '#1D4ED8', fg: '#FFFFFF', icon: 'book' },
             externalId: { from: 'path', pattern: '^/work/([a-z0-9-]+)(?:/|$)', group: 1 },
             canonicalUrlTemplate: 'https://books.example.org/work/{id}',
             extract: {
@@ -214,16 +217,23 @@ export const RULE_PRESETS = {
       {
         protocol: 'touched.page/site-rules/v1',
         id: 'unsafe-demo',
-        name: 'Unsafe Rule Demo',
-        version: '1.0.0',
+        name: 'Unsafe Rule & Badge Demo',
+        version: '1.2.0',
         rules: [
           {
-            id: 'redos-and-wildcard',
+            id: 'redos-and-bad-badge',
             name: 'Unsafe Pattern',
             namespace: 'demo',
             hosts: ['*'],
             pathPattern: '^/work/(a+)+$',
             category: 'book',
+            badge: {
+              label: '<svg>',
+              bg: 'red',
+              fg: '#FFF',
+              icon: 'https://evil.example/icon.svg',
+              rawSvg: '<svg onload="alert(1)"/>',
+            },
             externalId: { from: 'path', pattern: '^/work/(a+)+$', group: 1 },
             extract: {
               title: [{ selector: '<script>alert(1)</script>' }, { jsonLdPath: '__proto__.polluted' }],

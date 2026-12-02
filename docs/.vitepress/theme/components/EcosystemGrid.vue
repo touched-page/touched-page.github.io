@@ -11,7 +11,7 @@ const items = computed(() => {
       {
         name: 'touched-node',
         badge: 'MIT · Docker / PGlite',
-        desc: '单人自建个人媒体库与博客节点。内置嵌入式 PGlite（零外置数据库），完整支持扩展收录、五档排榜、全量备份，以及可选的云端桥接与节点直连。',
+        desc: '单人自建个人媒体库与博客节点。内置嵌入式 PGlite（零外置数据库），完整支持扩展收录、五档排榜、分享主题页、原生 /mcp 端点、全量备份，以及可选的云端桥接与节点直连。',
         href: 'https://github.com/touched-page/touched-node',
         docHref: '/zh/guide/self-hosting',
         docLabel: '部署文档',
@@ -29,7 +29,7 @@ const items = computed(() => {
       {
         name: 'extension',
         badge: 'MIT · Manifest V3',
-        desc: '桌面浏览器一键收录扩展，内置 12 站点官方规则包、多平台来源合并、快捷打分写评与本地/云端节点切换。',
+        desc: '桌面浏览器一键收录扩展，内置 12 站点官方规则包（v1.2.0 含声明式圆形平台徽标）、多平台来源合并、快捷打分写评与本地/云端节点切换。',
         href: 'https://github.com/touched-page/extension',
         docHref: '/zh/guide/extension',
         docLabel: '扩展说明',
@@ -38,7 +38,7 @@ const items = computed(() => {
       {
         name: 'extension-store',
         badge: 'MIT · 声明式 JSON',
-        desc: '社区站点规则商店注册表。零远程 JavaScript，只靠一份声明式 JSON 就能为任意书籍、影视、游戏或音乐网站提交 10 行 PR 支持一键收录。',
+        desc: '社区站点规则商店注册表。零远程 JavaScript，只靠一份声明式 JSON 与安全 badge 徽标就能为任意书影音游站点提交 10 行 PR 支持一键收录。',
         href: 'https://github.com/touched-page/extension-store',
         docHref: '/zh/guide/extension#提交你的站点规则',
         docLabel: '提交规则 PR',
@@ -54,14 +54,24 @@ const items = computed(() => {
         icon: 'phone',
       },
       {
+        name: 'mcp',
+        badge: 'MIT · Streamable HTTP + stdio',
+        desc: '官方 Model Context Protocol 服务端，提供 12 个只读与安全写入工具，免安装远程 /mcp 或本地 npx 直连 Claude Desktop、Cursor、OpenCode 与 OpenChamber。',
+        href: 'https://github.com/touched-page/mcp',
+        docHref: '/zh/guide/mcp',
+        docLabel: 'MCP 指南',
+        icon: 'mcp',
+      },
+      {
         name: 'touched.json v1',
         badge: '开放协议 · CORS 直连',
-        desc: '静态文件就能跑的公开数据与跨节点订阅协议。含 NIP-36 NSFW 分级、OPML 2.0、全量备份导入与 30 行上手模板，兼容任意后端。',
+        desc: '静态文件就能跑的公开数据与跨节点订阅协议。含 NIP-36 NSFW 分级、OPML 2.0、全量备份导入与 30 行上手模板，把上面 6 个开源仓库和任意个人博客串成一张网。',
         href: '/zh/guide/protocol',
         docHref: '/zh/guide/protocol',
         docLabel: '阅读协议',
         icon: 'braces',
         internal: true,
+        wide: true,
       },
     ];
   }
@@ -69,7 +79,7 @@ const items = computed(() => {
     {
       name: 'touched-node',
       badge: 'MIT · Docker / PGlite',
-      desc: 'Single-user Personal Media Library, blog, and open protocol node. Ships with embedded PGlite (optional PostgreSQL), full backup/restore, optional Cloud Bridge, and Direct Node Pull.',
+      desc: 'Single-user Personal Media Library, blog, and open protocol node with embedded PGlite (or PostgreSQL), shareable /t/:id topics, built-in /mcp endpoint, full backup/restore, optional Cloud Bridge, and Direct Node Pull.',
       href: 'https://github.com/touched-page/touched-node',
       docHref: '/guide/self-hosting',
       docLabel: 'Self-Hosting Guide',
@@ -87,7 +97,7 @@ const items = computed(() => {
     {
       name: 'extension',
       badge: 'MIT · Manifest V3',
-      desc: 'One-click desktop browser capture with 12-site starter rules, multi-source work linking, instant rating & reviews, and custom node switching.',
+      desc: 'One-click desktop browser capture with 12-site starter rules (v1.2.0 with declarative circular source badges), multi-source linking, instant reviews, and custom node switching.',
       href: 'https://github.com/touched-page/extension',
       docHref: '/guide/extension',
       docLabel: 'Extension Guide',
@@ -96,7 +106,7 @@ const items = computed(() => {
     {
       name: 'extension-store',
       badge: 'MIT · Declarative JSON',
-      desc: 'Community site-rules registry with zero remote JavaScript. Add one-click capture support for any media site in a 10-line declarative JSON PR.',
+      desc: 'Community site-rules registry with zero remote JavaScript. Add one-click capture support and safe circular badges for any media site in a 10-line declarative JSON PR.',
       href: 'https://github.com/touched-page/extension-store',
       docHref: '/guide/extension#submit-a-site-rule-pr',
       docLabel: 'Submit a Rule PR',
@@ -112,14 +122,24 @@ const items = computed(() => {
       icon: 'phone',
     },
     {
+      name: 'mcp',
+      badge: 'MIT · Streamable HTTP + stdio',
+      desc: 'Official Model Context Protocol server exposing 12 curated safe tools over remote /mcp or local npx stdio for Claude Desktop, Cursor, OpenCode, and OpenChamber.',
+      href: 'https://github.com/touched-page/mcp',
+      docHref: '/guide/mcp',
+      docLabel: 'MCP Guide',
+      icon: 'mcp',
+    },
+    {
       name: 'touched.json v1',
       badge: 'Open Protocol · CORS',
-      desc: 'Static-friendly public profile, review, and post protocol with NIP-36 NSFW warnings, browser Direct Node Pull, OPML 2.0, and 30-line starter implementations.',
+      desc: 'Static-friendly public profile, review, and post protocol with NIP-36 NSFW warnings, browser Direct Node Pull, OPML 2.0, and 30-line starter implementations unifying all six repositories and any external blog.',
       href: '/guide/protocol',
       docHref: '/guide/protocol',
       docLabel: 'Read Spec',
       icon: 'braces',
       internal: true,
+      wide: true,
     },
   ];
 });
@@ -127,7 +147,7 @@ const items = computed(() => {
 
 <template>
   <div class="tp-eco-grid">
-    <article v-for="item in items" :key="item.name" class="tp-eco-card">
+    <article v-for="item in items" :key="item.name" class="tp-eco-card" :class="{ 'is-wide': item.wide }">
       <div class="tp-eco-top">
         <div class="tp-eco-title-row">
           <span class="tp-eco-icon" aria-hidden="true">
@@ -136,6 +156,7 @@ const items = computed(() => {
             <svg v-else-if="item.icon === 'puzzle'" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
             <svg v-else-if="item.icon === 'store'" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
             <svg v-else-if="item.icon === 'phone'" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <svg v-else-if="item.icon === 'mcp'" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
             <svg v-else width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg>
           </span>
           <h3>{{ item.name }}</h3>
@@ -176,6 +197,10 @@ const items = computed(() => {
   transition: border-color 0.18s ease, transform 0.18s ease;
 }
 
+.tp-eco-card.is-wide {
+  grid-column: 1 / -1;
+}
+
 .tp-eco-card:hover {
   border-color: var(--tp-doc-card-border-hover);
   transform: translateY(-2px);
@@ -186,6 +211,13 @@ const items = computed(() => {
   flex-direction: column;
   gap: 8px;
   margin-bottom: 10px;
+}
+
+.tp-eco-card.is-wide .tp-eco-top {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .tp-eco-title-row {
@@ -264,6 +296,10 @@ const items = computed(() => {
 @media (max-width: 640px) {
   .tp-eco-grid {
     grid-template-columns: 1fr;
+  }
+  .tp-eco-card.is-wide .tp-eco-top {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
 </style>

@@ -18,7 +18,7 @@ description: 完整了解 touched.page 的四层拓扑、四层数据模型、�
 - **采集层**：桌面扩展 [`touched-page/extension`](https://github.com/touched-page/extension)（Manifest V3 + 声明式 [`extension-store`](https://github.com/touched-page/extension-store) 规则商店）与 [`touched-page/touched-android`](https://github.com/touched-page/touched-android)（`ACTION_SEND` 系统分享 + 端侧 `window.TouchedNative` 元数据抓取）使用作用域 `tp_live_...` Bearer 密钥，可同等写入主站或任意自建 `touched-node`。
 - **节点与存储层**：[`touched-page/touched-node`](https://github.com/touched-page/touched-node) 单容器内置嵌入式 **PGlite**（也支持外接 PostgreSQL），可终身离线自治；需要跨媒介发现与 WorkDB 聚合时，可在 `/cloud` 可选桥接一个免费主站账号。
 - **开放协议层**：每个公开空间输出带 `Access-Control-Allow-Origin: *` 的 `touched.json`（`touched.page/v1`）与 RSS；所有者随时可导出 `following.opml`、`following.json` 与幂等恢复的 `touched.page/backup/v1` 全量备份。
-- **消费与分发层**：读者的浏览器通过 CORS 直接拉取同好公开的独立节点（零服务端 SSRF），并按时间智能去重；[`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) 支持在 Vercel 一键部署零数据库个人站点并构建 `<touched-work-card>` 外链卡片。
+- **消费与分发层**：读者的浏览器通过 CORS 直接拉取同好公开的独立节点（零服务端 SSRF），并按时间智能去重；[`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) 支持在 Vercel 一键部署零数据库个人站点并构建 `<touched-work-card>` 外链卡片；[`touched-page/mcp`](https://github.com/touched-page/mcp) 通过远程无状态 `/mcp` 与本地 `stdio` 向 Claude Desktop、Cursor、OpenCode 与 OpenChamber 提供 12 个安全工具。
 
 ---
 
@@ -29,8 +29,8 @@ description: 完整了解 touched.page 的四层拓扑、四层数据模型、�
 | 层级 | 关系 | 关键字段与规则 |
 | --- | --- | --- |
 | **系统列表** | 单选互斥（7 个） | `ready`（收藏）、主观五档（`5`–`1`）、`archive`（归档：永久私密，绝不进入任何公开页、推荐流或 `touched.json`） |
-| **自定义主题清单** | 多选共存（`<= 50`） | 独立策划片单，支持主题专属 `topicScore`（`1`–`5`）与 `contextNote`，绝不覆盖全局评分 |
-| **作品标签** | 多选共存（每作 `<= 50`） | 跨媒介轻量视角标签（`#叙事`、`#雨天`、`#肉鸽`） |
+| **自定义主题清单** | 多选共存（`<= 50`） | 可分享 `/t/:topicId` 片单，支持三态可见性（公开 / 仅凭链接 / 私密）、主题专属 `topicScore`（`1`–`5`）与 `contextNote`，绝不覆盖全局评分 |
+| **作品标签** | 多选共存（每作 `<= 50`） | 跨媒介轻量视角标签（`#CRPG`、`#肉鸽`、`#对话树`） |
 | **自由状态** | 自由文本（`<= 120` 字） | 用自然语言记录进度，绝不映射为僵硬的 `watching/dropped` 枚举 |
 
 **全站严格收敛为两个内容概念**：
@@ -47,8 +47,9 @@ description: 完整了解 touched.page 的四层拓扑、四层数据模型、�
 | --- | --- | --- | --- |
 | **`touched-node`** | **MIT 开源** | 完整单人个人媒体库、博客、五档排榜、海报工作室、嵌入式 PGlite / PostgreSQL、云端桥接、节点直连、全量备份导入 | 保证个人数据终身自治与离线可用 |
 | **`touched-frontend`** | **MIT 开源** | Vercel 零数据库博客与媒体库前端模板 + 独立 `<touched-work-card>` Web Component | 让前端外观与独立域名完全脱离中心托管 |
-| **`extension` 与 `extension-store`** | **MIT 开源** | MV3 浏览器扩展、12 站点官方规则包、声明式 `site-rules/v1` 引擎、社区索引与 ReDoS/Schema 校验脚本 | 采集逻辑完全可审计，任何人都能用 10 行 JSON PR 扩充支持站点 |
+| **`extension` 与 `extension-store`** | **MIT 开源** | MV3 浏览器扩展、12 站点官方规则包（`v1.2.0` 含声明式安全 `badge` 徽标）、声明式 `site-rules/v1` 引擎、社区索引与 ReDoS/Schema 校验脚本 | 采集逻辑完全可审计，任何人都能用 10 行 JSON PR 扩充支持站点 |
 | **`touched-android`** | **MIT 开源** | Android WebView 薄壳、`ACTION_SEND` 清洗器、带公网 IP 守卫的 `window.TouchedNative` 桥接、节点切换器 | 权限极简透明（仅需 `INTERNET`），原生支持自建节点 |
+| **`mcp`** | **MIT 开源** | 官方 MCP 服务端（远程 Streamable HTTP `/mcp` + 本地 `stdio` CLI），提供 12 个工具、强制私密 `draft_post` 与防 SSRF `read_public_node` | 让 AI 安全读取真实品味并辅助起草，同时杜绝越权公开与平台锁定 |
 | **`touched.json v1` 与文档** | **MIT 开源** | 公开 JSON 协议、NIP-36 NSFW 约定、OPML 2.0、备份格式与在线交互式校验器 | 让任意静态博客、Cloudflare Worker 或自研后端都能 5 分钟入网 |
 | **托管主站 `touched.page`** | **托管多租户服务** | 多用户 OAuth 匿名建号、反滥用风控、公共 WorkDB 运营去重与跨用户白盒品味发现流 | 承担公共发现与运维成本，同时随时允许用户一键完整迁出 |
 
@@ -65,6 +66,7 @@ description: 完整了解 touched.page 的四层拓扑、四层数据模型、�
    - 公开 `touched.json` 按 NIP-36 约定输出 `"contentWarning": "nsfw"`（安全内容省略该字段），供跨节点浏览器端按读者偏好安全渲染。
 3. **跨节点阅读零 SSRF**：外部节点订阅与主动开启的独立节点直连全部在读者浏览器内直连完成（`mode: "cors"`、`credentials: "omit"`、安全 DOM 文本渲染），服务端从不代用户请求不受信任的外部 URL。
 4. **非对抗性交互默认**：评价关闭评论区（`403`）杜绝「评分出警」；同日纯打分自动折叠；静音列表（`user_mutes`）永久仅本人可见且仅随鉴权全量备份迁移。
+5. **认证公开域名门控与私密起草守卫**：个人库允许私密保存和导出任意 `https://` 外链，但公开作品页、访客媒体库、`touched.json`、`<touched-work-card>` 与公共 WorkDB 聚合仅输出和合并认证白名单域名（统一渲染声明式圆形徽标）；MCP `draft_post` 强制保存为 `visibility: "private"` 草稿。
 
 ---
 
@@ -76,6 +78,8 @@ description: 完整了解 touched.page 的四层拓扑、四层数据模型、�
 | **声明式 `site-rules/v1` 与 12 站点入门包** | 已上线 | 向 [`extension-store`](https://github.com/touched-page/extension-store) 提交新站点规则 PR（可直接在 [在线规则包校验器](/zh/guide/extension#在线规则包校验与-url-测试器) 调试） |
 | **开放协议 `touched.json v1` 与全量备份 / OPML** | 已上线 | 开发 `astro-touched-json`、`hugo-touched-feed` 插件或 Go / Rust / Python 适配器（可直接在 [在线协议演练场](/zh/guide/protocol#在线协议校验与预览演练场) 检验） |
 | **零数据库 `touched-frontend` 与 `<touched-work-card>`** | 已上线 | 设计杂志风、极简文字风或海报墙前端主题，扩展卡片组件样式 |
+| **官方 MCP 服务端（`touched-page/mcp` + `/mcp`）** | 已上线 | 构建跨媒介推荐工作流、阅读清单自动化脚本与 AI 协作提示词（详见 [AI 与 MCP 接入](/zh/guide/mcp)） |
+| **歌单式分享主题页（`/t/:topicId`）与三态可见性** | 已上线 | 支持公开 / 仅凭链接 / 私密主题清单，2×2 安全封面拼接与无刷新「列表 / 排榜」切换 |
 | **Android 薄壳客户端（`v0.1.0-preview.1` APK）** | 进行中 | 为更多读书/影音/播客 App 扩充 `ShareUrlExtractor` 分享文案清洗规则、优化平板与手势体验 |
 | **跨平台历史记录迁移工具** | 开放认领 | 编写离线转换脚本，将豆瓣、Steam、Letterboxd、Goodreads、Bangumi 历史导出转为 `touched.page/backup/v1` |
 | **可选加密身份签名（`pubkey` / `sig`）** | 开放讨论 | 探索兼容 `touched.page/v1` 的轻量可选签名校验，衔接更松散的中继网络 |

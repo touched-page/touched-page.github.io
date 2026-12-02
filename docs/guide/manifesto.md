@@ -31,7 +31,7 @@ No black-box engagement model. No viral reshare amplification. If you want a pla
 
 Most social media-tracking apps die of the cold-start problem because they feel empty until your friends join. `touched.page` inverts that priority:
 
-- **Day 1 value for a single user**: Even with zero followers, you get a clean Playnite/Emby-inspired **Personal Media Library** (`库`), a **5-tier TierMaker board**, a **Poster Studio**, custom **Theme Lists**, and a calm **personal blog** (`随笔`) with outbound RSS.
+- **Day 1 value for a single user**: Even with zero followers, you get a clean Playnite/Emby-inspired **Personal Media Library** (`库`), a **5-tier TierMaker board**, a **Poster Studio**, playlist-style shareable **Topics (`/t/:topicId`)** with 3-state visibility, a calm **personal blog** (`随笔`) with outbound RSS, and an official **MCP server** (`touched-page/mcp`) for Claude Desktop, Cursor, and OpenCode.
 - **Strictly two content concepts**: Across the entire app there are only **Reviews (`评价`)** (`1 user × 1 work = 1 living record`) and **Posts (`随笔`)** (titled long-form writing linked to 0–N works). No redundant "footprints", "short notes", or microblog clutter.
 - **Complex product, simple progressive UX**: Deep features (multi-source work merging, per-theme ratings, declarative extension rules, cross-node subscriptions, full backup/restore) stay tucked behind progressive disclosure so reading surfaces remain calm.
 

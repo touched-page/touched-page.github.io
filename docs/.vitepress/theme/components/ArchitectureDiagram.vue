@@ -84,9 +84,9 @@ const isZh = props.locale === 'zh';
       <!-- Col 4: Consumption -->
       <g transform="translate(740, 56)">
         <rect width="202" height="84" rx="12" class="tp-arch-box" />
-        <text x="14" y="28" class="tp-arch-title">{{ isZh ? '浏览器节点直连' : 'Direct Node Pull' }}</text>
+        <text x="14" y="28" class="tp-arch-title">{{ isZh ? '浏览器节点直连 · MCP' : 'Direct Pull · MCP' }}</text>
         <text x="14" y="48" class="tp-arch-sub">{{ isZh ? '零 SSRF 跨节点订阅' : 'Zero-SSRF CORS peer pull' }}</text>
-        <text x="14" y="66" class="tp-arch-sub">{{ isZh ? '离线无缝回退云缓存' : 'Smart dedup + hub fallback' }}</text>
+        <text x="14" y="66" class="tp-arch-sub">{{ isZh ? '/mcp + stdio 接入 AI' : '/mcp + stdio AI clients' }}</text>
       </g>
       <g transform="translate(740, 162)">
         <rect width="202" height="84" rx="12" class="tp-arch-box" />
@@ -145,8 +145,8 @@ const isZh = props.locale === 'zh';
       <text x="158" y="374" text-anchor="middle" class="tp-arch-head">{{ isZh ? '4. 消费与分发层' : '4. CONSUMPTION LAYER' }}</text>
       <g transform="translate(10, 382)">
         <rect width="296" height="58" rx="12" class="tp-arch-box" />
-        <text x="14" y="24" class="tp-arch-mob-title">{{ isZh ? '节点直连 · touched-frontend · RSS' : 'Direct Pull · touched-frontend · RSS' }}</text>
-        <text x="14" y="44" class="tp-arch-mob-sub">{{ isZh ? '零 SSRF 跨节点阅读与 <touched-work-card>' : 'Zero-SSRF peer reading & work cards' }}</text>
+        <text x="14" y="24" class="tp-arch-mob-title">{{ isZh ? '节点直连 · MCP · touched-frontend' : 'Direct Pull · MCP · frontend' }}</text>
+        <text x="14" y="44" class="tp-arch-mob-sub">{{ isZh ? '零 SSRF 阅读、AI 工具与 <touched-work-card>' : 'Zero-SSRF pull, AI tools & work cards' }}</text>
       </g>
     </svg>
   </div>

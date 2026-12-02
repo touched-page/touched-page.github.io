@@ -10,9 +10,9 @@
 
 ### 1. 向 `extension-store` 提交站点规则（10 分钟，零 JS）
 常用的冷门书站、影迷数据库、独立游戏商店、漫画站或播客平台还没支持一键收录？
-- 按 [`touched.page/site-rules/v1`](/zh/guide/extension) 写一份纯声明式 JSON 规则包。
+- 按 [`touched.page/site-rules/v1`](/zh/guide/extension) 写一份纯声明式 JSON 规则包（可附带安全声明式圆形徽标 `badge: { label, bg, fg, icon? }`）。
 - 向 **[`touched-page/extension-store`](https://github.com/touched-page/extension-store)** 的 `registry.json` 提交一个 10 行 PR。
-- 仓库 CI 会自动校验格式与正则/主机安全限制；合并后全网用户都能在扩展内一键安装。
+- 仓库 CI 会自动校验格式、徽标白名单与正则/主机安全限制；合并后全网用户都能在扩展内一键安装。
 
 ### 2. 为自己的博客或生态工具实现 `touched.json` 适配（30 分钟）
 如果你已经在维护 Hugo、Astro、Hexo、WordPress、Obsidian Publish 或自研博客：
@@ -40,11 +40,12 @@
 我们把开源与托管运维的边界讲清楚，避免贡献者产生不确定感：
 
 - **100% 开源（MIT 协议）**：
-  - `touched-node`（完整单人个人媒体库、博客、五档排榜、海报工作室、PGlite/PostgreSQL 存储、云端桥接、节点直连）
+  - `touched-node`（完整单人个人媒体库、博客、五档排榜、海报工作室、`/t/:id` 分享主题页、原生 `/mcp` 端点、PGlite/PostgreSQL 存储、云端桥接、节点直连）
   - `touched-frontend` 与 `<touched-work-card>` 外链卡片组件
-  - `extension`（Manifest V3 一键收录扩展与官方入门规则包）
+  - `extension`（Manifest V3 一键收录扩展与 `v1.2.0` 官方入门规则包）
   - `extension-store`（社区站点规则索引与自动校验脚本）
   - `touched-android`（Kotlin WebView 薄壳客户端与 `TouchedNative` 端侧桥接）
+  - `mcp`（官方 Streamable HTTP + `stdio` MCP 服务端，内置 12 个安全工具）
   - `touched-page.github.io`（本官方网站与双语开发文档）
 - **仅托管主站运维（`https://touched.page`）**：
   - 多租户反滥用与风控规则、OAuth 运营密钥、公共 WorkDB 运营合并脚本与主站运维部署。

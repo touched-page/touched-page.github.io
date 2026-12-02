@@ -58,8 +58,8 @@ Cache-Control: public, max-age=60
       "rating": 5,
       "tierLabel": "夯",
       "statusText": "二周目通关",
-      "note": "真正打动我的从来不是破案，而是你在废墟里如何重新捡起自己。",
-      "updatedAt": "2026-11-30T10:30:00.000Z",
+      "note": "开局摘领带死了两次，对话树写得真绝，冰面上看到竹节虫那段直接坐直了。",
+      "updatedAt": "2026-12-01T10:30:00.000Z",
       "work": {
         "publicId": "k7m4p9x2",
         "title": "极乐迪斯科",
@@ -112,11 +112,11 @@ Cache-Control: public, max-age=60
   ],
   "posts": [
     {
-      "id": "post-revachol",
-      "slug": "revachol-in-rain",
-      "title": "雨停之前，再走一次瑞瓦肖",
-      "summary": "有些游戏不是为了赢，而是为了学会和破碎的自己相处。",
-      "url": "https://library.example.com/articles/revachol-in-rain",
+      "id": "post-disco-inland",
+      "slug": "disco-inland-empire-run",
+      "title": "二周目《极乐迪斯科》：为什么内陆帝国线最值得走",
+      "summary": "一周目靠逻辑和视觉计算硬推主线，二周目拉满内陆帝国和感同身受，整个马丁内斯的对话走向完全变了样。",
+      "url": "https://library.example.com/articles/disco-inland-empire-run",
       "publishedAt": "2026-11-29T08:00:00.000Z",
       "updatedAt": "2026-11-29T08:00:00.000Z",
       "workPublicIds": ["k7m4p9x2"],

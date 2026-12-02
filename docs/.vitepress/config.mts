@@ -38,8 +38,8 @@ export default defineConfig({
     const pageDesc =
       pageData.description ||
       (isZh
-        ? '让人们在作品和文字之间相遇 — 跨媒介个人媒体库、博客与开放发现协议。'
-        : 'Meet people through works, and works through people — cross-medium Personal Media Library, blog & open discovery protocol.');
+        ? '让人们在作品和文字之间相遇 — 跨媒介个人媒体库、博客、MCP 接入与开放发现协议。'
+        : 'Meet people touched by the same works — cross-medium Personal Media Library, blog, MCP server & open discovery protocol.');
 
     pageData.frontmatter.head ??= [];
     pageData.frontmatter.head.push(
@@ -97,6 +97,7 @@ export default defineConfig({
         nav: [
           { text: 'Manifesto', link: '/guide/manifesto' },
           { text: 'Quick Start', link: '/guide/quick-start' },
+          { text: 'MCP', link: '/guide/mcp' },
           { text: 'Architecture', link: '/guide/architecture' },
           { text: 'Protocol', link: '/guide/protocol' },
           { text: 'Self-Hosting', link: '/guide/self-hosting' },
@@ -115,6 +116,7 @@ export default defineConfig({
             text: 'Self-Hosting & Clients',
             items: [
               { text: 'Self-Hosting touched-node', link: '/guide/self-hosting' },
+              { text: 'AI & MCP Server', link: '/guide/mcp' },
               { text: 'Extension & Rule Store', link: '/guide/extension' },
               { text: 'Custom Frontend & Embeds', link: '/guide/frontend' },
               { text: 'Android Thin-Shell', link: '/guide/android' },
@@ -158,6 +160,7 @@ export default defineConfig({
         nav: [
           { text: '产品理念', link: '/zh/guide/manifesto' },
           { text: '快速开始', link: '/zh/guide/quick-start' },
+          { text: 'MCP 接入', link: '/zh/guide/mcp' },
           { text: '系统架构', link: '/zh/guide/architecture' },
           { text: '开放协议', link: '/zh/guide/protocol' },
           { text: '自建部署', link: '/zh/guide/self-hosting' },
@@ -176,6 +179,7 @@ export default defineConfig({
             text: '自建与多端客户端',
             items: [
               { text: '自建 touched-node', link: '/zh/guide/self-hosting' },
+              { text: 'AI 与 MCP 接入', link: '/zh/guide/mcp' },
               { text: '浏览器扩展与规则商店', link: '/zh/guide/extension' },
               { text: '自定义前端与外链卡片', link: '/zh/guide/frontend' },
               { text: 'Android 薄壳客户端', link: '/zh/guide/android' },

@@ -20,7 +20,7 @@ The **[`touched-page/extension`](https://github.com/touched-page/extension)** Ma
 Open the **Site Rules** panel inside the extension to browse the built-in **Rule Store**, backed by **[`touched-page/extension-store`](https://github.com/touched-page/extension-store)**:
 
 - Fetches `https://raw.githubusercontent.com/touched-page/extension-store/main/registry.json` directly (falling back automatically to your node's `GET /api/extension/rules/starter.json` when GitHub is unreachable).
-- **Starter Pack v1.1.0** (`14` rules across `12` cross-medium sites): Letterboxd, MyAnimeList (anime & manga), Goodreads, HowLongToBeat, TapTap, IGDB, Qidian, TMDB (movies & TV), Bilibili Bangumi, WeRead, RateYourMusic, and MusicBrainz.
+- **Starter Pack v1.2.0** (`14` rules across `12` cross-medium sites, each with a declarative circular platform `badge`): Letterboxd, MyAnimeList (anime & manga), Goodreads, HowLongToBeat, TapTap, IGDB, Qidian, TMDB (movies & TV), Bilibili Bangumi, WeRead, RateYourMusic, and MusicBrainz.
 - You can also subscribe to any custom HTTPS raw JSON rule pack URL or import local JSON directly.
 
 ---
@@ -38,6 +38,7 @@ Rule packs contain **declarative JSON only**—CSS selectors, HTML attributes (i
 | Regular expressions | Max `200` chars per pattern; nested quantifiers (ReDoS patterns) rejected |
 | Host matching | Explicit hostnames only (`<all_urls>` and bare `*` rejected) |
 | JSON-LD paths | Safe dot-paths only (`__proto__`, `prototype`, `constructor` forbidden) |
+| Declarative `badge` | Optional `{ label, bg, fg, icon? }` — `label` 1–3 ASCII chars (`/^[A-Za-z0-9.+]{1,3}$/`), `bg`/`fg` 6-digit hex, `icon` from 17 allowlisted keys; zero raw `<svg>`, HTML, URLs, or extra keys |
 | Failure isolation | Any failed extraction step falls through gracefully to the next step |
 
 ### Minimal Working Rule Example (Letterboxd)
@@ -57,6 +58,12 @@ Rule packs contain **declarative JSON only**—CSS selectors, HTML attributes (i
       "pathPattern": "^/film/([a-z0-9-]+)/?$",
       "category": "video",
       "subtype": "movie",
+      "badge": {
+        "label": "LB",
+        "bg": "#14181C",
+        "fg": "#00E054",
+        "icon": "film"
+      },
       "externalId": {
         "from": "path",
         "pattern": "^/film/([a-z0-9-]+)/?$",
@@ -93,14 +100,24 @@ Rule packs contain **declarative JSON only**—CSS selectors, HTML attributes (i
 - `category`: `"game" | "book" | "video" | "music" | "other"` (`video` maps to `screen`, `music` maps to `audio`).
 - `externalId.from`: `"path" | "query" | "selector" | "meta"` — paired with `namespace` to form the portable `namespace:externalId` work key.
 - `canonicalUrlTemplate`: Supports `{id}` (extracted `externalId`), `{host}`, and `$1` (first capture group of `pathPattern`).
+- `badge` (optional, introduced in `v1.2.0`): Strict declarative circular source badge `{ label, bg, fg, icon? }`. `icon` accepts one of 17 built-in keys (`steam`, `bangumi`, `douban`, `bilibili`, `vndb`, `tmdb`, `qidian`, `weread`, `dlsite`, `fanza`, `spotify`, `netease`, `game`, `film`, `book`, `music`, `globe`). Iconic keys render crisp monochrome vectors; other keys render centered monograms. Raw SVG strings, HTML, CSS URLs, and unknown keys are rejected at import and CI.
 - `extract`: Ordered fallback arrays for `title` (required), `originalTitle`, `localizedTitles`, `cover`, `creator`, `releaseYear`, and `subtype`.
 - Resolution priority: legacy custom rules -> built-in rules -> enabled declarative rule packs -> Open Graph fallback.
 
 ---
 
+## 4. Verified Public Domains Gate
+
+`touched.page` uses a **two-layer domain boundary** so personal libraries stay unrestricted while public pages stay clean and spam-free:
+
+- **Personal Library (Zero Restriction)**: You can capture, link, click, edit, and export (`/api/me/export.json`) any `https://` URL—private trackers, indie stores, personal notes, or niche catalogs. Non-verified links are clearly labeled **Personal link** (`仅自己可见`) in Work Editor -> Media & Sources.
+- **Public Surfaces & WorkDB Aggregation (Verified Only)**: Public work pages (`/works/:id`), visitor library views, `/@handle/touched.json`, and `<touched-work-card>` emit **only Verified catalog/store links** (from the official Starter Pack + curated media databases). WorkDB never merges or cross-user-aggregates unverified domains, scoping unverified `source_refs` strictly to the owner who saved them.
+
+---
+
 ## Interactive Rule Pack Validator & URL Tester {#interactive-rule-pack-validator}
 
-Validate any `touched.page/site-rules/v1` pack against the exact ReDoS, concrete-host, size, and zero-JS rules enforced by `touched-page/extension-store` CI, test sample work URLs live, and copy a ready-to-submit `registry.json` PR snippet.
+Validate any `touched.page/site-rules/v1` pack (including `v1.2.0` declarative circular `badge` fields) against the exact ReDoS, concrete-host, size, and zero-JS rules enforced by `touched-page/extension-store` CI, preview circular badges live, test sample work URLs, and copy a ready-to-submit `registry.json` PR snippet.
 
 <RulePackValidator locale="en" />
 

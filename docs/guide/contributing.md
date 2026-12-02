@@ -10,9 +10,9 @@ Whether you have ten minutes or a weekend, here are the **five cleanest ways to 
 
 ### 1. Add a Site Rule to `extension-store` (10 Minutes, Zero JS)
 Missing your favorite literature archive, regional film database, indie game store, manga tracker, or podcast directory?
-- Write a declarative JSON pack following [`touched.page/site-rules/v1`](/guide/extension).
+- Write a declarative JSON pack following [`touched.page/site-rules/v1`](/guide/extension) (including an optional safe circular `badge: { label, bg, fg, icon? }`).
 - Open a 10-line PR adding your pack to `registry.json` in **[`touched-page/extension-store`](https://github.com/touched-page/extension-store)**.
-- Automated CI validates schema and ReDoS/host safety; once merged, every extension user gets 1-click install.
+- Automated CI validates schema, badge safety, and ReDoS/host constraints; once merged, every extension user gets 1-click install.
 
 ### 2. Publish a `touched.json` Endpoint or Protocol Adapter (30 Minutes)
 Already run a Hugo, Astro, Hexo, WordPress, Obsidian Publish, or custom site?
@@ -40,11 +40,12 @@ For the complete 4-layer system diagram, data model, privacy/NSFW invariants, an
 We keep the boundary between open-source and hosted operations explicit so contributors never have to guess:
 
 - **100% Open Source (MIT)**:
-  - `touched-node` (complete single-user Personal Media Library, blog, TierMaker, Poster Studio, PGlite/PG storage, Cloud Bridge, Direct Node Pull)
+  - `touched-node` (complete single-user Personal Media Library, blog, TierMaker, Poster Studio, `/t/:id` shareable topics, `/mcp` endpoint, PGlite/PG storage, Cloud Bridge, Direct Node Pull)
   - `touched-frontend` & `<touched-work-card>` widget
-  - `extension` (MV3 capture extension & official starter rule pack)
+  - `extension` (MV3 capture extension & official `v1.2.0` starter rule pack with declarative badges)
   - `extension-store` (community rule registry & validator)
   - `touched-android` (Kotlin WebView thin-shell & `TouchedNative` bridge)
+  - `mcp` (official Streamable HTTP + `stdio` Model Context Protocol server with 12 safe tools)
   - `touched-page.github.io` (this documentation site & protocol specs)
 - **Hosted Service Only (`https://touched.page`)**:
   - Multi-tenant anti-abuse, OAuth operational credentials, private WorkDB deduplication/moderation ops, and hosted infrastructure.

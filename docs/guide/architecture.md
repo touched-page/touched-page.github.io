@@ -18,7 +18,7 @@ Every layer speaks the same canonical work source keys (`namespace:externalId`, 
 - **Capture Layer**: [`touched-page/extension`](https://github.com/touched-page/extension) (Manifest V3 + declarative [`extension-store`](https://github.com/touched-page/extension-store) packs) and [`touched-page/touched-android`](https://github.com/touched-page/touched-android) (`ACTION_SEND` + on-device `window.TouchedNative` metadata extraction) write via scoped `tp_live_...` Bearer tokens to either `touched.page` or any self-hosted `touched-node`.
 - **Node Layer**: [`touched-page/touched-node`](https://github.com/touched-page/touched-node) runs standalone in one container on embedded **PGlite** (or external PostgreSQL) and optionally links a free cloud account at `/cloud` for bidirectional sync and WorkDB metadata enrichment.
 - **Open Protocol Layer**: Public spaces emit CORS-enabled `touched.json` (`touched.page/v1`) and RSS; authenticated owners export `following.opml`, `following.json`, and full idempotent `touched.page/backup/v1` archives anytime.
-- **Consumption Layer**: Browsers pull opted-in peer nodes directly over CORS (zero server SSRF) with freshness-first deduplication; [`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) deploys zero-DB custom sites on Vercel and builds `<touched-work-card>` for external blogs.
+- **Consumption Layer**: Browsers pull opted-in peer nodes directly over CORS (zero server SSRF) with freshness-first deduplication; [`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) deploys zero-DB custom sites on Vercel and builds `<touched-work-card>` for external blogs; [`touched-page/mcp`](https://github.com/touched-page/mcp) exposes 12 safe tools over stateless remote `/mcp` and local `stdio` for Claude Desktop, Cursor, OpenCode, and OpenChamber.
 
 ---
 
@@ -29,8 +29,8 @@ Rather than duplicating state across parallel activity feeds, every user-work re
 | Layer | Cardinality | Key Fields & Rules |
 | --- | --- | --- |
 | **System List** | Mutually exclusive (7 lists) | `ready` (`Collect`), subjective 5-tier scale (`5`–`1`), and `archive` (strictly private, omitted from all public routes, feeds, and `touched.json`) |
-| **Custom Theme Lists** | Multi-select (`<= 50`) | Curated lists with isolated per-theme `topicScore` (`1`–`5`) and `contextNote`—never alters your global rating |
-| **Tags / POV** | Multi-select (`<= 50` / work) | Lightweight cross-medium facets (`#narrative`, `#rain`, `#roguelike`) |
+| **Custom Theme Lists** | Multi-select (`<= 50`) | Curated shareable `/t/:topicId` lists with 3-state visibility (`public` / `unlisted` / `private`), isolated per-theme `topicScore` (`1`–`5`), and `contextNote`—never alters your global rating |
+| **Tags / POV** | Multi-select (`<= 50` / work) | Lightweight cross-medium facets (`#CRPG`, `#roguelike`, `#dialogue`) |
 | **Free-Form Status** | Plain text (`<= 120` chars) | Honest progress in your own words; never mapped to hardcoded `watching/dropped` enums |
 
 **Strictly Two Content Concepts**:
@@ -47,8 +47,9 @@ We draw a hard, predictable boundary so self-hosters and contributors know nothi
 | --- | --- | --- | --- |
 | **`touched-node`** | **MIT Open Source** | Full single-user Personal Media Library, blog, TierMaker, Poster Studio, embedded PGlite / PostgreSQL storage, Cloud Bridge, Direct Node Pull, full backup/restore | Guarantees lifetime personal ownership and offline sovereignty |
 | **`touched-frontend`** | **MIT Open Source** | Zero-DB Vercel blog & library template + standalone `<touched-work-card>` Web Component | Separates personal presentation and domain from storage |
-| **`extension` & `extension-store`** | **MIT Open Source** | MV3 browser extension, 12-site starter rule pack, declarative `site-rules/v1` engine, community registry & ReDoS/schema validator | Anyone can inspect capture logic and add new media sites via 10-line JSON PRs |
+| **`extension` & `extension-store`** | **MIT Open Source** | MV3 browser extension, 12-site starter rule pack (`v1.2.0` with declarative safe `badge` spec), declarative `site-rules/v1` engine, community registry & ReDoS/schema validator | Anyone can inspect capture logic and add new media sites via 10-line JSON PRs |
 | **`touched-android`** | **MIT Open Source** | Android WebView thin-shell, `ACTION_SEND` extractor, SSRF-guarded `window.TouchedNative` bridge, server switcher | Transparent mobile permissions (`INTERNET` only) and first-class self-hosted node support |
+| **`mcp`** | **MIT Open Source** | Official MCP server (`Streamable HTTP /mcp` + local `stdio` CLI) with 12 read/write tools, private-only `draft_post`, and SSRF-hardened `read_public_node` | Lets AI assistants read your real taste and draft essays without vendor lock-in or accidental public posting |
 | **`touched.json v1` & Docs** | **MIT Open Source** | Public JSON schema, NIP-36 NSFW convention, OPML 2.0, backup format, interactive validators | Enables static blogs, Cloudflare Workers, and third-party backends to join the network |
 | **Hosted `touched.page`** | **Hosted Multi-Tenant Service** | Multi-user OAuth pseudonym onboarding, anti-abuse & trust gating, global WorkDB dedup operations, cross-user white-box taste-overlap feed | Sustains shared multi-user discovery infrastructure without locking anyone in |
 
@@ -65,6 +66,7 @@ Every user on hosted `touched.page` can export their complete archive (`GET /api
    - Public `touched.json` emits `"contentWarning": "nsfw"` (omitted on safe items) so browser readers respect the viewer's preference across nodes.
 3. **Zero SSRF on Cross-Node Reading**: Remote `touched.json` subscriptions and opt-in Direct Node Pull execute exclusively inside the viewer's browser (`mode: "cors"`, `credentials: "omit"`, strict DOM text sanitization)—the server never fetches untrusted remote URLs on a user's behalf.
 4. **Non-Adversarial Interaction Defaults**: Reviews are non-commentable (`403`) to prevent score-policing; same-day rating-only batches collapse cleanly; mute lists (`user_mutes`) are permanently private and travel only inside authenticated backups.
+5. **Verified Public Domains Gate & Safe `draft_post`**: Personal libraries allow saving and exporting any `https://` URL privately, while public pages (`/works/:id`, visitor `/@handle`, `touched.json`, `<touched-work-card>`) and cross-user WorkDB aggregation emit/merge only Verified domains with declarative circular badges. AI writes via MCP `draft_post` always save with `visibility: "private"`.
 
 ---
 
@@ -76,6 +78,8 @@ Every user on hosted `touched.page` can export their complete archive (`GET /api
 | **Declarative `site-rules/v1` & 12-site Starter Pack** | Shipped | Submit new media site packs to [`extension-store`](https://github.com/touched-page/extension-store) (test live in our [Rule Pack Validator](/guide/extension#interactive-rule-pack-validator)) |
 | **Open Protocol `touched.json v1` + Backup/OPML** | Shipped | Build static-site plugins (`astro-touched-json`, `hugo-touched-feed`) or non-JS server adapters in Go / Rust / Python (test live in our [Protocol Playground](/guide/protocol#interactive-protocol-playground)) |
 | **Zero-DB `touched-frontend` & `<touched-work-card>`** | Shipped | Create alternative editorial, minimalist, or gallery themes; improve widget themes |
+| **Official MCP Server (`touched-page/mcp` + `/mcp`)** | Shipped | Build custom workflows, reading-list scripts, and cross-node recommendation prompts (see [AI & MCP Guide](/guide/mcp)) |
+| **Shareable Topic Pages (`/t/:topicId`) & 3-State Visibility** | Shipped | Share curated cross-medium playlists (`Public` / `Unlisted` / `Private`) with 2×2 safe mosaics and instant `List | Tier` views |
 | **Android Thin-Shell (`v0.1.0-preview.1` APK)** | Active | Expand `ShareUrlExtractor` support for regional reading/music/film apps; polish gesture & tablet ergonomics |
 | **Cross-Platform Importers & Ecosystem Tools** | Open | Contribute offline converters from Douban, Steam, Letterboxd, Goodreads, or Bangumi exports into `touched.page/backup/v1` |
 | **Optional Cryptographic Identity (`pubkey` / `sig`)** | Open | Explore lightweight optional signing for `touched.page/v1` payloads compatible with relay ecosystems |

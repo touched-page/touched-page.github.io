@@ -22,53 +22,63 @@ const tabsScroller = ref<HTMLElement | null>(null);
 const hasMoreRight = ref(false);
 
 const tabs = computed<TabDef[]>(() => {
+  const dir = props.locale === 'zh' ? '/screenshots/zh' : '/screenshots/en';
   if (props.locale === 'zh') {
     return [
       {
         id: 'discover',
         label: '发现流（推荐）',
         shortLabel: '发现流',
-        caption: '白盒品味交集直接标注「共同 3 部 · 2 部同为「夯」」，从同好反向发现跨媒介好作品；右侧「按作品找同好」，NSFW 封面默认模糊且不经服务端代理缓存。',
+        caption: '右侧 80×120 海报与白盒品味交集直接标明「共同 4 部 · 2 部同为「夯」」，右栏「按作品找同好」，NSFW 封面默认本地模糊且不经服务端代理缓存。',
         urlLabel: 'touched.page/?tab=recommended',
-        lightSrc: '/screenshots/discover-light.png',
-        darkSrc: '/screenshots/discover-dark.png',
+        lightSrc: `${dir}/discover-light.png`,
+        darkSrc: `${dir}/discover-dark.png`,
       },
       {
         id: 'library',
         label: '个人媒体库',
         shortLabel: '媒体库',
-        caption: '游戏、动画、书页与唱片归于同一个工作台：左侧五档分类树与主题清单，右侧主阅读舞台保留毛玻璃背景、摘录金句、自定义标签与关联随笔。',
+        caption: '游戏、动画、书籍与唱片归于同一套工作台：左侧五档分类树与主题筛选，右侧阅读舞台展示已认证平台圆形徽标、摘录评语、自定义标签与关联随笔。',
         urlLabel: 'touched.page/@lin?tab=library',
-        lightSrc: '/screenshots/library-light.png',
-        darkSrc: '/screenshots/library-dark.png',
+        lightSrc: `${dir}/library-light.png`,
+        darkSrc: `${dir}/library-dark.png`,
+      },
+      {
+        id: 'topic-share',
+        label: '分享主题（/t/:id）',
+        shortLabel: '分享主题',
+        caption: '歌单式可分享主题页：2×2 安全封面拼接、无刷新切换「列表 / 排榜」、80×120 作品曲目单，并支持公开 / 仅凭链接 / 私密三态可见性。',
+        urlLabel: 'touched.page/t/k9p4m2x7',
+        lightSrc: `${dir}/topic-share-light.png`,
+        darkSrc: `${dir}/topic-share-dark.png`,
       },
       {
         id: 'tiermaker',
         label: '五档排榜',
         shortLabel: '排榜',
-        caption: '用主观五档（夯 · 顶级 · 人上人 · NPC · 拉完了）替代伪客观均分，支持全局排榜与单主题排榜，一键导出海报分享。',
+        caption: '用主观五档（夯 · 顶级 · 人上人 · NPC · 拉完了）替代全局均分，支持全局排榜与单主题排榜，并可一键导出高清海报。',
         urlLabel: 'touched.page/@lin?tab=library&view=tiermaker',
-        lightSrc: '/screenshots/tiermaker-light.png',
-        darkSrc: '/screenshots/tiermaker-dark.png',
+        lightSrc: `${dir}/tiermaker-light.png`,
+        darkSrc: `${dir}/tiermaker-dark.png`,
       },
       {
         id: 'mobile',
         label: '移动端与筛选',
         shortLabel: '手机端',
-        caption: '无外框细线列表配合单行等高工具栏与毛玻璃筛选弹层，按主题、档位、媒介与标签瞬时收窄，底部悬浮液态玻璃导航。',
-        urlLabel: 'touched.page/@lin?tab=library',
-        lightSrc: '/screenshots/mobile-feed-light.png',
-        darkSrc: '/screenshots/mobile-feed-dark.png',
+        caption: '单行 36px 对称工具栏配合毛玻璃筛选弹层，访客模式可一键切「共同品味 / 未看宝藏」，底部悬浮液态玻璃导航（TA · 随笔 · 库）。',
+        urlLabel: 'touched.page/@aki?tab=library',
+        lightSrc: `${dir}/mobile-feed-light.png`,
+        darkSrc: `${dir}/mobile-feed-dark.png`,
         mobile: true,
       },
       {
         id: 'node',
         label: '自建节点（touched-node）',
         shortLabel: '自部署',
-        caption: '单容器 Docker + 嵌入式 PGlite 独立运行，数据与密钥完全握在自己手里；随时可双向桥接免费云端账号，并开启独立节点直连。',
+        caption: '单容器 Docker + 嵌入式 PGlite 独立运行，数据与密钥完全本地自治；随时可在 /cloud 双向桥接云端账号并开启独立节点直连。',
         urlLabel: 'library.lin.example/cloud',
-        lightSrc: '/screenshots/node-cloud-light.png',
-        darkSrc: '/screenshots/node-cloud-dark.png',
+        lightSrc: `${dir}/node-cloud-light.png`,
+        darkSrc: `${dir}/node-cloud-dark.png`,
       },
     ];
   }
@@ -77,47 +87,56 @@ const tabs = computed<TabDef[]>(() => {
       id: 'discover',
       label: 'Discover (For You)',
       shortLabel: 'Discover',
-      caption: 'White-box taste overlap explains every card ("3 shared · 2 both rated top tier") instead of opaque engagement scoring. Right rail surfaces people via works; NSFW covers blur locally without server image proxying.',
+      caption: 'Right-aligned 80×120 posters with white-box overlap ("4 shared · 2 both rated S") instead of black-box engagement scores. Right rail surfaces people by work; NSFW covers blur locally with zero server proxying.',
       urlLabel: 'touched.page/?tab=recommended',
-      lightSrc: '/screenshots/discover-light.png',
-      darkSrc: '/screenshots/discover-dark.png',
+      lightSrc: `${dir}/discover-light.png`,
+      darkSrc: `${dir}/discover-dark.png`,
     },
     {
       id: 'library',
       label: 'Personal Library',
       shortLabel: 'Library',
-      caption: 'Games, film, anime, books, and albums live in one calm workbench: 5-tier tree and custom theme lists on the left; frosted artwork hero, pull-quote, tags, and linked essays on the right.',
+      caption: 'Games, anime, books, and records in one workbench: 5-tier tree and glass filters on the left; verified circular source badges, pull-quote review, tags, and related posts on the right.',
       urlLabel: 'touched.page/@lin?tab=library',
-      lightSrc: '/screenshots/library-light.png',
-      darkSrc: '/screenshots/library-dark.png',
+      lightSrc: `${dir}/library-light.png`,
+      darkSrc: `${dir}/library-dark.png`,
+    },
+    {
+      id: 'topic-share',
+      label: 'Shareable Topic (/t/:id)',
+      shortLabel: 'Topic',
+      caption: 'Playlist-style shareable topic page with a 2×2 safe-cover mosaic, instant List | Tier toggle, 80×120 tracklist rows, and Public / Unlisted / Private visibility control.',
+      urlLabel: 'touched.page/t/k9p4m2x7',
+      lightSrc: `${dir}/topic-share-light.png`,
+      darkSrc: `${dir}/topic-share-dark.png`,
     },
     {
       id: 'tiermaker',
       label: 'TierMaker Board',
       shortLabel: 'TierMaker',
-      caption: 'Subjective 5-tier personal ranking replaces misleading 0–10 global averages. Rank globally or inside any custom theme list, then export a crisp poster.',
+      caption: 'Subjective 5-tier ranking (S · A · B · C · D) replaces flat 0–10 averages. Rank globally or inside any custom topic, then export a high-DPI poster.',
       urlLabel: 'touched.page/@lin?tab=library&view=tiermaker',
-      lightSrc: '/screenshots/tiermaker-light.png',
-      darkSrc: '/screenshots/tiermaker-dark.png',
+      lightSrc: `${dir}/tiermaker-light.png`,
+      darkSrc: `${dir}/tiermaker-dark.png`,
     },
     {
       id: 'mobile',
       label: 'Mobile & Glass Filter',
       shortLabel: 'Mobile',
-      caption: 'Borderless editorial list paired with a symmetric 36px toolbar and glass filter popover across themes, tiers, media types, and tags.',
-      urlLabel: 'touched.page/@lin?tab=library',
-      lightSrc: '/screenshots/mobile-feed-light.png',
-      darkSrc: '/screenshots/mobile-feed-dark.png',
+      caption: 'Symmetric 36px toolbar and glass filter popover across topics, tiers, media types, Taste Match (Shared Taste / Unseen Gems), and tags—paired with the Them · Posts · Library floating dock.',
+      urlLabel: 'touched.page/@aki?tab=library',
+      lightSrc: `${dir}/mobile-feed-light.png`,
+      darkSrc: `${dir}/mobile-feed-dark.png`,
       mobile: true,
     },
     {
       id: 'node',
       label: 'Self-Hosted (touched-node)',
       shortLabel: 'Self-Host',
-      caption: 'Single-container Docker with embedded PGlite. Run offline forever, or bridge a free cloud account for WorkDB sync, cross-medium discovery, and opt-in Direct Node Pull.',
+      caption: 'Single-container Docker backed by embedded PGlite. Run offline forever, or link a free cloud account at /cloud for WorkDB sync and opt-in Direct Node Pull.',
       urlLabel: 'library.lin.example/cloud',
-      lightSrc: '/screenshots/node-cloud-light.png',
-      darkSrc: '/screenshots/node-cloud-dark.png',
+      lightSrc: `${dir}/node-cloud-light.png`,
+      darkSrc: `${dir}/node-cloud-dark.png`,
     },
   ];
 });
@@ -180,6 +199,7 @@ onBeforeUnmount(() => {
         >
           <svg v-if="tab.id === 'discover'" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
           <svg v-else-if="tab.id === 'library'" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg>
+          <svg v-else-if="tab.id === 'topic-share'" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
           <svg v-else-if="tab.id === 'tiermaker'" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
           <svg v-else-if="tab.id === 'mobile'" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
           <svg v-else width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></svg>
@@ -280,8 +300,8 @@ onBeforeUnmount(() => {
 .tp-showcase-tabs-wrap { position: relative; margin-bottom: 16px; }
 .tp-showcase-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .tp-showcase-tab {
-  display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 15px; border-radius: 999px;
-  font-size: 0.875rem; font-weight: 550; color: var(--vp-c-text-2); background: var(--tp-doc-pill-bg);
+  display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: 999px;
+  font-size: 0.86rem; font-weight: 550; color: var(--vp-c-text-2); background: var(--tp-doc-pill-bg);
   border: 1px solid var(--tp-doc-card-border); cursor: pointer; transition: all 0.16s ease; white-space: nowrap; flex-shrink: 0;
 }
 .tp-showcase-tab:hover { color: var(--vp-c-text-1); border-color: var(--tp-doc-card-border-hover); }

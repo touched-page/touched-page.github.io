@@ -357,6 +357,55 @@
   color: var(--vp-c-text-2);
 }
 
+.tp-badge-preview-box {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tp-badge-preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tp-badge-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-alt);
+}
+
+.tp-badge-chip svg {
+  flex-shrink: 0;
+  display: block;
+}
+
+.tp-badge-chip-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.tp-badge-chip-meta strong {
+  font-size: 0.76rem;
+  font-family: var(--vp-font-family-mono);
+  color: var(--vp-c-text-1);
+}
+
+.tp-badge-chip-meta span {
+  font-size: 0.69rem;
+  font-family: var(--vp-font-family-mono);
+  color: var(--vp-c-text-3);
+}
+
 .tp-pr-box {
   display: flex;
   flex-direction: column;

@@ -11,9 +11,9 @@ Instead of forcing every medium into rigid movie-tracker buckets (`watching / dr
 | Layer | Cardinality | Purpose |
 | --- | --- | --- |
 | **7 System Lists** | Mutually exclusive (pick 1) | `Ready` (`收藏`), **5 Subjective Tiers** (`5`–`1`), and `Archive` (`归档`, strictly private) |
-| **Custom Theme Lists** | Multi-select (up to 50) | Curated lenses such as *"Rainy Day Works"* or *"Best Narrative RPGs"*, with optional per-theme `contextNote` and independent `1`–`5` `topicScore` |
-| **Tags / POV** | Multi-select (up to 50/work) | Lightweight cross-medium labels (`#narrative`, `#rain`, `#roguelike`) |
-| **Free-Form Status** | Plain string (`<= 120` chars) | Honest progress in your own words: *"Second playthrough"*, *"Episode 14"*, *"Nightstand book"* |
+| **Custom Theme Lists (Topics)** | Multi-select (up to 50) | Curated shareable lists such as *"Stuck With Me for Weeks"* or *"Better on a Second Run"*, with 3-state visibility (`public` / `unlisted` / `private`), optional per-theme `contextNote`, and independent `1`–`5` `topicScore` |
+| **Tags / POV** | Multi-select (up to 50/work) | Lightweight cross-medium labels (`#CRPG`, `#roguelike`, `#dialogue`, `#jazz-hop`) |
+| **Free-Form Status** | Plain string (`<= 120` chars) | Honest progress in your own words: *"2nd playthrough done"*, *"Episode 14"*, *"Heavy rotation"* |
 
 ### Subjective 5-Tier Scale (Customizable in `/settings`)
 
@@ -46,17 +46,27 @@ Every piece of writing on `touched.page` belongs to one of **two** first-class c
 ## 3. Desktop Workbench vs. Mobile Experience
 
 ### Desktop (`> 768px`)
-- **Left Tree**: Switch between **By Rating**, **By Theme** (supports multi-theme intersections), and **By Time**. The compact glass Filter Popover combines single-select theme scope, tier, media category, and tag filters in one place.
-- **Right Reading Stage**: Frosted artwork hero banner, pure 2:3 poster, quick link to the multi-source Work page and dedicated Work Editor (`/@handle/works/:id/edit`), pull-quote, theme badges, tags, and related essays.
-- **Visitor Mode**: When viewing someone else's library, a **Resonance Filter** lets you slice instantly between **All**, **Shared Taste** (works you both rated), and **Unseen Gems** (their top works you haven't tried yet)—with 1-click AJAX **Collect to My Library**.
+- **Left Tree**: Clean two-button header (`Rank` + `+`), three underline tabs (**By Rating**, **By Theme**, **By Time**), and a compact glass Filter Popover combining single-select topic scope (with an inline **Manage** trigger opening the unified **Manage Topics** modal), tier, media category, and tag filters.
+- **Right Reading Stage**: Frosted artwork hero banner, pure 2:3 poster, verified circular source badges, quick link to the multi-source Work page and dedicated Work Editor (`/@handle/works/:id/edit`), pull-quote, theme badges, tags, and related posts.
+- **Visitor Mode**: When viewing someone else's library, a **Taste Match** filter lets you slice instantly between **All**, **Shared Taste** (works you both rated), and **Unseen Gems** (their top works you haven't tried yet)—with 1-click AJAX **Collect to My Library**.
 
 ### Mobile (`<= 768px`)
 - Borderless hairline-divided rows with full untruncated titles on line 1 and compact `[Tier] Status · Date` metadata on line 2.
-- Symmetric 1-row `36px` toolbar pairing instant search, the unified glass Filter Popover, quick add (`+`), and overflow actions (`⋯`).
+- Symmetric 1-row `36px` toolbar pairing instant search, the unified glass Filter Popover, quick add (`+`), and overflow actions (`⋯`, housing **Manage topics**, a dynamic **Edit "&lt;Active Topic&gt;"** shortcut when filtering by a topic, Poster Studio, and Archive).
 
 ---
 
-## 4. TierMaker Board & Poster Studio
+## 4. Shareable Topic Pages (`/t/:topicId`) & 3-State Visibility
+
+Every custom theme list automatically gets a clean, playlist-style share URL at **`/t/:topicId`** (also reachable at `/@handle/topics/:topicId`) on both hosted `touched.page` and self-hosted `touched-node`:
+
+- **3-State Visibility**: Set each topic to **`Public`** (shown on your profile bio pills, visitor library, and `/t/:id`), **`Unlisted`** (hidden from profile & visitor library, accessible only by direct link with `noindex`), or **`Private`** (`404` to non-owners).
+- **Playlist Hero & Zero-Reload `List | Tier` Switch**: Composes a `128×128px` 2×2 mosaic strictly from non-NSFW, non-private covers, lists works as clean `80×120px` tracklist rows with per-topic notes, and switches instantaneously to a read-only 5-tier wall (`?view=list|tier`).
+- **Unified Manage Topics Modal**: Open **Manage** from the Desktop Filter Popover / By Theme tab (or Mobile `⋯` -> **Manage topics**) to inspect all your topics, visibility badges, item counts, 1-click link copy, and edit links in one place.
+
+---
+
+## 5. TierMaker Board & Poster Studio
 
 Click **Rank (`排榜`)** from your desktop Library header to open the interactive 5-tier poster board (`/@handle?tab=library&view=tiermaker`):
 
@@ -66,6 +76,6 @@ Click **Rank (`排榜`)** from your desktop Library header to open the interacti
 
 ---
 
-## 5. Multilingual Titles & Multi-Source Linking
+## 6. Multilingual Titles, Verified Badges & Multi-Source Linking
 
-A single work often lives under different titles across platforms (`极乐迪斯科`, `Disco Elysium`; `葬送的芙莉莲`, `葬送のフリーレン`, `Frieren`). `touched.page` automatically classifies and accumulates aliases per locale across extension captures, multi-source links, and Work Editor updates (`/@handle/works/:id/edit` -> **Media & Sources** tab). Searching in English, Chinese, Japanese, or Korean finds the exact same canonical work.
+A single work often lives under different titles across platforms (`极乐迪斯科`, `Disco Elysium`; `葬送的芙莉莲`, `葬送のフリーレン`, `Frieren`). `touched.page` automatically classifies and accumulates aliases per locale across extension captures, multi-source links, and Work Editor updates (`/@handle/works/:id/edit` -> **Media & Sources** tab). Searching in English, Chinese, Japanese, or Korean finds the exact same canonical work, while public pages render crisp circular Verified source badges and keep unverified personal links strictly private to the owner.

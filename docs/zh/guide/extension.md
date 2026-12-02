@@ -20,7 +20,7 @@
 在扩展面板打开 **站点规则** 即可访问内置的 **社区规则商店**，默认索引源为 **[`touched-page/extension-store`](https://github.com/touched-page/extension-store)**：
 
 - 默认拉取 `https://raw.githubusercontent.com/touched-page/extension-store/main/registry.json`；当 GitHub 暂时不可达时自动回退至当前节点的 `GET /api/extension/rules/starter.json`。
-- **官方入门包 v1.1.0**（14 条规则，覆盖 12 个跨媒介站点）：Letterboxd、MyAnimeList（动画与漫画）、Goodreads、HowLongToBeat、TapTap、IGDB、起点中文网、TMDB（电影与剧集）、哔哩哔哩番剧、微信读书、RateYourMusic、MusicBrainz。
+- **官方入门包 v1.2.0**（14 条规则，覆盖 12 个跨媒介站点，均内置声明式圆形平台徽标 `badge`）：Letterboxd、MyAnimeList（动画与漫画）、Goodreads、HowLongToBeat、TapTap、IGDB、起点中文网、TMDB（电影与剧集）、哔哩哔哩番剧、微信读书、RateYourMusic、MusicBrainz。
 - 也支持直接粘贴任意 HTTPS Raw 规则包链接或导入本地 JSON 文件。
 
 ---
@@ -38,6 +38,7 @@
 | 正则表达式 | 每条不超过 `200` 字符，自动拒绝可能引发 ReDoS 的嵌套量词 |
 | 域名匹配 | 必须显式列出具体主机名，禁止 `<all_urls>` 或裸 `*` |
 | JSON-LD 路径 | 仅允许安全点路径，禁止 `__proto__`、`prototype`、`constructor` |
+| 声明式 `badge` | 可选 `{ label, bg, fg, icon? }` — `label` 限 1–3 位 ASCII（`/^[A-Za-z0-9.+]{1,3}$/`），`bg`/`fg` 必须为 6 位十六进制色，`icon` 仅限 17 个内置白名单键；严禁原始 `<svg>`、HTML、URL 或未知字段 |
 | 错误隔离 | 单步提取失败或为空时自动跳至下一步，不中断识别 |
 
 ### 最小可用示例（Letterboxd 电影）
@@ -57,6 +58,12 @@
       "pathPattern": "^/film/([a-z0-9-]+)/?$",
       "category": "video",
       "subtype": "movie",
+      "badge": {
+        "label": "LB",
+        "bg": "#14181C",
+        "fg": "#00E054",
+        "icon": "film"
+      },
       "externalId": {
         "from": "path",
         "pattern": "^/film/([a-z0-9-]+)/?$",
@@ -93,14 +100,24 @@
 - `category`：支持 `"game" | "book" | "video" | "music" | "other"`（`video` 自动映射为 `screen`，`music` 映射为 `audio`）。
 - `externalId.from`：支持 `"path" | "query" | "selector" | "meta"`，与 `namespace` 共同组成跨节点通用的 `namespace:externalId` 作品来源键。
 - `canonicalUrlTemplate`：支持 `{id}`（提取的 `externalId`）、`{host}` 与 `$1`（`pathPattern` 第一个捕获组）。
+- `badge`（可选，`v1.2.0` 新增）：声明式圆形平台徽标 `{ label, bg, fg, icon? }`。`icon` 仅允许从 17 个安全内置键选取（`steam`、`bangumi`、`douban`、`bilibili`、`vndb`、`tmdb`、`qidian`、`weread`、`dlsite`、`fanza`、`spotify`、`netease`、`game`、`film`、`book`、`music`、`globe`）；图标键渲染单色矢量徽标，其余渲染居中字母标。所有原始 `<svg>`、HTML、远程图片 URL 或未知字段均会被本地与 CI 直接拒绝。
 - `extract`：每个字段按数组顺序逐项回退尝试，支持 `title`（必填）、`originalTitle`、`localizedTitles`、`cover`、`creator`、`releaseYear`、`subtype`。
 - 优先级：旧版自定义规则 → 内置规则 → 已启用的声明式规则包 → Open Graph 通用回退。
 
 ---
 
+## 4. 认证公开域名门控（Verified Public Domains Gate）
+
+为了让个人媒体库完全自由、同时保证公开页面不混入垃圾或私有链接，平台实行**两层域名边界**：
+
+- **个人媒体库零限制**：你可以在个人库里收录、关联、点击、编辑并随 `/api/me/export.json` 导出任意 `https://` 链接（私有书签站、独立小站或冷门资料库）；未认证域名会在作品编辑页「媒体与来源」里标注为「仅自己可见」。
+- **公开页与公共 WorkDB 严格白名单**：作品详情页（`/works/:id`）、访客浏览他人媒体库、`/@handle/touched.json` 与 `<touched-work-card>` **仅输出已认证来源链接**（官方入门包 + 权威影音书游目录）。WorkDB 绝不会在未认证域名上做跨用户聚合或合并。
+
+---
+
 ## 在线规则包校验与 URL 测试器 {#在线规则包校验与-url-测试器}
 
-使用与 `touched-page/extension-store` CI 完全一致的校验逻辑（零远程 JS、防 ReDoS 正则、显式主机名、512 KB 限制与安全 JSON-LD 路径）在线检查规则包、实测作品页 URL 提取结果，并一键复制可直接提 PR 的 `registry.json` 片段。
+使用与 `touched-page/extension-store` CI 完全一致的校验逻辑（零远程 JS、防 ReDoS 正则、显式主机名、安全 `badge` 徽标、512 KB 限制与安全 JSON-LD 路径）在线检查规则包、实时预览圆形徽标、实测作品页 URL 提取结果，并一键复制可直接提 PR 的 `registry.json` 片段。
 
 <RulePackValidator locale="zh" />
 
