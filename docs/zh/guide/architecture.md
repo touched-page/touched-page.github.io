@@ -15,10 +15,10 @@ description: 完整了解 touched.page 的四层拓扑、四层数据模型、�
 
 <ArchitectureDiagram locale="zh" />
 
-- **采集层**：桌面扩展 [`touched-page/extension`](https://github.com/touched-page/extension)（Manifest V3 + 声明式 [`extension-store`](https://github.com/touched-page/extension-store) 规则商店）与 [`touched-page/touched-android`](https://github.com/touched-page/touched-android)（`ACTION_SEND` 系统分享 + 端侧 `window.TouchedNative` 元数据抓取）使用作用域 `tp_live_...` Bearer 密钥，可同等写入主站或任意自建 `touched-node`。
-- **节点与存储层**：[`touched-page/touched-node`](https://github.com/touched-page/touched-node) 单容器内置嵌入式 **PGlite**（也支持外接 PostgreSQL），可终身离线自治；需要跨媒介发现与 WorkDB 聚合时，可在 `/cloud` 可选桥接一个免费主站账号。
-- **开放协议层**：每个公开空间输出带 `Access-Control-Allow-Origin: *` 的 `touched.json`（`touched.page/v1`）与 RSS；所有者随时可导出 `following.opml`、`following.json` 与幂等恢复的 `touched.page/backup/v1` 全量备份。
-- **消费与分发层**：读者的浏览器通过 CORS 直接拉取同好公开的独立节点（零服务端 SSRF），并按时间智能去重；[`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) 支持在 Vercel 一键部署零数据库个人站点并构建 `<touched-work-card>` 外链卡片；[`touched-page/mcp`](https://github.com/touched-page/mcp) 通过远程无状态 `/mcp` 与本地 `stdio` 向 Claude Desktop、Cursor、OpenCode 与 OpenChamber 提供 12 个安全工具。
+- **采集与站内联邦目录层**：站内 **联邦目录搜索**（`/works/search` 与 `+ 添加作品`）直连官方公开 API（**Bangumi、Steam、VNDB、iTunes / Apple Music、Google Books**，可选 **TMDB / IGDB**），配 4 层韧性保护（令牌桶限流 + 60 秒熔断 + Singleflight 并发合并 + 24 小时 LRU 缓存 + 两级封面回退）并采用一键懒写入 WorkDB。桌面扩展 [`touched-page/extension`](https://github.com/touched-page/extension)（Manifest V3 + [`extension-store`](https://github.com/touched-page/extension-store)）与 [`touched-page/touched-android`](https://github.com/touched-page/touched-android)（`ACTION_SEND` + 端侧 `window.TouchedNative`）共用作用域 `tp_live_...` Bearer 密钥写入主站或自建节点。
+- **节点存储与实时同步层**：[`touched-page/touched-node`](https://github.com/touched-page/touched-node) 单容器内置嵌入式 **PGlite**（也支持外接 PostgreSQL），可在 `/cloud` 可选桥接免费主站账号。托管主站提供本人专属鉴权 WebSocket（`/api/me/ws`），收到扩展、手机端或 MCP 新收录时静默局部热刷 `<main>`，保留滚动位置并在用户正在输入、弹窗开启或排榜未保存时自动挂起。
+- **开放协议层（State Snapshot，不做事件溯源）**：每个公开空间输出带 `Access-Control-Allow-Origin: *` 的 `touched.json`（`touched.page/v1`）与 RSS；所有者随时导出 `following.opml`、`following.json` 与幂等恢复的 `touched.page/backup/v1`。我们刻意采用可编辑的状态快照模型以保留瞬时改档、设私密与完整撤回权（不推给用户私钥管理门槛），同时在协议层预留 `pubkey` / `relays` / `sig` 前向槽位。
+- **消费与原生交互外壳层**：浏览器通过 CORS 直接拉取同好公开独立节点（零服务端 SSRF）并按时间智能去重；Web 客户端提供 0ms 软切页骨架屏、移动端 `/settings` iOS 二级钻取卡片、纯净碳黑画廊（`#09090B`）+ 瓷白亮色（`#F4F5F8`，配 `tp_theme` SSR Cookie 与 `color-scheme: only light`）；[`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) 部署零数据库 Vercel 站点与 `<touched-work-card>`；[`touched-page/mcp`](https://github.com/touched-page/mcp) 提供 12 个安全工具。
 
 ---
 
@@ -59,14 +59,14 @@ description: 完整了解 touched.page 的四层拓扑、四层数据模型、�
 
 ## 4. 硬性工程底线（隐私、安全与 NSFW）
 
-1. **外部 OAuth 仅作凭据**：GitHub / Linux.DO 与邮箱仅用于登录鉴权与防滥用，绝不自动抄录或公开外部用户名、头像与外部主页；外部账号徽章与个人博客外链默认关闭，需本人在设置页主动开启。
+1. **外部 OAuth 仅作凭据与账户主权护栏**：GitHub / Linux.DO 与邮箱仅用于登录鉴权与防滥用，绝不自动抄录外部用户名、头像与主页；外部账号徽章与个人博客外链默认关闭。OAuth 解绑强制二次确认并对唯一登录方式返回 `409` 防锁死；修改 `@handle` 走独立确认弹窗并设 7 天冷却；`defaultWorkVisibility` 允许用户自定新入库作品默认「公开」或「私密」。
 2. **NSFW 文本与媒体彻底分离（Option A + NIP-36）**：
-   - 标记 NSFW 的作品封面与背景图**绝不经过 `/api/proxy/image` 代理**、**绝不落盘缓存在服务器**、**绝不出现在 `og:image` / `twitter:image` 分享预览中**。
+   - 标记 NSFW 的作品封面与背景图**绝不经过 `/api/proxy/image` 代理**、**绝不落盘缓存在服务器**、**绝不出现在 `og:image` / `twitter:image` 分享预览中**（含站内目录搜索封面回退链）。
    - 未登录访客的首页与搜索严格屏蔽 NSFW 条目；登录用户在设置页自由切换「隐藏」「模糊（默认）」「显示」。
    - 公开 `touched.json` 按 NIP-36 约定输出 `"contentWarning": "nsfw"`（安全内容省略该字段），供跨节点浏览器端按读者偏好安全渲染。
 3. **跨节点阅读零 SSRF**：外部节点订阅与主动开启的独立节点直连全部在读者浏览器内直连完成（`mode: "cors"`、`credentials: "omit"`、安全 DOM 文本渲染），服务端从不代用户请求不受信任的外部 URL。
 4. **非对抗性交互默认**：评价关闭评论区（`403`）杜绝「评分出警」；同日纯打分自动折叠；静音列表（`user_mutes`）永久仅本人可见且仅随鉴权全量备份迁移。
-5. **认证公开域名门控与私密起草守卫**：个人库允许私密保存和导出任意 `https://` 外链，但公开作品页、访客媒体库、`touched.json`、`<touched-work-card>` 与公共 WorkDB 聚合仅输出和合并认证白名单域名（统一渲染声明式圆形徽标）；MCP `draft_post` 强制保存为 `visibility: "private"` 草稿。
+5. **认证公开域名门控、官方标准圆标与私密起草守卫**：个人库允许私密保存和导出任意 `https://` 外链，但公开作品页、访客媒体库、`touched.json`、`<touched-work-card>` 与公共 WorkDB 聚合仅输出和合并认证白名单域名，并由 `site-rules/v1` 安全 `badge` 与 Simple Icons 官方矢量标 / 饱满几何字标（`VN`、`ES`、`DL`）统一驱动；MCP `draft_post` 强制保存为 `visibility: "private"` 草稿。
 
 ---
 

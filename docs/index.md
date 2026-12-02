@@ -2,12 +2,12 @@
 layout: home
 title: touched.page
 titleTemplate: Personal Media Library, Blog & Open Discovery Protocol
-description: Keep what touched you. Find who felt it too. Organize games, films, anime, books, and albums in one Personal Media Library, connect AI via MCP, and own your data on an open protocol.
+description: Organize games, films, anime, books, and albums in one Personal Media Library, search official catalogs in-app, find kindred people via white-box taste overlap, and own your data on an open protocol.
 
 hero:
   name: touched.page
-  text: Meet people touched by the same works.
-  tagline: Keep what touched you. Find who felt it too. A cross-medium Personal Media Library, personal blog, MCP server, and white-box discovery network you can use hosted or self-host in one container.
+  text: Meet people through works and writing.
+  tagline: A cross-medium Personal Media Library, personal blog, federated catalog search, MCP server, and white-box discovery network. Works for N = 1 offline or hosted, with default pseudonymity and full data exit.
   actions:
     - theme: brand
       text: Open touched.page
@@ -22,10 +22,10 @@ hero:
 
 <section class="tp-landing-section">
   <div class="tp-section-head">
-    <div class="tp-section-eyebrow">Real Interface · Light & Dark</div>
-    <h2 class="tp-section-title">Deep capability underneath. Calm progressive UI on top.</h2>
+    <div class="tp-section-eyebrow">Real Interface · Pure Carbon Dark & Porcelain Light</div>
+    <h2 class="tp-section-title">Playnite workbench, Emby theater, Steam wall, calm reading.</h2>
     <p class="tp-section-lead">
-      Switch tabs below to inspect the white-box discovery stream, desktop library workbench, playlist-style shareable topic page, 5-tier board, mobile glass filter, and self-hosted Cloud Bridge. Toggle the site theme in the top bar for native Light and Dark captures.
+      Inspect the white-box discovery stream, desktop library workbench, dual-tab work page, shareable <code>/t/:id</code> topic, in-app federated catalog search, 5-tier board, mobile app shell, and iOS-style mobile settings. Toggle the top-bar theme switch for live Pure Carbon Dark (<code>#09090B</code>) and Porcelain Light (<code>#F4F5F8</code>) 2× captures.
     </p>
   </div>
   <ShowcaseTabs locale="en" />
@@ -34,9 +34,9 @@ hero:
 <section class="tp-landing-section">
   <div class="tp-section-head">
     <div class="tp-section-eyebrow">Core Paradigm</div>
-    <h2 class="tp-section-title">People and works are mutual currency across media.</h2>
+    <h2 class="tp-section-title">No global averages. People and works are mutual currency.</h2>
     <p class="tp-section-lead">
-      Single-medium rating sites lock you into one silo and flatten taste into a global average. On touched.page, honest reviews anchor your taste across games, anime, books, and records—so someone who rated the same RPG top tier can lead you to a novel or album you would never have searched for.
+      Every big catalog is trapped inside one medium's business model (Steam sells games, Goodreads sells books, Letterboxd tracks films) and flattens human taste into an average score. On <code>touched.page</code>, honest subjective tiers across all four media reveal people who share your exact taste—and following them surfaces cross-medium gems you would never search for.
     </p>
   </div>
   <BipartiteGraph locale="en" />
@@ -45,21 +45,21 @@ hero:
 <section class="tp-landing-section">
   <div class="tp-pillars-grid">
     <div class="tp-pillar-card">
-      <h3>Personal tool first, discovery second</h3>
+      <h3>N = 1 personal tool first</h3>
       <p>
-        Even with zero followers, touched.page is a fast cross-platform media library and blog. Organize works across 7 system lists, subjective 5-tier rankings, shareable <code>/t/:id</code> topics, tags, and linked Markdown posts—plus plug straight into Claude or Cursor via MCP.
+        Even with zero followers or no hub, <code>touched.page</code> is a fast personal media library and blog: strictly 2 content concepts (<strong>Reviews</strong> + <strong>Posts</strong>), subjective 5-tier rankings, in-app federated search across Bangumi, Steam, VNDB, Apple Music & Google Books, shareable <code>/t/:id</code> topics, real-time WebSocket space sync, and official MCP for Claude / Cursor / OpenCode.
       </p>
     </div>
     <div class="tp-pillar-card">
-      <h3>Non-adversarial by construction</h3>
+      <h3>Default anonymity & full withdrawal</h3>
       <p>
-        Pseudonymous by default (external OAuth never copies your profile). Reviews are non-commentable to stop score-policing, posts stay open for real discussion, mutes are strictly private, verified domains gate public links, and NSFW covers never pass through server image proxies.
+        Media taste is personal. External OAuth is strictly a login key—never auto-copied to your profile. All bindings default private, reviews disable replies to stop score-policing, mutes stay private forever, OAuth unbind enforces lockout protection, handle changes carry a 7-day cooldown, and NSFW covers load browser-direct with zero server proxying.
       </p>
     </div>
     <div class="tp-pillar-card">
       <h3>Strong distribution, weak center</h3>
       <p>
-        Every public space publishes CORS-enabled <code>touched.json</code> and RSS. Export full backups and OPML anytime, self-host <code>touched-node</code> on embedded PGlite, and let followers pull your self-hosted node directly from their browser.
+        We borrow Nostr's text/media separation and data sovereignty without forcing Event-Sourcing or key-management onto a mutable library. Every space publishes CORS <code>touched.json</code> and RSS, exports idempotent JSON/OPML backups, self-hosts in one <code>touched-node</code> container on PGlite, and supports browser-direct peer node pulls.
       </p>
     </div>
   </div>
@@ -70,7 +70,7 @@ hero:
     <div class="tp-section-eyebrow">Open-Core Ecosystem · MIT Licensed</div>
     <h2 class="tp-section-title">Open repositories and one protocol you can fork, self-host, or extend.</h2>
     <p class="tp-section-lead">
-      Every personal node, zero-DB frontend, browser extension, declarative rule store, Android shell, MCP server, and public protocol lives in the open under the <code>touched-page</code> GitHub organization.
+      Self-hosted personal node, zero-DB Vercel frontend, Manifest V3 extension, declarative rule store, Android thin-shell (<code>touched</code>), official MCP server, and <code>touched.json v1</code> all live openly under the <code>touched-page</code> GitHub organization.
     </p>
   </div>
   <EcosystemGrid locale="en" />
@@ -81,7 +81,7 @@ hero:
     <div class="tp-cocreate-copy">
       <h2>Build the cross-medium web with us</h2>
       <p>
-        Add a 10-line declarative JSON rule and circular badge for your favorite site, connect your AI workflow over MCP, publish a <code>touched.json</code> endpoint from your own blog, or hack on the self-hosted node and Android shell.
+        Add a 10-line declarative JSON rule and safe circular badge for your favorite media site, connect your AI assistant via MCP, serve <code>touched.json</code> from your own blog, or run <code>touched-node</code> on your home server.
       </p>
     </div>
     <div class="tp-cocreate-actions">

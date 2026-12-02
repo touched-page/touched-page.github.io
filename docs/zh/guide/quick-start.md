@@ -13,9 +13,9 @@
 ## 方式一：直接使用 `https://touched.page`（30 秒）
 
 1. 访问 **[https://touched.page/login](https://touched.page/login)**，通过 GitHub、Linux.DO 或邮箱登录。
-2. 首次登录会进入 `/onboarding` 自主设定独立的 `@handle` 与昵称；系统绝不会抄录外部 OAuth 账号的用户名、头像或主页链接。
-3. 安装 **[桌面浏览器扩展](/zh/guide/extension)**（移动端可使用 **[Android 薄壳客户端](/zh/guide/android)**），顺手收录 3–5 部你真正打过分的游戏、动画、书或唱片。
-4. 回到首页 `/`（「推荐」栏）即可看到带白盒品味交集理由的跨媒介内容；进入右上角头像里的 **`库`**（`/@handle?tab=library`）即可建立主题清单与五档排榜。
+2. 首次登录会进入 `/onboarding` 自主设定独立的 `@handle` 与展示名；系统绝不抄录外部 OAuth 的用户名、头像或主页链接，你也可以随时在 `/settings` 调整新作品的 **默认可见性**（公开或私密）。
+3. 无需安装任何插件，点击媒体库右上角 **`+`** 或访问 **`/works/search`**，即可直接站内搜索 Bangumi、Steam、VNDB、Apple Music、Google Books 官方目录一键入库；桌面端还可配合 **[浏览器扩展](/zh/guide/extension)**，手机端可用 **[Android 薄壳客户端（`touched`）](/zh/guide/android)**。
+4. 回到首页 `/`（「推荐」栏）即可看到带白盒品味交集理由的跨媒介内容（流顶随时可一键关闭「个性化」）；进入个人空间 **`库`**（`/@handle?tab=library`）即可建立可分享 `/t/:id` 主题清单与五档排榜。
 
 ---
 

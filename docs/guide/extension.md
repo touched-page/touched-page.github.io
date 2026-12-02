@@ -11,7 +11,7 @@ The **[`touched-page/extension`](https://github.com/touched-page/extension)** Ma
 3. Click the `touched.page` icon to open connection settings:
    - **Server URL**: `https://touched.page` (or your self-hosted node domain, e.g. `https://library.example.com`, with no trailing slash).
    - **API Key**: A scoped `tp_live_...` key (`read:self` + `mark:write`) from `/settings`, or your `touched-node` `OWNER_KEY`.
-4. Click **Verify Connection**. Open any supported work page (Steam, Douban, Bangumi, VNDB, TMDB, Letterboxd, Goodreads, Qidian, etc.) to capture, rate, tag, link multiple platform sources, and edit your review in place.
+4. Click **Verify Connection**. Open any supported work page (Steam, Douban, Bangumi, VNDB, TMDB, Letterboxd, Goodreads, Qidian, etc.) to capture, rate, tag, link multiple platform sources, and edit your review in place. New captures honor your **`defaultVisibility`** preference (`public` by default, aligned with `/settings` Default Work Visibility, toggleable to `private` per item).
 
 ---
 
@@ -100,7 +100,7 @@ Rule packs contain **declarative JSON only**—CSS selectors, HTML attributes (i
 - `category`: `"game" | "book" | "video" | "music" | "other"` (`video` maps to `screen`, `music` maps to `audio`).
 - `externalId.from`: `"path" | "query" | "selector" | "meta"` — paired with `namespace` to form the portable `namespace:externalId` work key.
 - `canonicalUrlTemplate`: Supports `{id}` (extracted `externalId`), `{host}`, and `$1` (first capture group of `pathPattern`).
-- `badge` (optional, introduced in `v1.2.0`): Strict declarative circular source badge `{ label, bg, fg, icon? }`. `icon` accepts one of 17 built-in keys (`steam`, `bangumi`, `douban`, `bilibili`, `vndb`, `tmdb`, `qidian`, `weread`, `dlsite`, `fanza`, `spotify`, `netease`, `game`, `film`, `book`, `music`, `globe`). Iconic keys render crisp monochrome vectors; other keys render centered monograms. Raw SVG strings, HTML, CSS URLs, and unknown keys are rejected at import and CI.
+- `badge` (optional, introduced in `v1.2.0`): Strict declarative circular source badge `{ label, bg, fg, icon? }`. `icon` accepts one of 17 built-in keys (`steam`, `bangumi`, `douban`, `bilibili`, `vndb`, `tmdb`, `qidian`, `weread`, `dlsite`, `fanza`, `spotify`, `netease`, `game`, `film`, `book`, `music`, `globe`). Major brand keys render official Simple Icons paths and monogram keys (`VN`, `ES`, `DL`) render bold geometric letterforms. Raw SVG strings, HTML, CSS URLs, and unknown keys are rejected at import and CI.
 - `extract`: Ordered fallback arrays for `title` (required), `originalTitle`, `localizedTitles`, `cover`, `creator`, `releaseYear`, and `subtype`.
 - Resolution priority: legacy custom rules -> built-in rules -> enabled declarative rule packs -> Open Graph fallback.
 

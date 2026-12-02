@@ -29,7 +29,7 @@ const tabs = computed<TabDef[]>(() => {
         id: 'discover',
         label: '发现流（推荐）',
         shortLabel: '发现流',
-        caption: '右侧 80×120 海报与白盒品味交集直接标明「共同 4 部 · 2 部同为「夯」」，右栏「按作品找同好」，NSFW 封面默认本地模糊且不经服务端代理缓存。',
+        caption: '纯净碳黑画廊（#09090B）与瓷白亮色（#F4F5F8）双态自适应：白盒标出「共同 11 部 · 5 部同为「夯」」，流顶提供一键关闭个性化开关，右栏「按作品找同好」。',
         urlLabel: 'touched.page/?tab=recommended',
         lightSrc: `${dir}/discover-light.png`,
         darkSrc: `${dir}/discover-dark.png`,
@@ -38,47 +38,66 @@ const tabs = computed<TabDef[]>(() => {
         id: 'library',
         label: '个人媒体库',
         shortLabel: '媒体库',
-        caption: '游戏、动画、书籍与唱片归于同一套工作台：左侧五档分类树与主题筛选，右侧阅读舞台展示已认证平台圆形徽标、摘录评语、自定义标签与关联随笔。',
-        urlLabel: 'touched.page/@lin?tab=library',
+        caption: 'Playnite 左侧目录树 + Emby 右侧氛围舞台：内置 Simple Icons 官方 Steam / Bangumi 与几何 VN 来源圆标，私密条目只显示纯净单色锁头，归档沉底隔离。',
+        urlLabel: 'touched.page/@chenmo?tab=library',
         lightSrc: `${dir}/library-light.png`,
         darkSrc: `${dir}/library-dark.png`,
+      },
+      {
+        id: 'work-detail',
+        label: '作品详情页',
+        shortLabel: '作品页',
+        caption: 'Hero 常驻顶部 + 下方「评价 | 随笔」双 Tab，支持无刷新「同频优先 | 最新 | 最热」三态排序与默认 2 列卡片式 / 多行列表切换，评价永久禁评防出警。',
+        urlLabel: 'touched.page/works/k7m4p9x2',
+        lightSrc: `${dir}/work-detail-light.png`,
+        darkSrc: `${dir}/work-detail-dark.png`,
       },
       {
         id: 'topic-share',
         label: '分享主题（/t/:id）',
         shortLabel: '分享主题',
-        caption: '歌单式可分享主题页：2×2 安全封面拼接、无刷新切换「列表 / 排榜」、80×120 作品曲目单，并支持公开 / 仅凭链接 / 私密三态可见性。',
-        urlLabel: 'touched.page/t/k9p4m2x7',
+        caption: '歌单式独立分享页：2×2 安全封面拼接、无刷新切换「列表 / 排榜」、80×120 曲目单，并支持公开 / 仅凭链接 / 私密三态可见性。',
+        urlLabel: 'touched.page/t/t8r4m6x2',
         lightSrc: `${dir}/topic-share-light.png`,
         darkSrc: `${dir}/topic-share-dark.png`,
+      },
+      {
+        id: 'catalog-search',
+        label: '站内目录搜索',
+        shortLabel: '搜目录',
+        caption: '站内直搜官方开放目录（Bangumi / Steam / VNDB / Apple Music / Google Books，可选 TMDB / IGDB）：4 层韧性保护、两级封面回退，一键懒写入 WorkDB 入库。',
+        urlLabel: 'touched.page/works/search',
+        lightSrc: `${dir}/catalog-search-light.png`,
+        darkSrc: `${dir}/catalog-search-dark.png`,
       },
       {
         id: 'tiermaker',
         label: '五档排榜',
         shortLabel: '排榜',
-        caption: '用主观五档（夯 · 顶级 · 人上人 · NPC · 拉完了）替代全局均分，支持全局排榜与单主题排榜，并可一键导出高清海报。',
-        urlLabel: 'touched.page/@lin?tab=library&view=tiermaker',
+        caption: '用主观五档（夯 · 顶级 · 人上人 · NPC · 拉完了）替代大众均分，支持全局与单主题独立排榜、海报高度缩放与高清海报导出。',
+        urlLabel: 'touched.page/@chenmo?tab=library&view=tiermaker',
         lightSrc: `${dir}/tiermaker-light.png`,
         darkSrc: `${dir}/tiermaker-dark.png`,
       },
       {
-        id: 'mobile',
-        label: '移动端与筛选',
-        shortLabel: '手机端',
-        caption: '单行 36px 对称工具栏配合毛玻璃筛选弹层，访客模式可一键切「共同品味 / 未看宝藏」，底部悬浮液态玻璃导航（TA · 随笔 · 库）。',
-        urlLabel: 'touched.page/@aki?tab=library',
-        lightSrc: `${dir}/mobile-feed-light.png`,
-        darkSrc: `${dir}/mobile-feed-dark.png`,
+        id: 'mobile-app',
+        label: '移动端媒体库',
+        shortLabel: '手机库',
+        caption: '原生 App 交互框架：底部悬浮液态玻璃导航与 0ms 软切页骨架屏、36px 对称单行工具栏、无外框细线列表配纯净锁头徽标，隐藏传统网页页脚。',
+        urlLabel: 'touched.page/@chenmo?tab=library',
+        lightSrc: `${dir}/mobile-app-light.png`,
+        darkSrc: `${dir}/mobile-app-dark.png`,
         mobile: true,
       },
       {
-        id: 'node',
-        label: '自建节点（touched-node）',
-        shortLabel: '自部署',
-        caption: '单容器 Docker + 嵌入式 PGlite 独立运行，数据与密钥完全本地自治；随时可在 /cloud 双向桥接云端账号并开启独立节点直连。',
-        urlLabel: 'library.lin.example/cloud',
-        lightSrc: `${dir}/node-cloud-light.png`,
-        darkSrc: `${dir}/node-cloud-dark.png`,
+        id: 'mobile-settings',
+        label: '移动端设置',
+        shortLabel: '手机设置',
+        caption: '移动端 /settings 采用 iOS 二级钻取菜单 + 分组圆角卡片，单色线性图标分区收纳资料、密钥/MCP、协议备份与隐私偏好，零盒中套盒。',
+        urlLabel: 'touched.page/settings',
+        lightSrc: `${dir}/mobile-settings-light.png`,
+        darkSrc: `${dir}/mobile-settings-dark.png`,
+        mobile: true,
       },
     ];
   }
@@ -87,7 +106,7 @@ const tabs = computed<TabDef[]>(() => {
       id: 'discover',
       label: 'Discover (For You)',
       shortLabel: 'Discover',
-      caption: 'Right-aligned 80×120 posters with white-box overlap ("4 shared · 2 both rated S") instead of black-box engagement scores. Right rail surfaces people by work; NSFW covers blur locally with zero server proxying.',
+      caption: 'Pure Carbon Gallery Dark (#09090B) and Porcelain Light (#F4F5F8): white-box overlap ("11 shared · 5 both rated S"), 1-tap Personalized off-switch, and right discovery rail.',
       urlLabel: 'touched.page/?tab=recommended',
       lightSrc: `${dir}/discover-light.png`,
       darkSrc: `${dir}/discover-dark.png`,
@@ -96,47 +115,66 @@ const tabs = computed<TabDef[]>(() => {
       id: 'library',
       label: 'Personal Library',
       shortLabel: 'Library',
-      caption: 'Games, anime, books, and records in one workbench: 5-tier tree and glass filters on the left; verified circular source badges, pull-quote review, tags, and related posts on the right.',
-      urlLabel: 'touched.page/@lin?tab=library',
+      caption: 'Playnite-style left tree paired with an Emby ambient stage: official Simple Icons Steam & Bangumi badges, geometric VN monogram, pure monochrome lock icon for private items, and isolated Archive footer.',
+      urlLabel: 'touched.page/@maren?tab=library',
       lightSrc: `${dir}/library-light.png`,
       darkSrc: `${dir}/library-dark.png`,
     },
     {
+      id: 'work-detail',
+      label: 'Work Detail',
+      shortLabel: 'Work',
+      caption: 'Pinned hero with Reviews | Posts dual tabs, zero-flash For You | Latest | Top sorting, 2-column card grid / list switch, official source badges, and non-commentable reviews.',
+      urlLabel: 'touched.page/works/k7m4p9x2',
+      lightSrc: `${dir}/work-detail-light.png`,
+      darkSrc: `${dir}/work-detail-dark.png`,
+    },
+    {
       id: 'topic-share',
-      label: 'Shareable Topic (/t/:id)',
+      label: 'Shareable Topic',
       shortLabel: 'Topic',
-      caption: 'Playlist-style shareable topic page with a 2×2 safe-cover mosaic, instant List | Tier toggle, 80×120 tracklist rows, and Public / Unlisted / Private visibility control.',
-      urlLabel: 'touched.page/t/k9p4m2x7',
+      caption: 'Playlist-style /t/:id page with a 2×2 safe-cover mosaic, zero-reload List | Tier toggle, 80×120 tracklist rows, and Public / Unlisted / Private visibility.',
+      urlLabel: 'touched.page/t/t8r4m6x2',
       lightSrc: `${dir}/topic-share-light.png`,
       darkSrc: `${dir}/topic-share-dark.png`,
+    },
+    {
+      id: 'catalog-search',
+      label: 'Catalog Search',
+      shortLabel: 'Catalog',
+      caption: 'In-app federated official-API search across Bangumi, Steam, VNDB, Apple Music, and Google Books (plus optional TMDB / IGDB), with 4-layer resilience, 2-step cover fallback, and 1-click lazy materialization.',
+      urlLabel: 'touched.page/works/search',
+      lightSrc: `${dir}/catalog-search-light.png`,
+      darkSrc: `${dir}/catalog-search-dark.png`,
     },
     {
       id: 'tiermaker',
       label: 'TierMaker Board',
       shortLabel: 'TierMaker',
-      caption: 'Subjective 5-tier ranking (S · A · B · C · D) replaces flat 0–10 averages. Rank globally or inside any custom topic, then export a high-DPI poster.',
-      urlLabel: 'touched.page/@lin?tab=library&view=tiermaker',
+      caption: 'Subjective 5-tier ranking (S · A · B · C · D) replaces global averages. Rank globally or inside any custom topic, zoom posters smoothly, and export PNG charts.',
+      urlLabel: 'touched.page/@maren?tab=library&view=tiermaker',
       lightSrc: `${dir}/tiermaker-light.png`,
       darkSrc: `${dir}/tiermaker-dark.png`,
     },
     {
-      id: 'mobile',
-      label: 'Mobile & Glass Filter',
+      id: 'mobile-app',
+      label: 'Mobile App Shell',
       shortLabel: 'Mobile',
-      caption: 'Symmetric 36px toolbar and glass filter popover across topics, tiers, media types, Taste Match (Shared Taste / Unseen Gems), and tags—paired with the Them · Posts · Library floating dock.',
-      urlLabel: 'touched.page/@aki?tab=library',
-      lightSrc: `${dir}/mobile-feed-light.png`,
-      darkSrc: `${dir}/mobile-feed-dark.png`,
+      caption: 'Native-feel mobile shell: floating liquid-glass bottom dock with 0ms soft-nav skeletons, symmetric 36px toolbar, borderless hairline list with pure monochrome lock icons, and zero web footer.',
+      urlLabel: 'touched.page/@maren?tab=library',
+      lightSrc: `${dir}/mobile-app-light.png`,
+      darkSrc: `${dir}/mobile-app-dark.png`,
       mobile: true,
     },
     {
-      id: 'node',
-      label: 'Self-Hosted (touched-node)',
-      shortLabel: 'Self-Host',
-      caption: 'Single-container Docker backed by embedded PGlite. Run offline forever, or link a free cloud account at /cloud for WorkDB sync and opt-in Direct Node Pull.',
-      urlLabel: 'library.lin.example/cloud',
-      lightSrc: `${dir}/node-cloud-light.png`,
-      darkSrc: `${dir}/node-cloud-dark.png`,
+      id: 'mobile-settings',
+      label: 'Mobile Settings',
+      shortLabel: 'Settings',
+      caption: 'Mobile /settings iOS-style drill-down overview with grouped inset cards and monochrome icons for Profile, Keys & MCP, Data & Protocol, and Account privacy.',
+      urlLabel: 'touched.page/settings',
+      lightSrc: `${dir}/mobile-settings-light.png`,
+      darkSrc: `${dir}/mobile-settings-dark.png`,
+      mobile: true,
     },
   ];
 });
@@ -199,10 +237,12 @@ onBeforeUnmount(() => {
         >
           <svg v-if="tab.id === 'discover'" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
           <svg v-else-if="tab.id === 'library'" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/></svg>
+          <svg v-else-if="tab.id === 'work-detail'" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="21" x2="9" y2="10"/></svg>
           <svg v-else-if="tab.id === 'topic-share'" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <svg v-else-if="tab.id === 'catalog-search'" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <svg v-else-if="tab.id === 'tiermaker'" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
-          <svg v-else-if="tab.id === 'mobile'" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-          <svg v-else width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></svg>
+          <svg v-else-if="tab.id === 'mobile-app'" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <svg v-else width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="11" cy="18" r="2"/></svg>
           <span class="tp-tab-label-full">{{ tab.label }}</span>
           <span class="tp-tab-label-short">{{ tab.shortLabel }}</span>
         </button>
@@ -250,10 +290,10 @@ onBeforeUnmount(() => {
       <p class="tp-showcase-caption">{{ activeTab.caption }}</p>
       <span class="tp-showcase-theme-hint">
         <span class="tp-only-light-inline">
-          {{ locale === 'zh' ? '浅色截图 · 顶栏可切深色 · 点击图片放大' : 'Light capture · Toggle top bar for Dark · Tap to zoom' }}
+          {{ locale === 'zh' ? '浅色实拍 · 顶栏可切碳黑暗色 · 点击放大' : 'Porcelain Light · Toggle top bar for Carbon Dark · Click to zoom' }}
         </span>
         <span class="tp-only-dark-inline">
-          {{ locale === 'zh' ? '深色截图 · 顶栏可切浅色 · 点击图片放大' : 'Dark capture · Toggle top bar for Light · Tap to zoom' }}
+          {{ locale === 'zh' ? '碳黑暗色实拍 · 顶栏可切瓷白浅色 · 点击放大' : 'Pure Carbon Dark · Toggle top bar for Porcelain Light · Click to zoom' }}
         </span>
       </span>
     </div>
@@ -309,7 +349,7 @@ onBeforeUnmount(() => {
 .tp-tab-label-short { display: none; }
 .tp-showcase-stage { display: flex; justify-content: center; align-items: center; width: 100%; aspect-ratio: 16 / 10.48; border-radius: 18px; background: var(--tp-doc-stage-bg); overflow: hidden; }
 .tp-showcase-frame { width: 100%; height: 100%; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; border: 1px solid var(--tp-doc-frame-bezel); background: var(--vp-c-bg-soft); box-shadow: var(--tp-doc-shadow); }
-.tp-showcase-frame.is-mobile-frame { width: auto; height: calc(100% - 20px); max-width: 100%; aspect-ratio: 1 / 2; border-radius: 24px; }
+.tp-showcase-frame.is-mobile-frame { width: auto; height: calc(100% - 20px); max-width: 100%; aspect-ratio: 390 / 844; border-radius: 24px; }
 .tp-showcase-frame.is-mobile-frame .tp-showcase-chrome { display: none; }
 .tp-showcase-chrome { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 32px; padding: 0 12px; background: var(--tp-doc-frame-bar); border-bottom: 1px solid var(--vp-c-divider); flex-shrink: 0; }
 .tp-chrome-dots { display: flex; gap: 5px; flex-shrink: 0; }

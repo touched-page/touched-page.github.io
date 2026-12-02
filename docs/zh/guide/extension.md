@@ -11,7 +11,7 @@
 3. 点击工具栏中的 `touched.page` 图标填写连接信息：
    - **服务器地址**：主站填 `https://touched.page`，自建节点填你的域名（例如 `https://library.example.com`，不含末尾斜杠）。
    - **API Key**：在主站 `/settings` 生成的 `tp_live_...` 密钥（勾选 `read:self` 与 `mark:write`），或自建节点 `.env` 中的 `OWNER_KEY`。
-4. 点击 **验证连接** 后，在 Steam、豆瓣、Bangumi、VNDB、TMDB、Letterboxd、起点中文网、微信读书等作品页即可直接一键收录、绑定多平台来源、打分、加标签与写评语。
+4. 点击 **验证连接** 后，在 Steam、豆瓣、Bangumi、VNDB、TMDB、Letterboxd、起点中文网、微信读书等作品页即可直接一键收录、绑定多平台来源、打分、加标签与写评语。新收录条目自动遵循你的 **`defaultVisibility`** 偏好（默认 `public`，与 `/settings` 新入库默认可见性一致，也可在弹窗内单条切私密）。
 
 ---
 

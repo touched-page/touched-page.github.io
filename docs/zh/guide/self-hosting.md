@@ -2,7 +2,10 @@
 
 [`touched-page/touched-node`](https://github.com/touched-page/touched-node)（MIT 协议）是 `touched.page` 官方开源的单人个人媒体库、博客与开放协议节点。
 
-它提供预构建多架构 Docker 镜像（`ghcr.io/touched-page/touched-node:latest`，原生支持 `linux/amd64` 与 `linux/arm64`），默认内置嵌入式 **PGlite** 数据库——无需外置 PostgreSQL、无需 OAuth 登录，开箱兼容桌面扩展与 Android 薄壳客户端，并可选开启免费云端桥接与独立节点直连。
+它提供预构建多架构 Docker 镜像（`ghcr.io/touched-page/touched-node:latest`，原生支持 `linux/amd64` 与 `linux/arm64`），默认内置嵌入式 **PGlite** 数据库——无需外置 PostgreSQL、无需 OAuth 登录，原生自带 **站内联邦目录搜索**（Bangumi / Steam / VNDB / Apple Music / Google Books）与 `/mcp` 服务端，开箱兼容桌面扩展与 Android 薄壳客户端，并可选开启免费云端桥接与独立节点直连。
+
+<img src="/screenshots/zh/node-cloud-light.png" alt="touched-node 云端桥接与独立节点直连（浅色）" class="tp-only-light-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
+<img src="/screenshots/zh/node-cloud-dark.png" alt="touched-node 云端桥接与独立节点直连（深色）" class="tp-only-dark-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
 
 ---
 

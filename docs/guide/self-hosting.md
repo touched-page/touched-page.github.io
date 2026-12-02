@@ -2,7 +2,10 @@
 
 [`touched-page/touched-node`](https://github.com/touched-page/touched-node) (MIT License) is the open-core single-user Personal Media Library, blog, and open-protocol node for `touched.page`.
 
-It runs from a single multi-arch Docker image (`ghcr.io/touched-page/touched-node:latest`, supporting `linux/amd64` and `linux/arm64`) with **embedded PGlite** by default—zero external database setup, zero OAuth dependency, full browser extension and Android client compatibility, and optional Cloud Bridge + Direct Node Pull.
+It runs from a single multi-arch Docker image (`ghcr.io/touched-page/touched-node:latest`, supporting `linux/amd64` and `linux/arm64`) with **embedded PGlite** by default—zero external database setup, zero OAuth dependency, built-in **in-app federated catalog search** (Bangumi / Steam / VNDB / Apple Music / Google Books), built-in `/mcp` endpoint, full browser extension and Android client compatibility, and optional Cloud Bridge + Direct Node Pull.
+
+<img src="/screenshots/en/node-cloud-light.png" alt="touched-node Cloud Bridge & Direct Node Pull (Light)" class="tp-only-light-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
+<img src="/screenshots/en/node-cloud-dark.png" alt="touched-node Cloud Bridge & Direct Node Pull (Dark)" class="tp-only-dark-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
 
 ---
 
