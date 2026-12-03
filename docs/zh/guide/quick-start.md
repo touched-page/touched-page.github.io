@@ -12,10 +12,10 @@
 
 ## 方式一：直接使用 `https://touched.page`（30 秒）
 
-1. 访问 **[https://touched.page/login](https://touched.page/login)**，通过 GitHub、Linux.DO 或邮箱登录。
+1. 访问 **[https://touched.page/login](https://touched.page/login)**，通过 GitHub、Linux.DO 或邮箱登录（支持匿名邀请码解锁，绝不破坏默认匿名性）。
 2. 首次登录会进入 `/onboarding` 自主设定独立的 `@handle` 与展示名；系统绝不抄录外部 OAuth 的用户名、头像或主页链接，你也可以随时在 `/settings` 调整新作品的 **默认可见性**（公开或私密）。
-3. 无需安装任何插件，点击媒体库右上角 **`+`** 或访问 **`/works/search`**，即可直接站内搜索 Bangumi、Steam、VNDB、Apple Music、Google Books 官方目录一键入库；桌面端还可配合 **[浏览器扩展](/zh/guide/extension)**，手机端可用 **[Android 薄壳客户端（`touched`）](/zh/guide/android)**。
-4. 回到首页 `/`（「推荐」栏）即可看到带白盒品味交集理由的跨媒介内容（流顶随时可一键关闭「个性化」）；进入个人空间 **`库`**（`/@handle?tab=library`）即可建立可分享 `/t/:id` 主题清单与五档排榜。
+3. **无需安装任何浏览器扩展**即可立刻入库：点击媒体库右上角 **`+`** 或访问 **`/works/search`**，直接粘贴 **84 个认证权威来源** 的作品链接（由 `https://catalog.touched.page/v1/extract` 自动解析），或检索 **10 个免密钥联邦源 + 浏览器直连开放 API**（RanobeDB、Open Library、IMDb、AniList、MusicBrainz、GOG、Bangumi、VNDB、Steam、Apple Music、Google Books），手机端还可通过 PWA **`/share`** 粘贴链接直收；仅遇 CF/登录墙或想浏览时一键收录，再按需配合 **[浏览器扩展](/zh/guide/extension)** 与 **[Android 薄壳客户端（`touched`）](/zh/guide/android)**。
+4. 回到首页 `/`（「推荐」栏）即可看到带白盒品味交集理由的跨媒介内容（流顶随时可一键关闭「个性化」）；进入个人空间 **`库`**（`/@handle?tab=library`）即可建立可分享 `/t/:id` 主题清单、自定义 Tab 3 元数据覆盖与画廊丸五档排榜。
 
 ---
 

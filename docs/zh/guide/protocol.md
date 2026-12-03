@@ -136,7 +136,7 @@ Cache-Control: public, max-age=60
 
 ### 隐私边界与 NIP-36 NSFW 规范
 
-- **严格仅输出公开内容**：绝不输出邮箱、密码哈希、会话凭证、API Key、`private` 私密记录、`archive` 归档条目、未写评语也未打分的静默 `ready` 收藏、私密静音列表，以及未主动公开的 OAuth 绑定或博客外链。
+- **严格仅输出公开且已打分条目**：绝不输出邮箱、密码哈希、会话凭证、API Key、`private` 私密记录、`archive` 归档条目、私密静音列表，以及未主动公开的 OAuth 绑定或博客外链。公开 `reviews` **严格要求包含 `1..5` 档位评分**（非 `ready` / `archive`），未打分收藏即使填有草稿笔记也仅留在本人库内；公开 `touched.json` 输出规范全局作品字段（个人元数据覆盖仅在个人空间生效）。
 - **NIP-36 `contentWarning: "nsfw"`**：NSFW 作品评价、NSFW 随笔（或关联 NSFW 作品的随笔）输出 `"contentWarning": "nsfw"`；安全内容完全省略该字段。消费端必须按读者自身的 `nsfwMode`（`hide` | `blur` | `show`）渲染，且**严禁**把 NSFW 封面图片送进服务端图片代理缓存。
 - **前向兼容预留**：消费端必须忽略未知字段，方便后续平滑扩展可选的加密身份（`profile.identity` 含 `pubkey`/`npub`/`relays`）与条目签名（`proof` 含 `eventId`/`sig`）。
 
@@ -161,7 +161,7 @@ Cache-Control: public, max-age=60
 
 - `GET /api/me/following.json` — 可携带的关注清单（包含对方已公开的 `nodeUrl`）
 - `GET /api/me/following.opml` — 标准 OPML 2.0 XML，可直接导入 Folo、NetNewsWire、Reeder、Miniflux 等 RSS 阅读器
-- `GET /api/me/export.json` — 完整 `touched.page/backup/v1` 备份包（资料、偏好设置、作品与多语标题与来源、含私密/归档在内的全量评价记录、主题清单、标签、随笔、关注关系与私密静音列表）
+- `GET /api/me/export.json` — 完整 `touched.page/backup/v1` 备份包（资料、偏好设置、作品与多语标题与来源、含私密/归档在内的全量记录与 Tab 3 个人元数据覆盖 `customTitle`/`customCategory`/`customSubtype`/`customCreator`/`customReleaseYear`/`customNsfw`/`customCoverUrl`/`customBackdropUrl`、主题清单、个人标签、随笔、关注关系与私密静音列表）
 - `POST /api/me/import` — 幂等导入恢复（上限 `2 MB`），主站与 `touched-node` 双向无损互通
 
 ---
@@ -233,7 +233,7 @@ export default {
           rating: 5,
           tierLabel: '夯',
           statusText: '二周目通关',
-          note: '每段内心的声音都在替你保留一点不肯妥协的尊严。',
+          note: '对话树和检定把破案过程拆得很细，开局摘领带都能触发分支结局。',
           updatedAt: '2026-11-30T10:00:00.000Z',
           work: {
             title: '极乐迪斯科',

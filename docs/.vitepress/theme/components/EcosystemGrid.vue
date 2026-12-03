@@ -11,7 +11,7 @@ const items = computed(() => {
       {
         name: 'touched-node',
         badge: 'MIT · Docker / PGlite',
-        desc: '单人自建个人媒体库与博客节点。内置嵌入式 PGlite（零外置数据库），完整支持扩展收录、五档排榜、分享主题页、原生 /mcp 端点、全量备份，以及可选的云端桥接与节点直连。',
+        desc: '单人自建个人媒体库与博客节点。内置嵌入式 PGlite（零外置数据库），随仓附带 MIT catalog-edge 边缘搜索提取 Worker、核心服务端零外部目录直连、分享主题页、原生 /mcp 端点与全量备份。',
         href: 'https://github.com/touched-page/touched-node',
         docHref: '/zh/guide/self-hosting',
         docLabel: '部署文档',
@@ -29,7 +29,7 @@ const items = computed(() => {
       {
         name: 'extension',
         badge: 'MIT · Manifest V3',
-        desc: '桌面浏览器一键收录扩展，内置 12 站点官方规则包（v1.2.0 含声明式圆形平台徽标）、多平台来源合并、快捷打分写评与本地/云端节点切换。',
+        desc: '可选桌面浏览器伴侣扩展：配合站内 84 个认证源链接直收，专门攻克 Cloudflare 盾与登录墙站点并支持浏览时一键收录，内置 12 站点入门包（v1.2.0 含声明式安全 badge 圆标）。',
         href: 'https://github.com/touched-page/extension',
         docHref: '/zh/guide/extension',
         docLabel: '扩展说明',
@@ -47,7 +47,7 @@ const items = computed(() => {
       {
         name: 'touched-android',
         badge: 'MIT · Kotlin / APK',
-        desc: '轻量级 Android WebView 薄壳客户端，支持豆瓣、起点、Bilibili、微信读书、Steam 系统分享直收与原生零 CORS 元数据抓取。',
+        desc: '轻量级 Android WebView 薄壳客户端，与 PWA /share 及 catalog.touched.page 协同工作，支持豆瓣、起点、Bilibili、微信读书、Steam 系统分享直收与端侧零跨域抓取。',
         href: 'https://github.com/touched-page/touched-android',
         docHref: '/zh/guide/android',
         docLabel: '下载 APK',
@@ -79,7 +79,7 @@ const items = computed(() => {
     {
       name: 'touched-node',
       badge: 'MIT · Docker / PGlite',
-      desc: 'Single-user Personal Media Library, blog, and open protocol node with embedded PGlite (or PostgreSQL), shareable /t/:id topics, built-in /mcp endpoint, full backup/restore, optional Cloud Bridge, and Direct Node Pull.',
+      desc: 'Single-user Personal Media Library, blog, and open protocol node with embedded PGlite (or PostgreSQL), bundled MIT catalog-edge Worker support, zero-outbound core server, shareable /t/:id topics, built-in /mcp endpoint, and full backup/restore.',
       href: 'https://github.com/touched-page/touched-node',
       docHref: '/guide/self-hosting',
       docLabel: 'Self-Hosting Guide',
@@ -97,7 +97,7 @@ const items = computed(() => {
     {
       name: 'extension',
       badge: 'MIT · Manifest V3',
-      desc: 'One-click desktop browser capture with 12-site starter rules (v1.2.0 with declarative circular source badges), multi-source linking, instant reviews, and custom node switching.',
+      desc: 'Optional desktop companion complementing our 84 verified sources for Cloudflare-shielded or login-walled pages and 1-click browsing capture, shipping with 12-site starter rules (v1.2.0 declarative circular badges).',
       href: 'https://github.com/touched-page/extension',
       docHref: '/guide/extension',
       docLabel: 'Extension Guide',
@@ -115,7 +115,7 @@ const items = computed(() => {
     {
       name: 'touched-android',
       badge: 'MIT · Kotlin / APK',
-      desc: 'Thin Android WebView shell adding native ACTION_SEND share capture from Qidian, Douban, Bilibili, WeRead, and Steam plus zero-CORS on-device metadata extraction.',
+      desc: 'Thin Android WebView shell working alongside Mobile PWA /share and catalog.touched.page to deliver native ACTION_SEND capture from Qidian, Douban, Bilibili, WeRead, and Steam plus zero-CORS on-device extraction.',
       href: 'https://github.com/touched-page/touched-android',
       docHref: '/guide/android',
       docLabel: 'Download APK',

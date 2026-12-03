@@ -2,7 +2,7 @@
 
 Live site: **[https://touched-page.github.io/](https://touched-page.github.io/)** ([简体中文](https://touched-page.github.io/zh/))
 
-This repository hosts the bilingual landing page, manifesto, self-hosting manuals, open-protocol specification (`touched.page/v1`), extension site-rules developer guide, and curated Light/Dark screenshots for the **[touched.page](https://touched.page)** ecosystem.
+This repository hosts the bilingual landing page, manifesto, self-hosting & MCP guides (`touched-node`, `workers/catalog-edge`), open-protocol specification (`touched.page/v1`) with an interactive playground, extension site-rules validator (`touched.page/site-rules/v1`), and 2× Retina Light/Dark screenshots for the **[touched.page](https://touched.page)** ecosystem.
 
 ## Local Development
 

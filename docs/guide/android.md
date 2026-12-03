@@ -1,8 +1,11 @@
-# Android Thin-Shell (`touched-android`)
+# Android Thin-Shell (`touched-android`) & Mobile PWA `/share`
 
 [`touched-page/touched-android`](https://github.com/touched-page/touched-android) (MIT License) is a lightweight Android WebView thin-shell (installed on your launcher as lowercase **`touched`**, matching the lowercase `t.` icon) designed to work with both **`https://touched.page`** and any self-hosted **`touched-node`**.
 
-Instead of maintaining a heavy duplicate native UI, it wraps the responsive mobile Soft-Nav web shell (0ms floating bottom dock, route skeletons, smart auto-hide toolbars, iOS-style drill-down `/settings`, and zero web footer) while adding the two capabilities mobile browsers lack: **system share-to-capture** and **zero-CORS on-device metadata extraction**.
+It pairs the responsive mobile Soft-Nav web shell (and **Mobile PWA `/share`**, which auto-extracts metadata across **84 verified sources** via `https://catalog.touched.page/v1/extract`) with two native Android capabilities: **system `ACTION_SEND` share-to-capture** and **zero-CORS on-device metadata extraction** (`window.TouchedNative`).
+
+<img src="/screenshots/en/mobile-share-light.png" alt="Mobile /share URL Auto-Extract Capture (Light)" class="tp-only-light-block" style="max-width:340px;width:100%;border-radius:16px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
+<img src="/screenshots/en/mobile-share-dark.png" alt="Mobile /share URL Auto-Extract Capture (Dark)" class="tp-only-dark-block" style="max-width:340px;width:100%;border-radius:16px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
 
 ---
 
@@ -16,13 +19,13 @@ Download the latest signed preview build directly from GitHub Releases:
 
 ---
 
-## 2. System Share Capture (`ACTION_SEND`)
+## 2. System Share Capture (`ACTION_SEND` + `catalog.touched.page`)
 
 Mobile reading and gaming happen inside native apps—not desktop browsers. `touched-android` registers an Android `ACTION_SEND` (`text/plain`) intent receiver (`ShareUrlExtractor.kt`):
 
 1. Tap **Share -> Copy / More -> touched.page** inside **Qidian (起点读书)**, **Douban (豆瓣)**, **Bilibili**, **WeRead (微信读书)**, **Steam Mobile**, or any browser.
-2. `ShareUrlExtractor` strips app-injected promotional noise, extracts the canonical work URL and title, and opens `/share?url=...&title=...&text=...` on your active node.
-3. The page fetches work metadata directly from your phone via the native bridge (zero server egress), letting you pick a tier, status, tags, and review in seconds.
+2. `ShareUrlExtractor` strips app-injected promotional noise, extracts the canonical work URL and title, and opens `/share?url=...&title=...&text=...` on your active node (PWA users on iOS or Android can also paste any URL directly into `/share`).
+3. `/share` automatically resolves 84 verified sources via `https://catalog.touched.page/v1/extract`—or falls back to the phone's `window.TouchedNative` bridge for regional/login-walled pages (zero core-server egress)—letting you pick a tier, status, tags, and review in seconds.
 
 ---
 

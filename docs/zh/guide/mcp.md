@@ -86,7 +86,7 @@ description: 通过官方 Model Context Protocol（MCP）服务端，将你的 t
 | `get_taste_profile` | 只读 | `read:self` / `OWNER_KEY` | 高信噪比品味摘要（五档标签、Tier 5/4/1 代表作、媒介分布、公开主题清单及 `/t/:id` 分享链接），自动排除私密与归档条目 |
 | `list_my_library` | 只读 | `read:self` / `OWNER_KEY` | 按档位（`1`–`5`）、系统清单、媒介分类、主题、标签或关键词筛选媒体库（默认排除归档与私密记录） |
 | `search_works` | 只读 | 公开 / 可选 Bearer | 跨语言检索 WorkDB（主标题、多语言别名、创作者与 `namespace:externalId` 来源键） |
-| `get_work_reviews` | 只读 | 公开 / 可选 Bearer | 读取作品元信息与公开评价，支持按 `taste`（同频优先）、`latest`（最新）、`top`（最热）排序与档位筛选 |
+| `get_work_reviews` | 只读 | 公开 / 可选 Bearer | 读取作品元信息与已打分公开评价（`1..5` 档位），支持按 `taste`（同频优先）、`latest`（最新）、`top`（最热）排序与档位筛选 |
 | `get_following_feed` | 只读 | `read:self` / 可选 Bearer | 读取「推荐」或「关注」动态流（`all` / `reviews` / `posts`）及白盒推荐理由 |
 | `list_my_topics` | 只读 | `read:self` / `OWNER_KEY` | 列出你的自定义主题清单、三态可见性（`public` / `unlisted` / `private`）、条目数与 `/t/:id` 分享链接 |
 | `list_posts` | 只读 | `read:self` / `OWNER_KEY` | 列出你的随笔（鉴权后包含私密草稿），支持按可见性、关联作品或关键词筛选 |

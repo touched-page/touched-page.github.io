@@ -12,10 +12,10 @@ There are three ways to use `touched.page`, and all three speak the same open ba
 
 ## Option 1: Start on `https://touched.page` (30 Seconds)
 
-1. Visit **[https://touched.page/login](https://touched.page/login)** and sign in with GitHub, Linux.DO, or email.
+1. Visit **[https://touched.page/login](https://touched.page/login)** and sign in with GitHub, Linux.DO, or email (with optional anonymous invite code support during invite-gated onboarding).
 2. On first sign-in, pick an independent pseudonym (`@handle` and display name) on `/onboarding`. Nothing is copied from your external OAuth account, and you can set **Default Work Visibility** (`public` or `private`) anytime in `/settings`.
-3. Add 3–5 works right away using **In-App Catalog Search** (`+` in your Library or `/works/search` across Bangumi, Steam, VNDB, Apple Music & Google Books)—or install the **[Browser Extension](/guide/extension)** / **[Android Thin-Shell (`touched`)](/guide/android)** for 1-click page capture.
-4. Open Home `/` (`For You` tab) to see white-box taste overlap reasons appear immediately (with a 1-tap **Personalized** off-switch), or open your **`Library`** (`/@handle?tab=library`) to build shareable `/t/:id` topics and rank your 5-tier board.
+3. Add 3–5 works right away with **zero extensions required**: open **`/works/search`** (`+` in your Library) and either paste a work URL from **84 verified authoritative sources** (parsed via `https://catalog.touched.page/v1/extract`) or search **10 keyless providers + browser-direct open APIs** (RanobeDB, Open Library, IMDb, AniList, MusicBrainz, GOG, Bangumi, VNDB, Steam, Apple Music, Google Books), or share URLs on mobile via PWA **`/share`**. Optional **[Browser Extension](/guide/extension)** and **[Android Thin-Shell (`touched`)](/guide/android)** handle Cloudflare/login-walled sites and 1-click browsing capture.
+4. Open Home `/` (`For You` tab) to see white-box taste overlap reasons appear immediately (with a 1-tap **Personalized** off-switch), or open your **`Library`** (`/@handle?tab=library`) to build shareable `/t/:id` topics, customize Tab 3 metadata overlays, and rank your Gallery Pill TierMaker board.
 
 ---
 

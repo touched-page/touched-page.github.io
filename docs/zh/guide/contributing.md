@@ -19,9 +19,9 @@
 - 输出一份带 `Access-Control-Allow-Origin: *` 的 **[`touched.json v1`](/zh/guide/protocol)** 文件。
 - 非常欢迎社区贡献第三方插件或导入器（例如 `astro-touched-json`、`hugo-touched-feed`，或把豆瓣 / Steam / Letterboxd / Goodreads 历史导出转换为 `touched.page/backup/v1` 的离线脚本）。
 
-### 3. 一起打磨 `touched-node` 自建节点
-- 仓库：**[`touched-page/touched-node`](https://github.com/touched-page/touched-node)**
-- 欢迎贡献：群晖 / Unraid / Coolify / NixOS / Fly.io 部署模板、PGlite/PostgreSQL 存储优化、RSS/OPML 细节，以及个人节点间 P2P 直连阅读体验。
+### 3. 一起打磨 `touched-node` 自建节点与 `workers/catalog-edge`
+- 仓库：**[`touched-page/touched-node`](https://github.com/touched-page/touched-node)**（随仓包含 MIT `workers/catalog-edge`）
+- 欢迎贡献：群晖 / Unraid / Coolify / NixOS / Fly.io / Cloudflare Worker 部署模板、为 `workers/catalog-edge` 扩充新媒体站点提取器或免密钥源、PGlite/PostgreSQL 存储优化、RSS/OPML 细节，以及个人节点间 P2P 直连阅读体验。
 
 ### 4. 制作风格迥异的自定义前端与外链卡片（`touched-frontend`）
 - 仓库：**[`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend)**
@@ -40,9 +40,9 @@
 我们把开源与托管运维的边界讲清楚，避免贡献者产生不确定感：
 
 - **100% 开源（MIT 协议）**：
-  - `touched-node`（完整单人个人媒体库、博客、五档排榜、海报工作室、`/t/:id` 分享主题页、原生 `/mcp` 端点、PGlite/PostgreSQL 存储、云端桥接、节点直连）
+  - `touched-node`（完整单人个人媒体库、博客、五档排榜、海报工作室、`/t/:id` 分享主题页、原生 `/mcp` 端点、PGlite/PostgreSQL 存储、云端桥接、节点直连）与 `workers/catalog-edge`（独立边缘 Worker，提供 10 免密钥联邦源与 84 认证源 `/v1/extract`）
   - `touched-frontend` 与 `<touched-work-card>` 外链卡片组件
-  - `extension`（Manifest V3 一键收录扩展与 `v1.2.0` 官方入门规则包）
+  - `extension`（可选 Manifest V3 收录伴侣与 `v1.2.0` 官方入门规则包）
   - `extension-store`（社区站点规则索引与自动校验脚本）
   - `touched-android`（Kotlin WebView 薄壳客户端与 `TouchedNative` 端侧桥接）
   - `mcp`（官方 Streamable HTTP + `stdio` MCP 服务端，内置 12 个安全工具）
@@ -58,7 +58,7 @@
 
 向任意 `touched-page` 仓库提交 Pull Request 前，请确认遵循以下不变量：
 
-1. **保持「评价 + 随笔」两概念收敛**：不要重新引入「足迹」或碎片化微博式发帖框。
+1. **保持「评价 + 随笔」两概念收敛**：公开评价严格要求 `1..5` 档位评分，随笔必填标题——不要引入第三类碎片动态或无标题微动态框。
 2. **隐私与 NSFW 文本/媒体分离**：绝不将 NSFW 封面送进服务端图片代理缓存，也绝不把私密记录、归档条目、静音列表或未公开外链泄漏到公开接口。
 3. **跨节点零 SSRF**：外部节点订阅与独立节点直连严格在浏览器端执行（Android 端侧抓页必须通过公网 IP/DNS 守卫）。
 4. **直白文案、禁用系统彩色 Emoji 作界面图标**：界面文字保持克制、准确、无 AI 文艺腔；UI 图标统一使用单色线性 `<svg>`（`stroke="currentColor"`）。

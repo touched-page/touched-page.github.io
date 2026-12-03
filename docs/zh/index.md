@@ -2,12 +2,12 @@
 layout: home
 title: touched.page
 titleTemplate: 个人媒体库、博客、MCP 与跨媒介开放发现协议
-description: 让人们在作品和文字之间相遇 — 跨媒介个人媒体库、站内联邦目录搜索、个人博客、官方 MCP 服务端与白盒品味发现网络。
+description: 让人们在作品和文字之间相遇 — 跨媒介个人媒体库、免装扩展 84 源链接直收与联邦目录搜索、个人博客、官方 MCP 服务端与白盒品味发现网络。
 
 hero:
   name: touched.page
   text: 让人们在作品和文字之间相遇。
-  tagline: 跨媒介个人媒体库、个人博客、站内联邦目录搜索、官方 MCP 服务端与白盒品味发现网络。单人离线也完整好用，默认匿名、随时全量迁出，也可三分钟单容器自建节点。
+  tagline: 跨媒介个人媒体库、个人博客、免装扩展 84 认证源链接直收与联邦目录搜索、官方 MCP 服务端与白盒品味发现网络。单人离线也完整好用，默认匿名、随时全量迁出，也可三分钟单容器自建节点。
   actions:
     - theme: brand
       text: 访问 touched.page
@@ -23,9 +23,9 @@ hero:
 <section class="tp-landing-section">
   <div class="tp-section-head">
     <div class="tp-section-eyebrow">真实界面实拍 · 纯净碳黑画廊 / 瓷白亮色</div>
-    <h2 class="tp-section-title">Playnite 工作台、Emby 剧场舞台、Steam 海报墙与安静阅读。</h2>
+    <h2 class="tp-section-title">Playnite 工作台、Emby 剧场舞台、画廊丸排榜墙与安静阅读。</h2>
     <p class="tp-section-lead">
-      切换下方标签，直接查看白盒发现流、桌面个人媒体库、双 Tab 作品详情页、歌单式 <code>/t/:id</code> 分享主题、站内官方目录搜索、五档排榜、移动端 App 框架与 iOS 二级设置页。点击右上角主题按钮可实时切换纯净碳黑（<code>#09090B</code>）与瓷白亮色（<code>#F4F5F8</code>）2× 实拍。
+      切换下方 13 个真实界面标签，直接查看白盒发现流、桌面个人媒体库、双 Tab 作品页、96px 画廊丸排榜与 <code>/t/:id</code> 分享主题、免密钥联邦目录搜索、粘贴链接直收、随笔实时卡片、Tab 3 个人元数据覆盖以及移动端 PWA 页面。点击右上角主题按钮可实时切换纯净碳黑（<code>#09090B</code>）与瓷白亮色（<code>#F4F5F8</code>）2× 实拍。
     </p>
   </div>
   <ShowcaseTabs locale="zh" />
@@ -47,19 +47,19 @@ hero:
     <div class="tp-pillar-card">
       <h3>N = 1 个人工具优先</h3>
       <p>
-        就算全站只有你一个人，它先是一套顺手的跨平台个人媒体库与博客：全站严格只有 <strong>评价</strong> 与 <strong>随笔</strong> 两概念，内置 Bangumi / Steam / VNDB / Apple Music / Google Books 站内联邦搜索、五档排榜、<code>/t/:id</code> 分享主题、个人空间 WebSocket 实时热刷与官方 MCP。
+        就算全站只有你一个人，它先是一套顺手的跨平台个人媒体库与博客：全站严格只有 <strong>评价</strong> 与 <strong>随笔</strong> 两概念，依托 <code>catalog.touched.page</code> 实现免扩展粘贴链接直收 84 个认证源与 10 个免密钥源搜索、Tab 3 个人元数据覆盖、画廊丸五档排榜、随笔内嵌实时水合作品卡、WebSocket 实时热刷与官方 MCP。
       </p>
     </div>
     <div class="tp-pillar-card">
       <h3>默认匿名与完整撤回权</h3>
       <p>
-        书影音游品味高度私人。外部 OAuth 只作登录与防滥用钥匙，绝不自动复制头像、用户名或主页；外链默认关闭、支持默认入库可见性设置、OAuth 解绑防锁死、改名设 7 天冷却；评价禁评杜绝评分出警，静音永久私密，NSFW 封面客户端直连且零服务端缓存。
+        书影音游品味高度私人。外部 OAuth 与匿名邀请码只负责鉴权，绝不抄录外部身份；公开评价严格要求 <code>1..5</code> 打分且永久禁评防出警，未打分收藏绝不外泄；静音永久私密，社区多数共识 <code>#标签</code> 需 <code>&gt;= 3</code> 名合资格成员独立标出才显示，NSFW 封面直连浏览器且零服务端缓存。
       </p>
     </div>
     <div class="tp-pillar-card">
       <h3>强分布、弱中心，不做过度工程</h3>
       <p>
-        借 Nostr 的图文物理分离与数据主权，而不把高频编辑的个人库重构成事件溯源、不把私钥门槛推给普通人。每个空间原生提供 CORS <code>touched.json</code> 与 RSS，支持全量备份、OPML 导迁、单容器 <code>touched-node</code>（PGlite）与浏览器直连同好独立节点。
+        四通道目录架构让核心服务端做到<strong>零外部目录 HTTP 出站请求</strong>（由 MIT 协议的 <code>workers/catalog-edge</code> 与浏览器直连 API 分担）。每个空间原生提供 CORS <code>touched.json</code> 与 RSS、内容哈希不可变静态资源（<code>/assets/app.&lt;hash&gt;.{css,js}</code>）、全量备份、OPML 导迁与 PGlite 单容器独立节点直连。
       </p>
     </div>
   </div>
@@ -70,7 +70,7 @@ hero:
     <div class="tp-section-eyebrow">Open-Core 开源生态 · MIT 协议</div>
     <h2 class="tp-section-title">开放仓库与统一协议，随意自建、定制或参与共建。</h2>
     <p class="tp-section-lead">
-      自建个人节点、零数据库 Vercel 前端、桌面浏览器扩展、声明式规则商店、Android 薄壳客户端（<code>touched</code>）、官方 MCP 服务端与 <code>touched.json v1</code> 规范全部在 <code>touched-page</code> 组织下公开维护。
+      自建个人节点（随仓附带 MIT <code>workers/catalog-edge</code>）、零数据库 Vercel 前端、可选桌面扩展、声明式规则商店、Android 薄壳客户端（<code>touched</code>）、官方 MCP 服务端与 <code>touched.json v1</code> 规范全部在 <code>touched-page</code> 组织下公开维护。
     </p>
   </div>
   <EcosystemGrid locale="zh" />

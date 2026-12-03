@@ -180,8 +180,8 @@ export function validateTouchedProtocol(rawText: string, locale: 'en' | 'zh'): P
         diagnostics.push({ level: 'error', path: `${p}.rating`, message: isZh ? 'rating 必须是 1..5 整数或 null' : 'rating must be an integer 1..5 or null' });
       }
       const note = typeof item.note === 'string' ? item.note.trim() : '';
-      if ((rating === null || rating === undefined) && !note) {
-        diagnostics.push({ level: 'warning', path: p, message: isZh ? '静默无评语且未打分的条目会被跨节点阅读器忽略' : 'Unrated items with empty note are skipped by cross-node readers' });
+      if (rating === null || rating === undefined) {
+        diagnostics.push({ level: 'warning', path: p, message: isZh ? '公开评价必须包含 1..5 档位评分；未打分条目会被节点公开输出忽略' : 'Public reviews strictly require a 1..5 rating; unrated items are omitted from official feeds' });
       }
       if (item.contentWarning !== undefined && item.contentWarning !== 'nsfw') {
         diagnostics.push({ level: 'error', path: `${p}.contentWarning`, message: isZh ? 'NIP-36 contentWarning 仅支持 "nsfw"（安全条目请省略）' : 'contentWarning only accepts "nsfw" (omit on safe items)' });

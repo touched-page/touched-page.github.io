@@ -86,7 +86,7 @@ Replace `url` with `https://your-node.example/mcp` (or set `TOUCHED_BASE_URL` to
 | `get_taste_profile` | Read | `read:self` / `OWNER_KEY` | Compact taste summary (tier labels, Tier 5/4/1 signature works, media breakdown, public topics with `/t/:id` links). Automatically excludes `private` and `archive` items. |
 | `list_my_library` | Read | `read:self` / `OWNER_KEY` | Filter your library by `tier` (`1`–`5`), `systemList`, `category`, `topicId`, `tag`, or search `q` (`archive` & `private` excluded by default). |
 | `search_works` | Read | Public / Optional Bearer | Cross-language WorkDB search across titles, multilingual aliases, creators, and `namespace:externalId` keys. |
-| `get_work_reviews` | Read | Public / Optional Bearer | Read work metadata and public reviews sorted by `taste` (For You), `latest`, or `top`, with optional `tier` filter. |
+| `get_work_reviews` | Read | Public / Optional Bearer | Read work metadata and rated public reviews (`1..5`) sorted by `taste` (For You), `latest`, or `top`, with optional `tier` filter. |
 | `get_following_feed` | Read | `read:self` / Optional Bearer | Read `recommended` or `following` feed items (`all`, `reviews`, `posts`) along with white-box recommendation reasons. |
 | `list_my_topics` | Read | `read:self` / `OWNER_KEY` | List your custom theme lists (`topics`) with visibility (`public` / `unlisted` / `private`), item counts, and `/t/:id` share URLs. |
 | `list_posts` | Read | `read:self` / `OWNER_KEY` | List your posts/essays (including private drafts when authenticated), optionally filtered by `visibility`, `workId`, or `q`. |

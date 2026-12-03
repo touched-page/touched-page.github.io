@@ -41,16 +41,16 @@ const isZh = props.locale === 'zh';
 
       <!-- Col 1: Capture -->
       <g transform="translate(18, 56)">
-        <rect width="194" height="84" rx="12" class="tp-arch-box" />
-        <text x="14" y="28" class="tp-arch-title">extension + store</text>
-        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? 'MV3 一键收录' : 'MV3 1-click capture' }}</text>
-        <text x="14" y="66" class="tp-arch-sub">{{ isZh ? '声明式 site-rules/v1' : 'Declarative site-rules/v1' }}</text>
+        <rect width="194" height="84" rx="12" class="tp-arch-box accent" />
+        <text x="14" y="28" class="tp-arch-title">catalog.touched.page</text>
+        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? 'URL 直收 · 10 免密钥源' : 'URL-paste & 10 keyless APIs' }}</text>
+        <text x="14" y="66" class="tp-arch-sub">{{ isZh ? '84 认证源 · PWA /share' : '84 verified sources · /share' }}</text>
       </g>
       <g transform="translate(18, 162)">
         <rect width="194" height="84" rx="12" class="tp-arch-box" />
-        <text x="14" y="28" class="tp-arch-title">touched-android</text>
-        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? 'ACTION_SEND 系统分享' : 'ACTION_SEND share intent' }}</text>
-        <text x="14" y="66" class="tp-arch-sub">{{ isZh ? '端侧零跨域桥接' : 'Zero-CORS TouchedNative' }}</text>
+        <text x="14" y="28" class="tp-arch-title">extension · android</text>
+        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? '可选一键收录 · CF 墙兜底' : 'Optional MV3 · CF-wall fallback' }}</text>
+        <text x="14" y="66" class="tp-arch-sub">{{ isZh ? 'site-rules/v1 · ACTION_SEND' : 'site-rules/v1 · ACTION_SEND' }}</text>
       </g>
 
       <!-- Col 2: Nodes -->
@@ -96,7 +96,7 @@ const isZh = props.locale === 'zh';
       </g>
 
       <text x="480" y="282" text-anchor="middle" class="tp-arch-foot">
-        {{ isZh ? '全链路围绕 namespace:externalId 作品来源键与稳定文章 slug 对齐，零平台锁定' : 'Canonical namespace:externalId work keys + stable post slugs unify all four layers with zero lock-in' }}
+        {{ isZh ? '全链路围绕 namespace:externalId 作品来源键与稳定随笔 slug 对齐，零平台锁定' : 'Canonical namespace:externalId work keys + stable post slugs unify all four layers with zero lock-in' }}
       </text>
     </svg>
 
@@ -111,8 +111,8 @@ const isZh = props.locale === 'zh';
       <text x="158" y="16" text-anchor="middle" class="tp-arch-head">{{ isZh ? '1. 采集层' : '1. CAPTURE LAYER' }}</text>
       <g transform="translate(10, 24)">
         <rect width="296" height="62" rx="12" class="tp-arch-box" />
-        <text x="14" y="25" class="tp-arch-mob-title">extension / store · touched-android</text>
-        <text x="14" y="46" class="tp-arch-mob-sub">{{ isZh ? '声明式 site-rules/v1 与 Android ACTION_SEND' : 'Declarative site-rules/v1 & ACTION_SEND' }}</text>
+        <text x="14" y="25" class="tp-arch-mob-title">catalog-edge · /works/search · /share</text>
+        <text x="14" y="46" class="tp-arch-mob-sub">{{ isZh ? '84 源链接直收、10 免密钥源与可选扩展/Android' : '84-source URL extract, 10 keyless APIs & optional MV3' }}</text>
       </g>
 
       <line x1="158" y1="88" x2="158" y2="112" stroke="#2563EB" stroke-width="2.2" />

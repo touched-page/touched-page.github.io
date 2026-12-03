@@ -22,7 +22,7 @@ Ask ten people why a game or film holds an `8.1 / 10` on a mainstream review sit
 
 Taste in games, books, anime, and music is personal. Tying your library to a real-name account or an external developer/forum profile invites policing and judgment. Privacy is enforced as a system default, not a promise:
 
-1. **Credentials only, zero auto-copy**: External OAuth (GitHub, Linux.DO) and email act strictly as authentication and anti-sybil keys. We never auto-copy or backfill your external username, display name, avatar, email, or profile link onto `touched.page`.
+1. **Credentials only, zero auto-copy**: External OAuth (GitHub, Linux.DO), email, and anonymous invite codes act strictly as authentication and anti-sybil keys. We never auto-copy or backfill your external username, display name, avatar, email, or profile link onto `touched.page`.
 2. **Independent pseudonym on `/onboarding`**: First-time OAuth sign-in seals the verified provider inside a short-lived `HttpOnly` cookie and opens `/onboarding` where you choose an independent `@handle` and display name (blank by default, with an optional neutral pseudonym generator).
 3. **Strict opt-in public links**: External OAuth badges (`oauth_accounts.is_public`), personal blog URLs (`users.blog_url_public`), and self-hosted node URLs (`users.node_url_public`) all default to `false`. Even when opted in, public endpoints emit only `{ provider, username, profileUrl }`—never tokens or trust metadata.
 4. **Account sovereignty & safety rails**:
@@ -38,9 +38,9 @@ Taste in games, books, anime, and music is personal. Tying your library to a rea
 Most social trackers fail because an empty network feels useless on Day 1. `touched.page` reverses that priority:
 
 - **Works for a single user offline**: Even if nobody else exists or the central hub shuts down, `touched.page` (and self-hosted `touched-node`) must hold up as a fast cross-platform **Personal Media Library** (`库`) and personal blog (`随笔`).
-- **Complex product, calm progressive surface**: `touched.page` deliberately fuses a personal media library, 5-tier TierMaker, Poster Studio, federated official-API catalog search, shareable `/t/:id` topics, long-form Markdown blog, browser extension, self-hosted node, open protocol, and MCP server. Each piece solves another's weakness; complexity stays tucked into dedicated studio pages (`/@handle/works/:id/edit`, `/@handle/topics/:id/edit`, `/@handle/poster`, `/@handle/blog/new`) while reading screens stay quiet.
-- **Strictly 2 content concepts**: Across the entire product there are only **Reviews** (`1 user × 1 work = 1 living record` in `user_work_states`, non-commentable to eliminate score-policing, with a restrained monochrome heart that hides `0`) and **Posts** (titled long-form writing linked to `0–N` works, with comments open by default). No overlapping "footprints", "short notes", or tweet boxes.
-- **Subjective 5-tier scale**: `S · A · B · C · D` (English/Japanese/Korean) and `夯 · 顶级 · 人上人 · NPC · 拉完了` (Chinese), customizable globally in `/settings` or per topic. No fake `★ 5.0` precision or critic authority labels.
+- **Complex product, calm progressive surface**: `touched.page` deliberately fuses a personal media library, Gallery Pill 5-tier TierMaker & Poster Studio, zero-extension URL-paste & 10-provider keyless search across 84 verified sources (`catalog.touched.page`), shareable `/t/:id` topics, long-form Markdown blog with live-hydrated `<touched-work-card>` embeds, Tab 3 personal metadata overlays, optional browser extension, self-hosted node, open protocol, and MCP server. Complexity stays tucked into dedicated studio pages (`/@handle/works/:id/edit`, `/@handle/topics/:id/edit`, `/@handle/poster`, `/@handle/blog/new`) while reading screens stay quiet.
+- **Strictly 2 content concepts**: Across the entire product there are only **Reviews** (`1 user × 1 work = 1 living record` in `user_work_states`, strictly requiring a `1..5` rating on public surfaces, non-commentable to eliminate score-policing, with a restrained monochrome heart that hides `0`) and **Posts** (titled long-form writing linked to `0–N` works, with comments open by default). No overlapping micro-composer or third activity feed.
+- **Subjective 5-tier scale**: `S · A · B · C · D` (English/Japanese/Korean) and `夯 · 顶级 · 人上人 · NPC · 拉完了` (Chinese), customizable globally in `/settings` or per topic. No fake `5.0`-star precision or critic authority labels.
 
 ---
 
@@ -50,7 +50,7 @@ Purely centralized sites lock your data in; purely decentralized networks strugg
 
 - **What we borrow from Nostr**: Physical separation of text and media (NSFW covers and backdrops **never** route through `/api/proxy/image`, never cache on server disk, and never enter `og:image` / `twitter:image`), static CORS-open `touched.json v1` with NIP-36 `contentWarning`, full JSON/OPML export & idempotent restore, and zero-SSRF browser Direct Node Pull from followed self-hosted nodes.
 - **What we explicitly reject**: We do **not** turn a personal media library into immutable Nostr Event Sourcing. Libraries are high-frequency mutable state stores that need instant re-ranking, instant privacy flips, and clean withdrawal without managing `nsec` private keys. We keep a clean **State Snapshot** architecture while reserving forward-compatible `pubkey` / `relays` / `sig` fields on `touched.page/v1`.
-- **Transparent Open-Core**: The multi-user discovery hub and WorkDB operations stay hosted; everything that protects personal ownership—`touched-node`, `touched-frontend`, `extension`, `extension-store`, `touched-android`, `mcp`, and `touched.json v1`—is MIT open source.
+- **Transparent Open-Core**: The multi-user discovery hub and WorkDB operations stay hosted; everything that protects personal ownership—`touched-node` (including `workers/catalog-edge`), `touched-frontend`, `extension`, `extension-store`, `touched-android`, `mcp`, and `touched.json v1`—is MIT open source.
 
 ---
 
@@ -60,8 +60,8 @@ Purely centralized sites lock your data in; purely decentralized networks strugg
 
 - **Playnite**: Left library tree, 2:3 mini thumbnails, rating/theme/time grouping, and fast collector triage.
 - **Emby**: Theater-grade ambient hero backdrops (`blur(14px)` aura when no dedicated wide artwork exists) and floating 2:3 posters.
-- **Steam**: Crisp 2:3 showcase walls, compact rating micro-cards, and visible friend/taste clues.
-- **Qidian-style long-form reading**: Comfortable CJKE line measure, clean hierarchy, and quiet side TOC on essays.
+- **Steam & Gallery Pill Walls**: Crisp 2:3 showcase walls, Gallery Pill Tier Walls (`96px` translucent left pill lane, uniform 5-tier rows, floating glass `#tp-tier-hover-card`), compact rating micro-cards, and visible taste clues.
+- **Qidian-style long-form reading**: Comfortable CJKE line measure, clean hierarchy, quiet side TOC, and live-hydrated inline work cards.
 
 Two exact themes let 2:3 artwork take center stage:
 

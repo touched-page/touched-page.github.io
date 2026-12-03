@@ -1,6 +1,6 @@
 # Browser Extension & Rule Store Co-Creation
 
-The **[`touched-page/extension`](https://github.com/touched-page/extension)** Manifest V3 extension turns any game, anime, book, movie, or album page in Chrome, Edge, Arc, or Brave into a 1-click capture panel connected to `https://touched.page` or your self-hosted `touched-node`.
+The **[`touched-page/extension`](https://github.com/touched-page/extension)** Manifest V3 extension is an **optional desktop companion** that complements `touched.page`'s zero-extension URL capture (`https://catalog.touched.page` across 84 verified authoritative sources): use it for **1-click capture while browsing** in Chrome, Edge, Arc, or Brave, and to handle **Cloudflare-shielded or login-walled pages** (when `/v1/extract` reports `challenge_blocked`). Both `https://touched.page` and self-hosted `touched-node` are supported identically.
 
 ---
 
@@ -106,12 +106,12 @@ Rule packs contain **declarative JSON only**—CSS selectors, HTML attributes (i
 
 ---
 
-## 4. Verified Public Domains Gate
+## 4. Verified Public Domains Gate (84 Authoritative Sources)
 
 `touched.page` uses a **two-layer domain boundary** so personal libraries stay unrestricted while public pages stay clean and spam-free:
 
 - **Personal Library (Zero Restriction)**: You can capture, link, click, edit, and export (`/api/me/export.json`) any `https://` URL—private trackers, indie stores, personal notes, or niche catalogs. Non-verified links are clearly labeled **Personal link** (`仅自己可见`) in Work Editor -> Media & Sources.
-- **Public Surfaces & WorkDB Aggregation (Verified Only)**: Public work pages (`/works/:id`), visitor library views, `/@handle/touched.json`, and `<touched-work-card>` emit **only Verified catalog/store links** (from the official Starter Pack + curated media databases). WorkDB never merges or cross-user-aggregates unverified domains, scoping unverified `source_refs` strictly to the owner who saved them.
+- **Public Surfaces & WorkDB Aggregation (84 Verified Sources)**: Public work pages (`/works/:id`), visitor library views, `/@handle/touched.json`, and `<touched-work-card>` emit **only our 84 verified authoritative catalog/store sources** (combining the 12-site Starter Pack and 72 curated databases with full NeoDB parity—covering CN/JP/KR web novels & light novels, games, film/TV, and audio). WorkDB never merges or cross-user-aggregates unverified domains, scoping unverified `source_refs` strictly to the owner who saved them.
 
 ---
 

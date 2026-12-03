@@ -38,8 +38,8 @@ export default defineConfig({
     const pageDesc =
       pageData.description ||
       (isZh
-        ? '让人们在作品和文字之间相遇 — 跨媒介个人媒体库、博客、MCP 接入与开放发现协议。'
-        : 'Meet people touched by the same works — cross-medium Personal Media Library, blog, MCP server & open discovery protocol.');
+        ? '让人们在作品和文字之间相遇 — 跨媒介个人媒体库、站内联邦目录搜索、博客、MCP 接入与开放发现协议。'
+        : 'Meet people through works and writing — cross-medium Personal Media Library, federated search, blog, MCP server & open discovery protocol.');
 
     pageData.frontmatter.head ??= [];
     pageData.frontmatter.head.push(
@@ -92,7 +92,7 @@ export default defineConfig({
       label: 'English',
       lang: 'en-US',
       title: 'touched.page',
-      description: 'Personal media library, blog, and open cross-medium discovery protocol.',
+      description: 'Personal Media Library, federated catalog search, blog, MCP server, and open cross-medium discovery protocol.',
       themeConfig: {
         nav: [
           { text: 'Manifesto', link: '/guide/manifesto' },
@@ -155,7 +155,7 @@ export default defineConfig({
       lang: 'zh-CN',
       link: '/zh/',
       title: 'touched.page',
-      description: '让人们在作品和文字之间相遇 — 跨媒介个人媒体库、博客与开放发现协议。',
+      description: '让人们在作品和文字之间相遇 — 跨媒介个人媒体库、站内联邦目录搜索、博客与开放发现协议。',
       themeConfig: {
         nav: [
           { text: '产品理念', link: '/zh/guide/manifesto' },

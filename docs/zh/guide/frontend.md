@@ -1,6 +1,8 @@
 # 自定义前端与外链作品卡片
 
-想要独立域名、完全按自己审美定制排版与视觉，同时不想维护任何数据库？或者想在现有的 Hugo、Astro、Hexo、WordPress 个人博客里直接嵌入清爽的跨媒介作品卡片？
+想要独立域名与自定义排版，同时不维护任何数据库？或者想在现有的 Hugo、Astro、Hexo、WordPress 博客里嵌入简洁的跨媒介作品卡片？
+
+在 `touched.page` 与 `touched-node` 站内随笔中，内嵌的 **`<touched-work-card>`** 会在渲染时**自动实时水合**——自动同步你当前最新的五档评分、自由状态、来源圆标与 Tab 3 个人封面覆盖，无需为了更新评分去手改旧随笔。
 
 ---
 
@@ -42,7 +44,7 @@
   rating="5"
   tier-label="夯"
   status="二周目通关"
-  note="每段内心的声音都在替你保留一点不肯妥协的尊严。"
+  note="对话树和检定把破案过程拆得很细，开局摘领带都能触发分支结局。"
   cover-url="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/632470/library_600x900_2x.jpg"
   work-url="https://store.steampowered.com/app/632470/"
   discuss-url="https://touched.page/works/k7m4p9x2"
@@ -58,7 +60,7 @@
 | `rating` | 主观五档评分 `1`–`5`（可选） |
 | `tier-label` | 自定义档位文字（例如 `夯`、`S`） |
 | `status` | 自由状态文本（例如 `二周目通关`、`追更中 · 卷五`） |
-| `note` | 代表性短评摘录 |
+| `note` | 代表性评价摘录 |
 | `cover-url` | 封面图片地址（默认直接由浏览器加载并带 `referrerpolicy="no-referrer"`） |
 | `work-url` | 原平台作品页链接（Steam、豆瓣、Bangumi 等） |
 | `discuss-url` | 指向主站或自建节点的作品聚合讨论页链接 |

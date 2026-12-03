@@ -1,6 +1,8 @@
 # Custom Frontend & Embeddable Work Cards
 
-Want a personal site on your own domain with completely custom typography, layout, or animations—without managing a database? Or want to drop clean media review cards inside your existing Hugo, Astro, Hexo, or WordPress blog?
+Want your own domain and custom typography without running a database, or want to embed media review cards inside an existing Hugo, Astro, Hexo, or WordPress blog?
+
+`touched.page` also natively supports **live-hydrated `<touched-work-card>`** embeds inside essays: when rendered on `touched.page` or `touched-node`, inline work cards automatically pull your latest 5-tier rating, free-form status, verified source badges, and personal cover overlay so you never have to edit old essays after re-rating a work.
 
 ---
 
@@ -41,7 +43,7 @@ Your deployed site immediately renders `/` (Me), `/?tab=blog` (Posts), `/?tab=li
   category="game"
   rating="5"
   status="Second playthrough"
-  note="Every inner voice fights to preserve a sliver of dignity in the rain."
+  note="Dialogue-heavy detective RPG where skill checks argue mid-conversation."
   cover-url="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/632470/library_600x900_2x.jpg"
   work-url="https://store.steampowered.com/app/632470/"
   discuss-url="https://touched.page/works/k7m4p9x2"

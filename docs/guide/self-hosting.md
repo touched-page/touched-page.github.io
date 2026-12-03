@@ -2,7 +2,7 @@
 
 [`touched-page/touched-node`](https://github.com/touched-page/touched-node) (MIT License) is the open-core single-user Personal Media Library, blog, and open-protocol node for `touched.page`.
 
-It runs from a single multi-arch Docker image (`ghcr.io/touched-page/touched-node:latest`, supporting `linux/amd64` and `linux/arm64`) with **embedded PGlite** by default—zero external database setup, zero OAuth dependency, built-in **in-app federated catalog search** (Bangumi / Steam / VNDB / Apple Music / Google Books), built-in `/mcp` endpoint, full browser extension and Android client compatibility, and optional Cloud Bridge + Direct Node Pull.
+It runs from a single multi-arch Docker image (`ghcr.io/touched-page/touched-node:latest`, supporting `linux/amd64` and `linux/arm64`) with **embedded PGlite** by default—zero external database setup, zero OAuth dependency, **zero-outbound core catalog server** (pure SQL overlay/materialization with immutable content-hashed `/assets/app.<hash>.{css,js}`), optional MIT `workers/catalog-edge` support (`CATALOG_EDGE_URL`), built-in `/mcp` endpoint, full browser extension and Android client compatibility, and optional Cloud Bridge + Direct Node Pull.
 
 <img src="/screenshots/en/node-cloud-light.png" alt="touched-node Cloud Bridge & Direct Node Pull (Light)" class="tp-only-light-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
 <img src="/screenshots/en/node-cloud-dark.png" alt="touched-node Cloud Bridge & Direct Node Pull (Dark)" class="tp-only-dark-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
@@ -140,23 +140,31 @@ Disconnecting from Cloud on `/cloud` only deletes the stored API key; your local
 
 ---
 
-## 6. Environment Variables & Endpoints
+## 6. Zero-Outbound Catalog & Environment Variables
+
+By design, `touched-node`'s core server makes **0 outbound external catalog HTTP requests**:
+
+- **Offline / Default (Zero External Config)**: Browser-direct open CORS APIs (**Bangumi**, **VNDB**, **iTunes / Apple Music**, **Google Books**, **AniList**) and local browser-only BYOK keys (**TMDB / OMDb**) work out of the box from `/works/search`. Leaving `CATALOG_EDGE_URL` unset gracefully skips edge providers without errors.
+- **Optional MIT `workers/catalog-edge` (`CATALOG_EDGE_URL`)**: Deploy the MIT-licensed Cloudflare Worker bundled in `workers/catalog-edge` (configuring `ALLOWED_ORIGINS` with your node's HTTPS origin) and set `CATALOG_EDGE_URL=https://catalog.example.com` in `.env` to unlock **10 keyless federated providers**, **Steam / site TMDB / IGDB**, and **84-source URL-paste extraction (`/v1/extract`)** on `/works/search` and `/share`.
 
 | Variable | Description | Default |
 | --- | --- | --- |
 | `OWNER_HANDLE` | Initial owner handle (without `@`) | `owner` |
 | `OWNER_DISPLAY_NAME` | Initial display name | `owner` |
 | `SITE_TITLE` | Custom top-bar title | empty |
-| `OWNER_KEY` | Owner unlock & extension Bearer key (prefix `tp_live_`) | empty |
+| `OWNER_KEY` | Owner unlock, `/mcp` & extension Bearer key (prefix `tp_live_`) | empty |
 | `ALLOW_OPEN_LOCAL_WRITE` | Allow passwordless local writes (isolated loopback only) | `false` |
 | `PGLITE_DATA_DIR` | Embedded PGlite directory (used when `DATABASE_URL` is unset) | `/data/pglite` |
 | `DATABASE_URL` | External PostgreSQL URL (overrides PGlite) | empty |
 | `TOUCHED_PUBLIC_ORIGIN` | Public HTTPS origin for RSS, `touched.json`, and canonical links | auto |
+| `CATALOG_EDGE_URL` | Optional `workers/catalog-edge` Worker origin (no path) | empty |
+| `CATALOG_EDGE_HMAC_SECRET` | Optional shared HMAC secret for edge `catalogSig` signatures | empty |
 | `BIND_IP` / `HOST_PORT` | Compose host bind IP & port | `127.0.0.1` / `4411` |
 | `CLOUD_API_URL` / `CLOUD_API_KEY` | Optional preconfigured Cloud Bridge settings | `https://touched.page` / empty |
 
-Key public endpoints:
+Key public & AI endpoints:
 - `GET /healthz` — health and storage status
 - `GET /touched.json` & `GET /@<handle>/touched.json` — open protocol (`Access-Control-Allow-Origin: *`)
 - `GET /rss.xml` & `GET /@<handle>/rss.xml?scope=all|posts|reviews` — outbound RSS
+- `POST /mcp` — built-in Streamable HTTP MCP endpoint (`Authorization: Bearer <OWNER_KEY>`)
 - `GET /extension.zip` — packaged browser extension

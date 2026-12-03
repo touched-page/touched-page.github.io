@@ -1,6 +1,6 @@
 # 浏览器扩展与规则商店
 
-官方桌面扩展 **[`touched-page/extension`](https://github.com/touched-page/extension)**（Manifest V3，MIT 协议）让你在 Chrome、Edge、Arc 或 Brave 浏览任意游戏、动画、书籍、电影或唱片页时一键收录入库，同时支持连接 `https://touched.page` 主站与你的自建 `touched-node`。
+官方桌面扩展 **[`touched-page/extension`](https://github.com/touched-page/extension)**（Manifest V3，MIT 协议）是 `touched.page` 的**可选桌面伴侣**：对于绝大部分公开页面，你已经可以直接在 `/works/search` 或 `/share` 粘贴 **84 个认证权威来源** URL 完成免扩展收录；当你在 Chrome、Edge、Arc 或 Brave 浏览时想**一键弹窗入库**，或遇到 **Cloudflare 盾 / 需登录站点**（URL 解析返回 `challenge_blocked`）时，扩展直接读取浏览器当前页面 DOM 完成提取，同时支持 `https://touched.page` 主站与自建 `touched-node`。
 
 ---
 
@@ -106,12 +106,12 @@
 
 ---
 
-## 4. 认证公开域名门控（Verified Public Domains Gate）
+## 4. 认证公开域名门控（84 个认证权威来源）
 
 为了让个人媒体库完全自由、同时保证公开页面不混入垃圾或私有链接，平台实行**两层域名边界**：
 
 - **个人媒体库零限制**：你可以在个人库里收录、关联、点击、编辑并随 `/api/me/export.json` 导出任意 `https://` 链接（私有书签站、独立小站或冷门资料库）；未认证域名会在作品编辑页「媒体与来源」里标注为「仅自己可见」。
-- **公开页与公共 WorkDB 严格白名单**：作品详情页（`/works/:id`）、访客浏览他人媒体库、`/@handle/touched.json` 与 `<touched-work-card>` **仅输出已认证来源链接**（官方入门包 + 权威影音书游目录）。WorkDB 绝不会在未认证域名上做跨用户聚合或合并。
+- **公开页与公共 WorkDB 严格白名单（84 个认证权威来源）**：作品详情页（`/works/:id`）、访客浏览他人媒体库、`/@handle/touched.json` 与 `<touched-work-card>` **仅输出 84 个认证权威来源链接**（由 12 站点入门包与 72 个精选资料库合并构成，覆盖完整 NeoDB 对齐站点、中日韩图书/网文/轻小说、游戏、影视与播客音乐）。WorkDB 绝不会在未认证域名上做跨用户聚合或合并。
 
 ---
 

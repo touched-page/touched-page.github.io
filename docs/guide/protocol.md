@@ -136,7 +136,7 @@ Cache-Control: public, max-age=60
 
 ### Privacy & NIP-36 Rules
 
-- **Strictly public output**: Never emit emails, password hashes, tokens, `private` records, `archive` entries, silent unrated collects (`ready` with empty `note` and no `rating`), private mutes, or unconsented OAuth bindings / blog URLs.
+- **Strictly public, rated output**: Never emit emails, password hashes, tokens, `private` records, `archive` entries, private mutes, or unconsented OAuth bindings / blog URLs. Public `reviews` strictly require a **`1..5` rating** (`rating BETWEEN 1 AND 5`, `visibility = "public"`, `systemList` neither `ready` nor `archive`)—unrated/`ready` works remain private even if they contain draft notes. Public `touched.json` emits canonical work fields (personal metadata overlays apply on personal spaces only).
 - **NIP-36 `contentWarning: "nsfw"`**: Emit `"contentWarning": "nsfw"` on reviews of NSFW works and NSFW posts (or posts referencing NSFW works); omit the field completely on safe items. Readers MUST enforce the viewer's `nsfwMode` (`hide` | `blur` | `show`) and **never** route NSFW cover images through a server-side proxy cache.
 - **Forward-compatible extensibility**: Consumers MUST ignore unknown fields so future revisions can add optional `profile.identity` (`{ pubkey, npub, relays }`) and item-level `proof` (`{ eventId, sig }`) without breaking v1 parsers.
 
@@ -161,7 +161,7 @@ Authenticated via session cookie or scoped API key (`Authorization: Bearer tp_li
 
 - `GET /api/me/following.json` — portable following graph (including opted-in `nodeUrl` values)
 - `GET /api/me/following.opml` — standard OPML 2.0 XML compatible with NetNewsWire, Folo, Reeder, and Miniflux
-- `GET /api/me/export.json` — full `touched.page/backup/v1` archive (profile, preferences, works + `titlesI18n` + `sourceRefs`, all states including private/archive, custom theme lists, tags, posts, following, and strictly private mutes)
+- `GET /api/me/export.json` — full `touched.page/backup/v1` archive (profile, preferences, works + `titlesI18n` + `sourceRefs`, all states including private/archive, Tab 3 personal metadata overlays `customTitle`/`customCategory`/`customSubtype`/`customCreator`/`customReleaseYear`/`customNsfw`/`customCoverUrl`/`customBackdropUrl`, custom theme lists, tags, posts, following, and strictly private mutes)
 - `POST /api/me/import` — idempotent restore (up to `2 MB`), safe to run across Cloud and `touched-node`
 
 ---
@@ -190,7 +190,7 @@ Drop `public/touched.json` into any static site generator (GitHub Pages automati
       "rating": 5,
       "tierLabel": "S",
       "statusText": "Finished",
-      "note": "A solar system that runs on curiosity alone.",
+      "note": "22-minute loop where every clue leads cleanly to the next planet.",
       "updatedAt": "2026-11-28T12:00:00.000Z",
       "work": {
         "title": "Outer Wilds",
@@ -232,7 +232,7 @@ export default {
           rating: 5,
           tierLabel: 'S',
           statusText: 'Completed',
-          note: 'Every inner voice argues like an unforgettable novel.',
+          note: 'Dialogue-heavy detective RPG where skill checks argue mid-conversation.',
           updatedAt: '2026-11-30T10:00:00.000Z',
           work: {
             title: 'Disco Elysium',
