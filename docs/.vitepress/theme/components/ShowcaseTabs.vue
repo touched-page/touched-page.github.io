@@ -120,7 +120,7 @@ const tabs = computed<TabDef[]>(() => {
         id: 'mobile-topic-tier',
         label: '移动端主题排榜',
         shortLabel: '手机排榜',
-        caption: '移动端 /t/:id?view=tier 自动切换为 3 列海报画廊与顶部玻璃档位丸，保留 2×2 安全封面拼接与「列表 | 排榜」切换，小屏单屏浏览多档作品。',
+        caption: '移动端 /t/:id?view=tier 自动切换为 3 列海报画廊与顶部玻璃档位胶囊，保留 2×2 安全封面拼接与「列表 | 排榜」切换，小屏单屏浏览多档作品。',
         urlLabel: 'touched.page/t/t8r4m6x2?view=tier',
         lightSrc: `${dir}/mobile-topic-tier-light.png`,
         darkSrc: `${dir}/mobile-topic-tier-dark.png`,

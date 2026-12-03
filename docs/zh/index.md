@@ -23,9 +23,9 @@ hero:
 <section class="tp-landing-section">
   <div class="tp-section-head">
     <div class="tp-section-eyebrow">真实界面实拍 · 纯净碳黑画廊 / 瓷白亮色</div>
-    <h2 class="tp-section-title">Playnite 工作台、Emby 剧场舞台、画廊丸排榜墙与安静阅读。</h2>
+    <h2 class="tp-section-title">Playnite 工作台、Emby 剧场舞台、画廊胶囊排榜墙与安静阅读。</h2>
     <p class="tp-section-lead">
-      切换下方 13 个真实界面标签，直接查看白盒发现流、桌面个人媒体库、双 Tab 作品页、96px 画廊丸排榜与 <code>/t/:id</code> 分享主题、免密钥联邦目录搜索、粘贴链接直收、随笔实时卡片、Tab 3 个人元数据覆盖以及移动端 PWA 页面。点击右上角主题按钮可实时切换纯净碳黑（<code>#09090B</code>）与瓷白亮色（<code>#F4F5F8</code>）2× 实拍。
+      切换下方 13 个真实界面标签，直接查看白盒发现流、桌面个人媒体库、双 Tab 作品页、96px 画廊胶囊排榜与 <code>/t/:id</code> 分享主题、免密钥联邦目录搜索、粘贴链接直收、随笔实时卡片、Tab 3 个人元数据覆盖以及移动端 PWA 页面。点击右上角主题按钮可实时切换纯净碳黑（<code>#09090B</code>）与瓷白亮色（<code>#F4F5F8</code>）2× 实拍。
     </p>
   </div>
   <ShowcaseTabs locale="zh" />
@@ -47,7 +47,7 @@ hero:
     <div class="tp-pillar-card">
       <h3>N = 1 个人工具优先</h3>
       <p>
-        就算全站只有你一个人，它先是一套顺手的跨平台个人媒体库与博客：全站严格只有 <strong>评价</strong> 与 <strong>随笔</strong> 两概念，依托 <code>catalog.touched.page</code> 实现免扩展粘贴链接直收 84 个认证源与 10 个免密钥源搜索、Tab 3 个人元数据覆盖、画廊丸五档排榜、随笔内嵌实时水合作品卡、WebSocket 实时热刷与官方 MCP。
+        就算全站只有你一个人，它先是一套顺手的跨平台个人媒体库与博客：全站严格只有 <strong>评价</strong> 与 <strong>随笔</strong> 两概念，依托 <code>catalog.touched.page</code> 实现免扩展粘贴链接直收 84 个认证源与 10 个免密钥源搜索、Tab 3 个人元数据覆盖、画廊胶囊五档排榜、随笔内嵌实时水合作品卡、WebSocket 实时热刷与官方 MCP。
       </p>
     </div>
     <div class="tp-pillar-card">
