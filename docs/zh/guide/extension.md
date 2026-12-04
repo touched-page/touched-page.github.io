@@ -1,6 +1,6 @@
 # 浏览器扩展与规则商店
 
-官方浏览器扩展 **[`touched-page/extension`](https://github.com/touched-page/extension)**（`AGPL-3.0-only` + `NOTICE`）是面向 Chrome、Edge、Arc 与 Brave 的 **可选伴侣工具**。绝大多数公开作品链接已经可以直接在 `/works/search` 粘贴收录；当你希望 **浏览网页时一键弹窗入库**，或遇到 **需要登录、有访问限制的站点** 时，扩展可以直接从当前标签页读取信息，同时支持 `https://touched.page` 主站与自建 `touched-node`。
+官方浏览器扩展 **[`touched-page/extension`](https://github.com/touched-page/extension)**（`AGPL-3.0-only` + `NOTICE`）是面向 Chrome、Edge、Arc 与 Brave 的 **可选伴侣工具**。绝大多数公开作品链接已经可以直接在 `/works/search` 粘贴收录（完整列表见 **[支持站点](/zh/guide/supported-sites)**）；当你希望 **浏览网页时一键弹窗入库**，或遇到 **需要登录、有访问限制的站点** 时，扩展可以直接从当前标签页读取信息，同时支持 `https://touched.page` 主站与自建 `touched-node`。
 
 ---
 

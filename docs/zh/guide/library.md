@@ -31,7 +31,7 @@
 
 - **粘贴链接自动填表**：支持数十个常见游戏、影视、动画、书籍、音乐与播客站点（如 Steam、GOG、Bangumi、VNDB、IMDb、TMDB、AniList、MAL、Letterboxd、Open Library、Goodreads、起点、微信读书、BookWalker、Apple Music、MusicBrainz、Spotify、Bandcamp 与播客 RSS），自动解析标题、封面、作者与年份。如果目标站点要求登录或开启人机验证，页面会如实提示，方便改用可选浏览器扩展收录。
 - **站内多源搜索**：同时检索本地库与多个公开书影音游目录（也可在本地浏览器填写自己的 TMDB 或 OMDb 密钥扩展影视搜索）。
-- **一键入库或关联已有**：点击 **`+ 入库`** 添加新条目，或点击 **`关联已有`** 把新平台的页面合并到你库里已有的同一部作品。
+- **一键入库或关联已有**：点击 **`+ 入库`** 添加新条目，或点击 **`关联已有`** 把新平台的页面合并到你库里已有的同一部作品。各平台具体支持「站内直搜」「粘贴链接」还是「浏览器扩展」见 **[支持站点](/zh/guide/supported-sites)**。
 
 <img src="/screenshots/zh/url-extract-light.png" alt="在搜索页粘贴作品链接自动解析（浅色）" class="tp-only-light-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
 <img src="/screenshots/zh/url-extract-dark.png" alt="在搜索页粘贴作品链接自动解析（深色）" class="tp-only-dark-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />

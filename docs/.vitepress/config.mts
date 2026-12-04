@@ -97,6 +97,7 @@ export default defineConfig({
         nav: [
           { text: 'Manifesto', link: '/guide/manifesto' },
           { text: 'Quick Start', link: '/guide/quick-start' },
+          { text: 'Supported Sites', link: '/guide/supported-sites' },
           { text: 'MCP', link: '/guide/mcp' },
           { text: 'Architecture', link: '/guide/architecture' },
           { text: 'Protocol', link: '/guide/protocol' },
@@ -110,6 +111,7 @@ export default defineConfig({
               { text: 'Manifesto', link: '/guide/manifesto' },
               { text: 'Quick Start', link: '/guide/quick-start' },
               { text: 'Personal Media Library', link: '/guide/library' },
+              { text: 'Supported Sites', link: '/guide/supported-sites' },
             ],
           },
           {
@@ -160,6 +162,7 @@ export default defineConfig({
         nav: [
           { text: '产品理念', link: '/zh/guide/manifesto' },
           { text: '快速开始', link: '/zh/guide/quick-start' },
+          { text: '支持站点', link: '/zh/guide/supported-sites' },
           { text: 'MCP 接入', link: '/zh/guide/mcp' },
           { text: '系统架构', link: '/zh/guide/architecture' },
           { text: '开放协议', link: '/zh/guide/protocol' },
@@ -173,6 +176,7 @@ export default defineConfig({
               { text: '产品理念与路线图', link: '/zh/guide/manifesto' },
               { text: '快速开始', link: '/zh/guide/quick-start' },
               { text: '个人媒体库与排榜', link: '/zh/guide/library' },
+              { text: '支持站点', link: '/zh/guide/supported-sites' },
             ],
           },
           {

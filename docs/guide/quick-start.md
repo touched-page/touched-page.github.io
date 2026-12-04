@@ -14,7 +14,7 @@ There are three ways to use `touched.page`, and all three share the same backup 
 
 1. Visit **[https://touched.page/login](https://touched.page/login)** and sign in.
 2. On first sign-in, choose an independent `@handle` and display name. Nothing is copied from your external login account, and you can choose whether new works default to public or private in `/settings`.
-3. Add 3–5 works right away without installing any extension: click **`+`** in your Library (or open **`/works/search`**) to paste a work link from dozens of popular game, film, book, anime, and music sites—or search public catalogs directly. On phones, you can also paste links at **`/share`**, or install the optional **[Browser Extension](/guide/extension)** and **[Android App (`touched`)](/guide/android)** for one-click saving.
+3. Add 3–5 works right away without installing any extension: click **`+`** in your Library (or open **`/works/search`**) to paste a work link from dozens of popular game, film, book, anime, and music sites—or search public catalogs directly (see the full **[Supported Sites](/guide/supported-sites)** list). On phones, you can also paste links at **`/share`**, or install the optional **[Browser Extension](/guide/extension)** and **[Android App (`touched`)](/guide/android)** for one-click saving.
 4. Open Home `/` to see taste-matched reviews appear immediately (with a one-tap **Personalized** toggle), or open your **Library** to organize custom topics and build a 5-tier ranking board.
 
 ---

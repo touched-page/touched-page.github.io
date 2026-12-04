@@ -1,6 +1,6 @@
 # Browser Extension & Rule Store
 
-The **[`touched-page/extension`](https://github.com/touched-page/extension)** browser extension (`AGPL-3.0-only` + `NOTICE`) is an **optional desktop companion** for Chrome, Edge, Arc, and Brave. Most public work links can already be pasted directly into `/works/search`; install this extension when you want **one-click saving while browsing** or when capturing from **login-walled sites** that block automated previews. Both `https://touched.page` and self-hosted `touched-node` are supported identically.
+The **[`touched-page/extension`](https://github.com/touched-page/extension)** browser extension (`AGPL-3.0-only` + `NOTICE`) is an **optional desktop companion** for Chrome, Edge, Arc, and Brave. Most public work links can already be pasted directly into `/works/search` (see **[Supported Sites](/guide/supported-sites)**); install this extension when you want **one-click saving while browsing** or when capturing from **login-walled sites** that block automated previews. Both `https://touched.page` and self-hosted `touched-node` are supported identically.
 
 ---
 

@@ -31,7 +31,7 @@ Click **`+`** in your Library toolbar or open **`/works/search`** to paste a lin
 
 - **Paste a link to prefill**: Paste a URL from dozens of game, film, anime, book, music, and podcast sites (Steam, GOG, Bangumi, VNDB, IMDb, TMDB, AniList, MAL, Letterboxd, Open Library, Goodreads, Qidian, WeRead, BookWalker, Apple Music, MusicBrainz, Spotify, Bandcamp, Podcast RSS, and more) to fill title, cover, creator, and year automatically. If a site blocks automated previews or requires login, the app tells you clearly so you can use the optional browser extension instead.
 - **Search public catalogs**: Search your local library alongside multiple open game, book, film, anime, music, and podcast catalogs from one search bar (plus optional personal TMDB or OMDb keys stored locally in your browser).
-- **Add or link existing**: Click **`+ Add`** to save a new work, or **`Link existing`** to attach another platform page onto a work already in your library.
+- **Add or link existing**: Click **`+ Add`** to save a new work, or **`Link existing`** to attach another platform page onto a work already in your library. For the full breakdown of which platforms support direct search, link pasting, or one-click extension capture, see **[Supported Sites](/guide/supported-sites)**.
 
 <img src="/screenshots/en/url-extract-light.png" alt="Pasting a work link on /works/search (Light)" class="tp-only-light-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
 <img src="/screenshots/en/url-extract-dark.png" alt="Pasting a work link on /works/search (Dark)" class="tp-only-dark-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
