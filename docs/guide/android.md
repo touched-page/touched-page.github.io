@@ -1,6 +1,6 @@
 # Android Thin-Shell (`touched-android`) & Mobile PWA `/share`
 
-[`touched-page/touched-android`](https://github.com/touched-page/touched-android) (MIT License) is a lightweight Android WebView thin-shell (installed on your launcher as lowercase **`touched`**, matching the lowercase `t.` icon) designed to work with both **`https://touched.page`** and any self-hosted **`touched-node`**.
+[`touched-page/touched-android`](https://github.com/touched-page/touched-android) (`AGPL-3.0-only` + `NOTICE`) is a lightweight Android WebView thin-shell (installed on your launcher as lowercase **`touched`**, matching the lowercase `t.` icon) designed to work with both **`https://touched.page`** and any self-hosted **`touched-node`**.
 
 It pairs the responsive mobile Soft-Nav web shell (and **Mobile PWA `/share`**, which auto-extracts metadata across **84 verified sources** via `https://catalog.touched.page/v1/extract`) with two native Android capabilities: **system `ACTION_SEND` share-to-capture** and **zero-CORS on-device metadata extraction** (`window.TouchedNative`).
 

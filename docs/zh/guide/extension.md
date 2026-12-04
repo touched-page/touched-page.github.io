@@ -1,6 +1,6 @@
 # 浏览器扩展与规则商店
 
-官方桌面扩展 **[`touched-page/extension`](https://github.com/touched-page/extension)**（Manifest V3，MIT 协议）是 `touched.page` 的**可选桌面伴侣**：对于绝大部分公开页面，你已经可以直接在 `/works/search` 或 `/share` 粘贴 **84 个认证权威来源** URL 完成免扩展收录；当你在 Chrome、Edge、Arc 或 Brave 浏览时想**一键弹窗入库**，或遇到 **Cloudflare 盾 / 需登录站点**（URL 解析返回 `challenge_blocked`）时，扩展直接读取浏览器当前页面 DOM 完成提取，同时支持 `https://touched.page` 主站与自建 `touched-node`。
+官方桌面扩展 **[`touched-page/extension`](https://github.com/touched-page/extension)**（Manifest V3，`AGPL-3.0-only` + `NOTICE`）是 `touched.page` 的**可选桌面伴侣**：对于绝大部分公开页面，你已经可以直接在 `/works/search` 或 `/share` 粘贴 **84 个认证权威来源** URL 完成免扩展收录；当你在 Chrome、Edge、Arc 或 Brave 浏览时想**一键弹窗入库**，或遇到 **Cloudflare 盾 / 需登录站点**（URL 解析返回 `challenge_blocked`）时，扩展直接读取浏览器当前页面 DOM 完成提取，同时支持 `https://touched.page` 主站与自建 `touched-node`。
 
 ---
 
@@ -142,7 +142,7 @@
   "sites": ["Site A", "Site B"],
   "categories": ["book", "game"],
   "tags": ["community"],
-  "license": "MIT",
+  "license": "Apache-2.0",
   "version": "1.0.0"
 }
 ```

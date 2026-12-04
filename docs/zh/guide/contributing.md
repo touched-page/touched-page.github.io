@@ -1,6 +1,6 @@
 # 参与共建指南
 
-`touched.page` 采用清晰的 **Open-Core** 开源策略：托管主站负责多用户发现与公共 WorkDB 运维，而个人自建节点、浏览器扩展、社区规则商店、自定义前端模板、Android 客户端与开放协议全部以 MIT 协议公开在 **[`github.com/touched-page`](https://github.com/touched-page)**。
+`touched.page` 采用清晰的分层 **Open-Core** 开源策略：托管主站负责多用户发现与公共 WorkDB 运维，完整应用仓库（`touched-node`、`catalog-edge`、`extension`、`touched-android`）采用 **AGPL-3.0-only + `NOTICE`（第 7(b) 条合理署名保留）**，协议、SDK、组件、规则商店与前端模板仓库（`mcp`、`touched-frontend`、`extension-store`、`touched-page.github.io`、`.github`）采用 **Apache-2.0 + `NOTICE`**，全部公开在 **[`github.com/touched-page`](https://github.com/touched-page)**。
 
 无论你只有 10 分钟还是有一个周末，下面是最容易直接产出的 **五条共建路径**。
 
@@ -19,9 +19,9 @@
 - 输出一份带 `Access-Control-Allow-Origin: *` 的 **[`touched.json v1`](/zh/guide/protocol)** 文件。
 - 非常欢迎社区贡献第三方插件或导入器（例如 `astro-touched-json`、`hugo-touched-feed`，或把豆瓣 / Steam / Letterboxd / Goodreads 历史导出转换为 `touched.page/backup/v1` 的离线脚本）。
 
-### 3. 一起打磨 `touched-node` 自建节点与 `workers/catalog-edge`
-- 仓库：**[`touched-page/touched-node`](https://github.com/touched-page/touched-node)**（随仓包含 MIT `workers/catalog-edge`）
-- 欢迎贡献：群晖 / Unraid / Coolify / NixOS / Fly.io / Cloudflare Worker 部署模板、为 `workers/catalog-edge` 扩充新媒体站点提取器或免密钥源、PGlite/PostgreSQL 存储优化、RSS/OPML 细节，以及个人节点间 P2P 直连阅读体验。
+### 3. 一起打磨 `touched-node` 自建节点与 `catalog-edge`
+- 仓库：**[`touched-page/touched-node`](https://github.com/touched-page/touched-node)** 与 **[`touched-page/catalog-edge`](https://github.com/touched-page/catalog-edge)**（`AGPL-3.0-only`）
+- 欢迎贡献：群晖 / Unraid / Coolify / NixOS / Fly.io / Cloudflare Worker 部署模板、为 `catalog-edge` 扩充新媒体站点提取器或免密钥源、PGlite/PostgreSQL 存储优化、RSS/OPML 细节，以及个人节点间 P2P 直连阅读体验。
 
 ### 4. 制作风格迥异的自定义前端与外链卡片（`touched-frontend`）
 - 仓库：**[`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend)**
@@ -39,14 +39,16 @@
 
 我们把开源与托管运维的边界讲清楚，避免贡献者产生不确定感：
 
-- **100% 开源（MIT 协议）**：
-  - `touched-node`（完整单人个人媒体库、博客、五档排榜、海报工作室、`/t/:id` 分享主题页、原生 `/mcp` 端点、PGlite/PostgreSQL 存储、云端桥接、节点直连）与 `workers/catalog-edge`（独立边缘 Worker，提供 10 免密钥联邦源与 84 认证源 `/v1/extract`）
-  - `touched-frontend` 与 `<touched-work-card>` 外链卡片组件
+- **开源应用仓库（`AGPL-3.0-only` + `NOTICE` 第 7(b) 条署名保留）**：
+  - `touched-node`（完整单人个人媒体库、博客、五档排榜、海报工作室、`/t/:id` 分享主题页、原生 `/mcp` 端点、PGlite/PostgreSQL 存储、云端桥接、节点直连）
+  - `catalog-edge`（独立边缘 Worker，提供 15 个免密钥与中日韩书库源及 84 认证源 `/v1/extract`）
   - `extension`（可选 Manifest V3 收录伴侣与 `v1.2.0` 官方入门规则包）
-  - `extension-store`（社区站点规则索引与自动校验脚本）
   - `touched-android`（Kotlin WebView 薄壳客户端与 `TouchedNative` 端侧桥接）
+- **开源协议、SDK、组件、规则商店与前端模板（`Apache-2.0` + `NOTICE`）**：
+  - `touched-frontend` 与 `<touched-work-card>` 外链卡片组件
+  - `extension-store`（社区站点规则索引与自动校验脚本）
   - `mcp`（官方 Streamable HTTP + `stdio` MCP 服务端，内置 12 个安全工具）
-  - `touched-page.github.io`（本官方网站与双语开发文档）
+  - `touched-page.github.io` 与 `.github`（本官方网站、双语开发文档与组织主页）
 - **仅托管主站运维（`https://touched.page`）**：
   - 多租户反滥用与风控规则、OAuth 运营密钥、公共 WorkDB 运营合并脚本与主站运维部署。
 

@@ -136,7 +136,7 @@ export default defineConfig({
           text: 'Edit this page on GitHub',
         },
         footer: {
-          message: 'Open-core ecosystem under MIT License. Built around works, writing, and data sovereignty.',
+          message: 'Open-core ecosystem under AGPL-3.0 (apps) & Apache-2.0 (protocol / SDKs). Built around works, writing, and data sovereignty.',
           copyright: 'touched.page · <a href="https://touched.page">touched.page</a> · <a href="https://github.com/touched-page">GitHub</a>',
         },
         docFooter: {
@@ -199,7 +199,7 @@ export default defineConfig({
           text: '在 GitHub 上编辑此页',
         },
         footer: {
-          message: 'Open-Core 开源生态（MIT 协议）· 让人们在作品和文字之间相遇',
+          message: 'Open-Core 开源生态（应用 AGPL-3.0 · 协议与工具 Apache-2.0）· 让人们在作品和文字之间相遇',
           copyright: 'touched.page · <a href="https://touched.page">访问主站</a> · <a href="https://github.com/touched-page">GitHub</a>',
         },
         docFooter: {

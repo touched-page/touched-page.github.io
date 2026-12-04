@@ -8,7 +8,7 @@ Want your own domain and custom typography without running a database, or want t
 
 ## 1. One-Click Zero-DB Vercel Template (`touched-frontend`)
 
-[`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) (MIT License) is an official zero-database Next/Web template that pulls your data server-side via a scoped API key—works equally well against **`https://touched.page`** or your self-hosted **`touched-node`**.
+[`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend) (`Apache-2.0` + `NOTICE`) is an official zero-database Next/Web template that pulls your data server-side via a scoped API key—works equally well against **`https://touched.page`** or your self-hosted **`touched-node`**.
 
 ### Deploy Steps
 

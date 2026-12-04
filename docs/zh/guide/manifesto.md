@@ -50,7 +50,7 @@
 
 - **采纳的能力**：文本与媒体物理分离（NSFW 封面与底图**严禁经过 `/api/proxy/image` 代理或落盘缓存**，严禁写入 `og:image` / `twitter:image`）、带 CORS 的静态 `touched.json v1` 与 NIP-36 `contentWarning`、全量 JSON/OPML 备份与幂等恢复、零 SSRF 浏览器直连同好自建节点。
 - **明确否决的过度工程**：现阶段**不把媒体库改造成 Nostr 原子事件流（Event Sourcing）**。个人媒体库是高频编辑的状态库，需要瞬时改档、瞬时设私密与完整撤回权，也不能让普通玩家背负私钥管理门槛。系统保持干净的 **State Snapshot**，同时在协议层预留可选的 `pubkey` / `relays` / `sig` 扩展槽位。
-- **坦荡的 Open-Core 边界**：多用户发现中枢与公共 WorkDB 运营保留云端托管；凡是关乎个人数据主权、采集、呈现与 AI 接入的组件（`touched-node` 含 `workers/catalog-edge`、`touched-frontend`、`extension`、`extension-store`、`touched-android`、`mcp` 与 `touched.json v1`）全部以 MIT 协议开源。
+- **坦荡的 Open-Core 边界**：多用户发现中枢与公共 WorkDB 运营保留云端托管；凡是关乎个人数据主权、采集、呈现与 AI 接入的组件均以分层署名协议开源——完整应用（`touched-node`、`catalog-edge`、`extension`、`touched-android`）采用 `AGPL-3.0-only` + `NOTICE`，协议、模板、规则商店与 MCP（`touched-frontend`、`extension-store`、`mcp`、`touched.json v1`）采用 `Apache-2.0` + `NOTICE`。
 
 ---
 

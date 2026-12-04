@@ -5,7 +5,7 @@ description: Connect your touched.page or self-hosted touched-node media library
 
 # AI & MCP Server (`touched-page/mcp`)
 
-[`touched-page/mcp`](https://github.com/touched-page/mcp) (MIT License) connects your cross-medium Personal Media Library, subjective 5-tier taste profile, custom topics, and Markdown drafts directly to **Claude Desktop**, **Cursor**, **OpenCode**, **OpenChamber**, **Windsurf**, or any MCP-compatible AI client.
+[`touched-page/mcp`](https://github.com/touched-page/mcp) (`Apache-2.0` + `NOTICE`) connects your cross-medium Personal Media Library, subjective 5-tier taste profile, custom topics, and Markdown drafts directly to **Claude Desktop**, **Cursor**, **OpenCode**, **OpenChamber**, **Windsurf**, or any MCP-compatible AI client.
 
 Every user gets **two** zero-friction ways to connect—working identically against both `https://touched.page` and any self-hosted [`touched-node`](/guide/self-hosting):
 

@@ -8,7 +8,7 @@
 
 ## 1. 一键部署零数据库 Vercel 模板（`touched-frontend`）
 
-[`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend)（MIT 协议）是官方开源的零数据库前端模板，通过服务端作用域密钥拉取数据——同时兼容 **`https://touched.page`** 主站与你自建的 **`touched-node`**。
+[`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend)（`Apache-2.0` + `NOTICE`）是官方开源的零数据库前端模板，通过服务端作用域密钥拉取数据——同时兼容 **`https://touched.page`** 主站与你自建的 **`touched-node`**。
 
 ### 部署步骤
 

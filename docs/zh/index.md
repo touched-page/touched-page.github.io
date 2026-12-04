@@ -59,7 +59,7 @@ hero:
     <div class="tp-pillar-card">
       <h3>强分布、弱中心，不做过度工程</h3>
       <p>
-        四通道目录架构让核心服务端做到<strong>零外部目录 HTTP 出站请求</strong>（由 MIT 协议的 <code>workers/catalog-edge</code> 与浏览器直连 API 分担）。每个空间原生提供 CORS <code>touched.json</code> 与 RSS、内容哈希不可变静态资源（<code>/assets/app.&lt;hash&gt;.{css,js}</code>）、全量备份、OPML 导迁与 PGlite 单容器独立节点直连。
+        四通道目录架构让核心服务端做到<strong>零外部目录 HTTP 出站请求</strong>（由 AGPL-3.0 协议的独立 <code>catalog-edge</code> Worker 与浏览器直连 API 分担）。每个空间原生提供 CORS <code>touched.json</code> 与 RSS、内容哈希不可变静态资源（<code>/assets/app.&lt;hash&gt;.{css,js}</code>）、全量备份、OPML 导迁与 PGlite 单容器独立节点直连。
       </p>
     </div>
   </div>
@@ -67,10 +67,10 @@ hero:
 
 <section class="tp-landing-section">
   <div class="tp-section-head">
-    <div class="tp-section-eyebrow">Open-Core 开源生态 · MIT 协议</div>
+    <div class="tp-section-eyebrow">Open-Core 开源生态 · AGPL-3.0 & Apache-2.0</div>
     <h2 class="tp-section-title">开放仓库与统一协议，随意自建、定制或参与共建。</h2>
     <p class="tp-section-lead">
-      自建个人节点（随仓附带 MIT <code>workers/catalog-edge</code>）、零数据库 Vercel 前端、可选桌面扩展、声明式规则商店、Android 薄壳客户端（<code>touched</code>）、官方 MCP 服务端与 <code>touched.json v1</code> 规范全部在 <code>touched-page</code> 组织下公开维护。
+      自建个人节点、独立边缘目录 Worker（<code>catalog-edge</code>）、零数据库 Vercel 前端、可选桌面扩展、声明式规则商店、Android 薄壳客户端（<code>touched</code>）、官方 MCP 服务端与 <code>touched.json v1</code> 规范全部在 <code>touched-page</code> 组织下公开维护。
     </p>
   </div>
   <EcosystemGrid locale="zh" />

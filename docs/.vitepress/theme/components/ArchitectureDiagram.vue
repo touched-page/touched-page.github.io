@@ -42,8 +42,8 @@ const isZh = props.locale === 'zh';
       <!-- Col 1: Capture -->
       <g transform="translate(18, 56)">
         <rect width="194" height="84" rx="12" class="tp-arch-box accent" />
-        <text x="14" y="28" class="tp-arch-title">catalog.touched.page</text>
-        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? 'URL 直收 · 10 免密钥源' : 'URL-paste & 10 keyless APIs' }}</text>
+        <text x="14" y="28" class="tp-arch-title">catalog-edge (AGPL-3.0)</text>
+        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? 'URL 直收 · 15 免密钥源' : 'URL-paste & 15 keyless APIs' }}</text>
         <text x="14" y="66" class="tp-arch-sub">{{ isZh ? '84 认证源 · PWA /share' : '84 verified sources · /share' }}</text>
       </g>
       <g transform="translate(18, 162)">
@@ -56,7 +56,7 @@ const isZh = props.locale === 'zh';
       <!-- Col 2: Nodes -->
       <g transform="translate(260, 56)">
         <rect width="192" height="84" rx="12" class="tp-arch-box accent" />
-        <text x="14" y="28" class="tp-arch-title">touched-node (MIT)</text>
+        <text x="14" y="28" class="tp-arch-title">touched-node (AGPL-3.0)</text>
         <text x="14" y="48" class="tp-arch-sub">{{ isZh ? '单容器 PGlite / PG' : 'Single-container PGlite / PG' }}</text>
         <text x="14" y="66" class="tp-arch-sub">{{ isZh ? '离线自治 · 可选云桥接' : 'Offline-first · /cloud sync' }}</text>
       </g>
@@ -111,8 +111,8 @@ const isZh = props.locale === 'zh';
       <text x="158" y="16" text-anchor="middle" class="tp-arch-head">{{ isZh ? '1. 采集层' : '1. CAPTURE LAYER' }}</text>
       <g transform="translate(10, 24)">
         <rect width="296" height="62" rx="12" class="tp-arch-box" />
-        <text x="14" y="25" class="tp-arch-mob-title">catalog-edge · /works/search · /share</text>
-        <text x="14" y="46" class="tp-arch-mob-sub">{{ isZh ? '84 源链接直收、10 免密钥源与可选扩展/Android' : '84-source URL extract, 10 keyless APIs & optional MV3' }}</text>
+        <text x="14" y="25" class="tp-arch-mob-title">catalog-edge (AGPL-3.0) · /share</text>
+        <text x="14" y="46" class="tp-arch-mob-sub">{{ isZh ? '84 源链接直收、15 免密钥源与可选扩展/Android' : '84-source URL extract, 15 keyless APIs & optional MV3' }}</text>
       </g>
 
       <line x1="158" y1="88" x2="158" y2="112" stroke="#2563EB" stroke-width="2.2" />
@@ -122,7 +122,7 @@ const isZh = props.locale === 'zh';
       <text x="158" y="132" text-anchor="middle" class="tp-arch-head accent">{{ isZh ? '2. 节点与存储层' : '2. NODE LAYER' }}</text>
       <g transform="translate(10, 140)">
         <rect width="296" height="72" rx="12" class="tp-arch-box accent" />
-        <text x="14" y="25" class="tp-arch-mob-title">touched-node (MIT) ⇄ touched.page</text>
+        <text x="14" y="25" class="tp-arch-mob-title">touched-node (AGPL-3.0) ⇄ touched.page</text>
         <text x="14" y="45" class="tp-arch-mob-sub">{{ isZh ? '单容器 PGlite/PG 离线自治，或主站跨媒介发现' : 'Self-hosted PGlite/PG or hosted hub' }}</text>
         <text x="14" y="61" class="tp-arch-mob-sub">{{ isZh ? '可选 /cloud 双向桥接同步' : 'Optional /cloud bidirectional sync' }}</text>
       </g>

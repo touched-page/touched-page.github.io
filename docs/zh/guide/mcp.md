@@ -5,7 +5,7 @@ description: 通过官方 Model Context Protocol（MCP）服务端，将你的 t
 
 # AI 与 MCP 接入（`touched-page/mcp`）
 
-[`touched-page/mcp`](https://github.com/touched-page/mcp)（MIT 开源）将你的跨媒介个人媒体库、主观五档品味画像、主题清单与 Markdown 随笔草稿直接接入 **Claude Desktop**、**Cursor**、**OpenCode**、**OpenChamber**、**Windsurf** 或任意支持 MCP 的 AI 客户端。
+[`touched-page/mcp`](https://github.com/touched-page/mcp)（`Apache-2.0` + `NOTICE`）将你的跨媒介个人媒体库、主观五档品味画像、主题清单与 Markdown 随笔草稿直接接入 **Claude Desktop**、**Cursor**、**OpenCode**、**OpenChamber**、**Windsurf** 或任意支持 MCP 的 AI 客户端。
 
 两种接入方式同时兼容托管主站 `https://touched.page` 与任意自建 [`touched-node`](/zh/guide/self-hosting)：
 

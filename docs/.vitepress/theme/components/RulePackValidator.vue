@@ -52,7 +52,7 @@ const prSnippet = computed(() => {
       sites: sites.length ? sites : ['Example Site'],
       categories: categories.length ? categories : ['book'],
       tags: ['community'],
-      license: 'MIT',
+      license: 'Apache-2.0',
       version: meta?.version || '1.2.0',
     },
     null,

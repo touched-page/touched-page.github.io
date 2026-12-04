@@ -1,8 +1,8 @@
 # Self-Hosting `touched-node`
 
-[`touched-page/touched-node`](https://github.com/touched-page/touched-node) (MIT License) is the open-core single-user Personal Media Library, blog, and open-protocol node for `touched.page`.
+[`touched-page/touched-node`](https://github.com/touched-page/touched-node) (`AGPL-3.0-only` + `NOTICE`) is the open-core single-user Personal Media Library, blog, and open-protocol node for `touched.page`.
 
-It runs from a single multi-arch Docker image (`ghcr.io/touched-page/touched-node:latest`, supporting `linux/amd64` and `linux/arm64`) with **embedded PGlite** by default—zero external database setup, zero OAuth dependency, **zero-outbound core catalog server** (pure SQL overlay/materialization with immutable content-hashed `/assets/app.<hash>.{css,js}`), optional MIT `workers/catalog-edge` support (`CATALOG_EDGE_URL`), built-in `/mcp` endpoint, full browser extension and Android client compatibility, and optional Cloud Bridge + Direct Node Pull.
+It runs from a single multi-arch Docker image (`ghcr.io/touched-page/touched-node:latest`, supporting `linux/amd64` and `linux/arm64`) with **embedded PGlite** by default—zero external database setup, zero OAuth dependency, **zero-outbound core catalog server** (pure SQL overlay/materialization with immutable content-hashed `/assets/app.<hash>.{css,js}`), optional standalone [`touched-page/catalog-edge`](https://github.com/touched-page/catalog-edge) Worker support (`CATALOG_EDGE_URL`), built-in `/mcp` endpoint, full browser extension and Android client compatibility, and optional Cloud Bridge + Direct Node Pull.
 
 <img src="/screenshots/en/node-cloud-light.png" alt="touched-node Cloud Bridge & Direct Node Pull (Light)" class="tp-only-light-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
 <img src="/screenshots/en/node-cloud-dark.png" alt="touched-node Cloud Bridge & Direct Node Pull (Dark)" class="tp-only-dark-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
@@ -145,7 +145,7 @@ Disconnecting from Cloud on `/cloud` only deletes the stored API key; your local
 By design, `touched-node`'s core server makes **0 outbound external catalog HTTP requests**:
 
 - **Offline / Default (Zero External Config)**: Browser-direct open CORS APIs (**Bangumi**, **VNDB**, **iTunes / Apple Music**, **Google Books**, **AniList**) and local browser-only BYOK keys (**TMDB / OMDb**) work out of the box from `/works/search`. Leaving `CATALOG_EDGE_URL` unset gracefully skips edge providers without errors.
-- **Optional MIT `workers/catalog-edge` (`CATALOG_EDGE_URL`)**: Deploy the MIT-licensed Cloudflare Worker bundled in `workers/catalog-edge` (configuring `ALLOWED_ORIGINS` with your node's HTTPS origin) and set `CATALOG_EDGE_URL=https://catalog.example.com` in `.env` to unlock **10 keyless federated providers**, **Steam / site TMDB / IGDB**, and **84-source URL-paste extraction (`/v1/extract`)** on `/works/search` and `/share`.
+- **Optional standalone [`touched-page/catalog-edge`](https://github.com/touched-page/catalog-edge) (`CATALOG_EDGE_URL`)**: Deploy the AGPL-3.0 Cloudflare Worker in 1 click ([Deploy to Cloudflare Workers](https://deploy.workers.cloudflare.com/?url=https://github.com/touched-page/catalog-edge)), add your node's HTTPS origin to `ALLOWED_ORIGINS`, and set `CATALOG_EDGE_URL=https://catalog.example.com` + matching `CATALOG_EDGE_HMAC_SECRET` in `.env` to unlock **15 keyless & CJK federated providers**, **Steam / site TMDB / IGDB**, and **84-source URL-paste extraction (`/v1/extract`)** on `/works/search` and `/share`.
 
 | Variable | Description | Default |
 | --- | --- | --- |
@@ -157,7 +157,7 @@ By design, `touched-node`'s core server makes **0 outbound external catalog HTTP
 | `PGLITE_DATA_DIR` | Embedded PGlite directory (used when `DATABASE_URL` is unset) | `/data/pglite` |
 | `DATABASE_URL` | External PostgreSQL URL (overrides PGlite) | empty |
 | `TOUCHED_PUBLIC_ORIGIN` | Public HTTPS origin for RSS, `touched.json`, and canonical links | auto |
-| `CATALOG_EDGE_URL` | Optional `workers/catalog-edge` Worker origin (no path) | empty |
+| `CATALOG_EDGE_URL` | Optional standalone [`touched-page/catalog-edge`](https://github.com/touched-page/catalog-edge) Worker origin (no path) | empty |
 | `CATALOG_EDGE_HMAC_SECRET` | Optional shared HMAC secret for edge `catalogSig` signatures | empty |
 | `BIND_IP` / `HOST_PORT` | Compose host bind IP & port | `127.0.0.1` / `4411` |
 | `CLOUD_API_URL` / `CLOUD_API_KEY` | Optional preconfigured Cloud Bridge settings | `https://touched.page` / empty |

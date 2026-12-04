@@ -1,6 +1,6 @@
 # Contributing & Co-Creation
 
-`touched.page` is built as an **Open-Core** ecosystem: the hosted multi-user service pays the bills and maintains the shared WorkDB, while every personal node, browser extension, rule store, frontend template, mobile thin-shell, and public protocol lives under the MIT License in **[`github.com/touched-page`](https://github.com/touched-page)**.
+`touched.page` is built as an **Open-Core** ecosystem: the hosted multi-user service pays the bills and maintains the shared WorkDB, while full application repos (`touched-node`, `catalog-edge`, `extension`, `touched-android`) live under **AGPL-3.0-only + NOTICE** (with polite Section 7(b) attribution preservation) and protocol, SDK, component, registry, and template repos (`mcp`, `touched-frontend`, `extension-store`, `touched-page.github.io`, `.github`) live under **Apache-2.0 + NOTICE** in **[`github.com/touched-page`](https://github.com/touched-page)**.
 
 Whether you have ten minutes or a weekend, here are the **five cleanest ways to co-create**.
 
@@ -19,9 +19,9 @@ Already run a Hugo, Astro, Hexo, WordPress, Obsidian Publish, or custom site?
 - Emit `/touched.json` matching **[`touched.page/v1`](/guide/protocol)** with `Access-Control-Allow-Origin: *`.
 - Build and share an open-source plugin/generator (e.g., `astro-touched-json`, `hugo-touched-feed`, or a Letterboxd/Goodreads CSV -> `touched.page/backup/v1` importer!).
 
-### 3. Hack on `touched-node` & `workers/catalog-edge`
-- Repository: **[`touched-page/touched-node`](https://github.com/touched-page/touched-node)** (includes MIT `workers/catalog-edge`)
-- Great areas: deployment recipes (Unraid, Synology NAS, Coolify, NixOS, Fly.io, Cloudflare Workers), new extractors/keyless search providers in `workers/catalog-edge`, PGlite/PostgreSQL performance, RSS/OPML refinements, and peer-to-peer cross-node discovery UX.
+### 3. Hack on `touched-node` & `catalog-edge`
+- Repositories: **[`touched-page/touched-node`](https://github.com/touched-page/touched-node)** & **[`touched-page/catalog-edge`](https://github.com/touched-page/catalog-edge)** (`AGPL-3.0-only`)
+- Great areas: deployment recipes (Unraid, Synology NAS, Coolify, NixOS, Fly.io, Cloudflare Workers), new extractors/keyless search providers in `catalog-edge`, PGlite/PostgreSQL performance, RSS/OPML refinements, and peer-to-peer cross-node discovery UX.
 
 ### 4. Design Themes & Custom Frontends (`touched-frontend`)
 - Repository: **[`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend)**
@@ -39,14 +39,16 @@ For the complete 4-layer system diagram, data model, privacy/NSFW invariants, an
 
 We keep the boundary between open-source and hosted operations explicit so contributors never have to guess:
 
-- **100% Open Source (MIT)**:
-  - `touched-node` (complete single-user Personal Media Library, blog, TierMaker, Poster Studio, `/t/:id` shareable topics, `/mcp` endpoint, PGlite/PG storage, Cloud Bridge, Direct Node Pull) & `workers/catalog-edge` (standalone Cloudflare Worker for 10 keyless providers & 84-source `/v1/extract`)
-  - `touched-frontend` & `<touched-work-card>` widget
+- **Open-Source Applications (`AGPL-3.0-only` + `NOTICE` Section 7(b))**:
+  - `touched-node` (complete single-user Personal Media Library, blog, TierMaker, Poster Studio, `/t/:id` shareable topics, `/mcp` endpoint, PGlite/PG storage, Cloud Bridge, Direct Node Pull)
+  - `catalog-edge` (standalone Cloudflare Worker for 15 keyless & CJK providers + 84-source `/v1/extract`)
   - `extension` (optional MV3 capture companion & official `v1.2.0` starter rule pack with declarative badges)
-  - `extension-store` (community rule registry & validator)
   - `touched-android` (Kotlin WebView thin-shell & `TouchedNative` bridge)
+- **Open-Source Protocol, SDKs, Components, Registry & Templates (`Apache-2.0` + `NOTICE`)**:
+  - `touched-frontend` & `<touched-work-card>` widget
+  - `extension-store` (community rule registry & validator)
   - `mcp` (official Streamable HTTP + `stdio` Model Context Protocol server with 12 safe tools)
-  - `touched-page.github.io` (this documentation site & protocol specs)
+  - `touched-page.github.io` & `.github` (this documentation site, protocol specs, and org profile)
 - **Hosted Service Only (`https://touched.page`)**:
   - Multi-tenant anti-abuse, OAuth operational credentials, private WorkDB deduplication/moderation ops, and hosted infrastructure.
 

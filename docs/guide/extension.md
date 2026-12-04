@@ -142,7 +142,7 @@ Adding support for a niche literature site, podcast directory, indie game store,
   "sites": ["Site A", "Site B"],
   "categories": ["book", "game"],
   "tags": ["community"],
-  "license": "MIT",
+  "license": "Apache-2.0",
   "version": "1.0.0"
 }
 ```

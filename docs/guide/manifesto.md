@@ -50,7 +50,7 @@ Purely centralized sites lock your data in; purely decentralized networks strugg
 
 - **What we borrow from Nostr**: Physical separation of text and media (NSFW covers and backdrops **never** route through `/api/proxy/image`, never cache on server disk, and never enter `og:image` / `twitter:image`), static CORS-open `touched.json v1` with NIP-36 `contentWarning`, full JSON/OPML export & idempotent restore, and zero-SSRF browser Direct Node Pull from followed self-hosted nodes.
 - **What we explicitly reject**: We do **not** turn a personal media library into immutable Nostr Event Sourcing. Libraries are high-frequency mutable state stores that need instant re-ranking, instant privacy flips, and clean withdrawal without managing `nsec` private keys. We keep a clean **State Snapshot** architecture while reserving forward-compatible `pubkey` / `relays` / `sig` fields on `touched.page/v1`.
-- **Transparent Open-Core**: The multi-user discovery hub and WorkDB operations stay hosted; everything that protects personal ownership—`touched-node` (including `workers/catalog-edge`), `touched-frontend`, `extension`, `extension-store`, `touched-android`, `mcp`, and `touched.json v1`—is MIT open source.
+- **Transparent Open-Core**: The multi-user discovery hub and WorkDB operations stay hosted; everything that protects personal ownership stays open source under layered attribution licenses—`touched-node`, `catalog-edge`, `extension`, and `touched-android` under `AGPL-3.0-only` + `NOTICE`, and `touched-frontend`, `extension-store`, `mcp`, and `touched.json v1` under `Apache-2.0` + `NOTICE`.
 
 ---
 

@@ -1,6 +1,6 @@
 # Android 薄壳客户端（`touched-android`）与 PWA `/share`
 
-[`touched-page/touched-android`](https://github.com/touched-page/touched-android)（MIT 协议）是 `touched.page` 官方轻量级 Android WebView 薄壳客户端（手机桌面图标名为全小写 **`touched`**，与小写 `t.` 圆标视觉统一），同时适配 **`https://touched.page`** 主站与任意自建 **`touched-node`**。
+[`touched-page/touched-android`](https://github.com/touched-page/touched-android)（`AGPL-3.0-only` + `NOTICE`）是 `touched.page` 官方轻量级 Android WebView 薄壳客户端（手机桌面图标名为全小写 **`touched`**，与小写 `t.` 圆标视觉统一），同时适配 **`https://touched.page`** 主站与任意自建 **`touched-node`**。
 
 客户端直接承载移动端原生质感 Web 外壳（0ms 悬浮底栏软切页、iOS 二级钻取 `/settings` 以及接入 **`https://catalog.touched.page/v1/extract` 84 源自动提取**的 **Mobile PWA `/share`** 快收页），再补齐手机浏览器缺失的两项能力：**系统 `ACTION_SEND` 分享一键收录** 与 **端侧零跨域元数据抓取**（`window.TouchedNative`）。
 

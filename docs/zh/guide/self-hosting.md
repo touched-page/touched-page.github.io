@@ -1,8 +1,8 @@
 # 自建部署 `touched-node`
 
-[`touched-page/touched-node`](https://github.com/touched-page/touched-node)（MIT 协议）是 `touched.page` 官方开源的单人个人媒体库、博客与开放协议节点。
+[`touched-page/touched-node`](https://github.com/touched-page/touched-node)（`AGPL-3.0-only` + `NOTICE`）是 `touched.page` 官方开源的单人个人媒体库、博客与开放协议节点。
 
-它提供预构建多架构 Docker 镜像（`ghcr.io/touched-page/touched-node:latest`，原生支持 `linux/amd64` 与 `linux/arm64`），默认内置嵌入式 **PGlite** 数据库——无需外置 PostgreSQL、无需 OAuth 登录，**核心服务端零外部目录 HTTP 出站请求**（纯本地 SQL 处理覆盖检查与入库，并输出内容哈希不可变 `/assets/app.<hash>.{css,js}`），随仓提供 MIT `workers/catalog-edge` Worker 能力（`CATALOG_EDGE_URL`）与原生 `/mcp` 服务端，开箱兼容桌面扩展与 Android 薄壳客户端，并可选开启免费云端桥接与独立节点直连。
+它提供预构建多架构 Docker 镜像（`ghcr.io/touched-page/touched-node:latest`，原生支持 `linux/amd64` 与 `linux/arm64`），默认内置嵌入式 **PGlite** 数据库——无需外置 PostgreSQL、无需 OAuth 登录，**核心服务端零外部目录 HTTP 出站请求**（纯本地 SQL 处理覆盖检查与入库，并输出内容哈希不可变 `/assets/app.<hash>.{css,js}`），可按需搭配独立开源的 [`touched-page/catalog-edge`](https://github.com/touched-page/catalog-edge) Worker（`CATALOG_EDGE_URL`）与原生 `/mcp` 服务端，开箱兼容桌面扩展与 Android 薄壳客户端，并可选开启免费云端桥接与独立节点直连。
 
 <img src="/screenshots/zh/node-cloud-light.png" alt="touched-node 云端桥接与独立节点直连（浅色）" class="tp-only-light-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
 <img src="/screenshots/zh/node-cloud-dark.png" alt="touched-node 云端桥接与独立节点直连（深色）" class="tp-only-dark-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
@@ -145,7 +145,7 @@ docker compose pull && docker compose up -d
 `touched-node` 核心服务端严格执行 **零外部目录 HTTP 出站**：
 
 - **离线 / 默认模式（零外部配置）**：在 `/works/search` 中，浏览器直连开放 CORS API（**Bangumi、VNDB、iTunes / Apple Music、Google Books、AniList**）以及本地浏览器自备密钥（**TMDB / OMDb**）开箱可用；未配置 `CATALOG_EDGE_URL` 时，离线节点会静默跳过边缘数据源而绝不报错。
-- **可选部署 MIT `workers/catalog-edge`（`CATALOG_EDGE_URL`）**：可将随仓开源的 Cloudflare Worker 部署到自己的边缘节点（并在 `ALLOWED_ORIGINS` 放行你的节点域名），在 `.env` 配置 `CATALOG_EDGE_URL=https://catalog.example.com`，即可在 `/works/search` 与 `/share` 启用 **10 个免密钥联邦数据源**、**Steam / 站点 TMDB / IGDB** 及 **84 认证源粘贴链接提取（`/v1/extract`）**。
+- **可选部署独立 [`touched-page/catalog-edge`](https://github.com/touched-page/catalog-edge)（`CATALOG_EDGE_URL`）**：可通过 [一键部署到 Cloudflare Workers](https://deploy.workers.cloudflare.com/?url=https://github.com/touched-page/catalog-edge) 将 AGPL-3.0 边缘 Worker 部署到自己的 Cloudflare 账号（在 `ALLOWED_ORIGINS` 放行你的节点域名），并在 `.env` 配置 `CATALOG_EDGE_URL=https://catalog.example.com` 与共享 `CATALOG_EDGE_HMAC_SECRET`，即可在 `/works/search` 与 `/share` 启用 **15 个免密钥与中日韩书库联邦数据源**、**Steam / 站点 TMDB / IGDB** 及 **84 认证源粘贴链接提取（`/v1/extract`）**。
 
 | 环境变量 | 说明 | 默认值 |
 | --- | --- | --- |
@@ -157,7 +157,7 @@ docker compose pull && docker compose up -d
 | `PGLITE_DATA_DIR` | 嵌入式 PGlite 目录（未设置 `DATABASE_URL` 时生效） | `/data/pglite` |
 | `DATABASE_URL` | 外部 PostgreSQL 连接串（配置后优先于 PGlite） | 空 |
 | `TOUCHED_PUBLIC_ORIGIN` | 对外公开 HTTPS 域名（用于 RSS、`touched.json` 与标准链接） | 自动推断 |
-| `CATALOG_EDGE_URL` | 可选 `workers/catalog-edge` Worker 根域名（不含路径） | 空 |
+| `CATALOG_EDGE_URL` | 可选独立 [`touched-page/catalog-edge`](https://github.com/touched-page/catalog-edge) Worker 根域名（不含路径） | 空 |
 | `CATALOG_EDGE_HMAC_SECRET` | 可选边缘签名密钥，用于校验 `catalogSig` | 空 |
 | `BIND_IP` / `HOST_PORT` | Compose 宿主机监听 IP 与端口 | `127.0.0.1` / `4411` |
 | `CLOUD_API_URL` / `CLOUD_API_KEY` | 可选预置云端桥接地址与密钥 | `https://touched.page` / 空 |

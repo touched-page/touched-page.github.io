@@ -59,7 +59,7 @@ hero:
     <div class="tp-pillar-card">
       <h3>Strong distribution, weak center</h3>
       <p>
-        Our 4-channel catalog keeps the core server at zero outbound external catalog HTTP calls (powered by MIT <code>workers/catalog-edge</code> + browser CORS APIs). Every space publishes <code>touched.json</code> and RSS, ships immutable content-hashed assets (<code>/assets/app.&lt;hash&gt;.{css,js}</code>), exports idempotent JSON/OPML backups, and self-hosts on PGlite with Direct Node Pull.
+        Our 4-channel catalog keeps the core server at zero outbound external catalog HTTP calls (powered by AGPL-3.0 <code>catalog-edge</code> + browser CORS APIs). Every space publishes <code>touched.json</code> and RSS, ships immutable content-hashed assets (<code>/assets/app.&lt;hash&gt;.{css,js}</code>), exports idempotent JSON/OPML backups, and self-hosts on PGlite with Direct Node Pull.
       </p>
     </div>
   </div>
@@ -67,10 +67,10 @@ hero:
 
 <section class="tp-landing-section">
   <div class="tp-section-head">
-    <div class="tp-section-eyebrow">Open-Core Ecosystem · MIT Licensed</div>
+    <div class="tp-section-eyebrow">Open-Core Ecosystem · AGPL-3.0 & Apache-2.0</div>
     <h2 class="tp-section-title">Open repositories and one protocol you can fork, self-host, or extend.</h2>
     <p class="tp-section-lead">
-      Self-hosted personal node (with bundled MIT <code>workers/catalog-edge</code>), zero-DB Vercel frontend, optional Manifest V3 extension, declarative rule store, Android thin-shell (<code>touched</code>), official MCP server, and <code>touched.json v1</code> all live openly under the <code>touched-page</code> GitHub organization.
+      Self-hosted personal node, standalone Cloudflare Worker (<code>catalog-edge</code>), zero-DB Vercel frontend, optional Manifest V3 extension, declarative rule store, Android thin-shell (<code>touched</code>), official MCP server, and <code>touched.json v1</code> all live openly under the <code>touched-page</code> GitHub organization.
     </p>
   </div>
   <EcosystemGrid locale="en" />
