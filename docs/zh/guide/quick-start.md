@@ -1,27 +1,27 @@
 # 快速开始
 
-使用 `touched.page` 有三种方式，三者共用同一套全量备份与开放协议格式——你可以今天先在主站记几部作品，将来随时无损迁到自己的服务器。
+使用 `touched.page` 有三种方式，三者共用同一套备份与开放格式——你可以今天先在主站记几部作品，将来随时无损迁到自己的服务器。
 
 | 方式 | 适合人群 | 上手耗时 | 数据存储位置 |
 | --- | --- | --- | --- |
-| **1. 主站云端**（`https://touched.page`） | 零运维、即刻体验跨媒介发现与 WorkDB 多源聚合 | 30 秒 | 云端托管 + 一键 JSON/OPML 全量导出 |
-| **2. 自建单人节点**（`touched-node`） | 希望数据完全落在自己的 VPS / NAS / 家庭服务器 | 3 分钟 | 宿主机磁盘（嵌入式 PGlite 或外接 PostgreSQL） |
-| **3. 零数据库自定义前端**（`touched-frontend`） | 想要独立域名与自由排版，但不愿维护数据库 | 2 分钟 | 服务端通过 API Key 拉取主站或自建节点数据 |
+| **1. 线上主站**（`https://touched.page`） | 免运维、立刻体验跨媒介同好发现 | 30 秒 | 云端托管 + 一键导出 JSON/OPML |
+| **2. 自建单人节点**（`touched-node`） | 希望数据完全保存在自己的 VPS / NAS / 家庭服务器 | 3 分钟 | 自己的硬盘（内置本地库或 PostgreSQL） |
+| **3. Vercel 独立前端**（`touched-frontend`） | 想要独立域名与自由排版，不想维护数据库 | 2 分钟 | 服务端通过 API 密钥读取主站或自建节点 |
 
 ---
 
 ## 方式一：直接使用 `https://touched.page`（30 秒）
 
-1. 访问 **[https://touched.page/login](https://touched.page/login)**，通过 GitHub、Linux.DO 或邮箱登录（支持匿名邀请码解锁，绝不破坏默认匿名性）。
-2. 首次登录会进入 `/onboarding` 自主设定独立的 `@handle` 与展示名；系统绝不抄录外部 OAuth 的用户名、头像或主页链接，你也可以随时在 `/settings` 调整新作品的 **默认可见性**（公开或私密）。
-3. **无需安装任何浏览器扩展**即可立刻入库：点击媒体库右上角 **`+`** 或访问 **`/works/search`**，直接粘贴 **84 个认证权威来源** 的作品链接（由 `https://catalog.touched.page/v1/extract` 自动解析），或检索 **10 个免密钥联邦源 + 浏览器直连开放 API**（RanobeDB、Open Library、IMDb、AniList、MusicBrainz、GOG、Bangumi、VNDB、Steam、Apple Music、Google Books），手机端还可通过 PWA **`/share`** 粘贴链接直收；仅遇 CF/登录墙或想浏览时一键收录，再按需配合 **[浏览器扩展](/zh/guide/extension)** 与 **[Android 薄壳客户端（`touched`）](/zh/guide/android)**。
-4. 回到首页 `/`（「推荐」栏）即可看到带白盒品味交集理由的跨媒介内容（流顶随时可一键关闭「个性化」）；进入个人空间 **`库`**（`/@handle?tab=library`）即可建立可分享 `/t/:id` 主题清单、自定义 Tab 3 元数据覆盖与画廊胶囊五档排榜。
+1. 访问 **[https://touched.page/login](https://touched.page/login)** 登录。
+2. 首次登录时自主设定独立的 `@handle` 与显示名；系统不会复制你的外部账号资料，你也可以在 `/settings` 选择新入库作品默认公开还是私密。
+3. 无需先装任何扩展即可添加作品：点击媒体库里的 **`+`**（或访问 **`/works/search`**），直接粘贴数十个常见游戏、影视、动画、书籍与音乐站点的链接，或直接站内搜索。手机端可在 **`/share`** 粘贴链接，也可按需安装 **[浏览器扩展](/zh/guide/extension)** 与 **[Android 客户端（`touched`）](/zh/guide/android)** 方便随时一键记录。
+4. 回到首页 `/` 即可看到带清晰推荐理由的动态流（顶部随时可一键关闭个性化），或进入自己的 **`库`** 整理自定义主题与五档排榜。
 
 ---
 
 ## 方式二：三分钟自建 `touched-node`
 
-官方预构建多架构 Docker 镜像（`linux/amd64`、`linux/arm64`）默认内置嵌入式 **PGlite**，单容器直接起跑，不需要额外部署 PostgreSQL。
+官方多架构 Docker 镜像（`linux/amd64`、`linux/arm64`）默认自带本地数据库，单容器即可运行，不需要额外安装 PostgreSQL。
 
 ```bash
 git clone https://github.com/touched-page/touched-node.git
@@ -34,37 +34,35 @@ printf 'OWNER_KEY=tp_live_%s\n' "$(openssl rand -hex 32)" >> .env
 docker compose up -d
 ```
 
-验证服务健康与开放协议：
+验证服务是否启动成功：
 
 ```bash
 curl -s http://127.0.0.1:4411/healthz
-# {"ok":true,"mode":"personal-node","storage":"pglite","cloudLinked":false}
-
 curl -sI http://127.0.0.1:4411/touched.json | grep -iE 'HTTP/|access-control-allow-origin'
 ```
 
-打开 `http://127.0.0.1:4411/unlock`，输入 `.env` 里的 `OWNER_KEY` 即可进入编辑状态。完整部署（Caddy HTTPS 反向代理、外接 PostgreSQL、云端桥接与节点直连）请阅读 **[自建部署指南](/zh/guide/self-hosting)**。
+打开 `http://127.0.0.1:4411/unlock`，输入 `.env` 里的 `OWNER_KEY` 即可开始编辑。配置 HTTPS 反向代理、外接 PostgreSQL、云端同步与节点直连见 **[自建部署指南](/zh/guide/self-hosting)**。
 
 ---
 
-## 方式三：一键部署零数据库 Vercel 独立前端
+## 方式三：部署自己的 Vercel 前端站点
 
-如果你已经在使用 `touched.page` 或 `touched-node`，只想要一个独立域名、样式任你魔改的个人站点：
+已经在使用 `touched.page` 或 `touched-node`，想用自己的域名和自定义样式？
 
-1. 在主站 `/settings` 生成一把带 `read:self` 权限的 `tp_live_...` API Key（对接自建节点则直接使用节点 `.env` 中的 `OWNER_KEY`）。
-2. 从 **[`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend)** 一键部署到 Vercel，配置两个服务端环境变量（切勿加客户端公开前缀）：
-   - `TOUCHED_API_KEY`：你的 `tp_live_...` 密钥
+1. 在 `/settings` 生成一把只读 `tp_live_...` API 密钥（`read:self`），对接自建节点则使用 `OWNER_KEY`。
+2. 从 **[`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend)** 部署到 Vercel，配置两个服务端环境变量：
+   - `TOUCHED_API_KEY`：你的 `tp_live_...` 密钥（不会暴露给浏览器）
    - `TOUCHED_API_BASE_URL`：`https://touched.page` 或你的自建节点域名
 
-详情与独立作品卡片嵌入方式见 **[自定义前端与外链卡片](/zh/guide/frontend)**。
+更多自定义与 `<touched-work-card>` 嵌入方法见 **[自定义前端与外链卡片](/zh/guide/frontend)**。
 
 ---
 
 ## 主站与自建节点随时无损互迁
 
-主站与 `touched-node` 完整兼容 `touched.page/backup/v1` 备份协议：
+主站与 `touched-node` 使用同一套备份格式：
 
-- **导出**：进入 `/settings` 点击 **导出全量备份**（`GET /api/me/export.json`）
-- **导入**：在目标站点的 `/settings` 点击 **导入备份 JSON**（`POST /api/me/import`）
+- **导出**：设置页 → **导出全量备份**（`GET /api/me/export.json`）
+- **导入**：目标站点的设置页 → **导入备份 JSON**（`POST /api/me/import`）
 
-导入天然幂等：重复导入会自动按作品来源键与 `slug` 合并记录、主题清单、标签、随笔与私密静音列表，不会产生重复数据。
+重复导入会自动安全合并作品、评分、主题清单、标签、随笔与私密静音列表，不会产生重复记录。

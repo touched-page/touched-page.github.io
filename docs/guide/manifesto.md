@@ -1,79 +1,70 @@
 # Manifesto & Design Principles
 
-`touched.page` exists because modern cultural platforms broke two things at once: they stopped being good personal tools, and they replaced human taste with global average scores and engagement algorithms.
+`touched.page` exists because modern cultural platforms broke two things at once: they stopped being good personal tools, and they replaced human taste with global average scores and opaque recommendation algorithms.
 
-This page lays out the core product and design principles behind `touched.page`—and the tradeoffs we explicitly reject.
-
----
-
-## 1. Anti-Global-Average: People ⇄ Works as Mutual Currency
-
-Ask ten people why a game or film holds an `8.1 / 10` on a mainstream review site and you still will not know whether *you* will care about it. Global averages erase the sharp edges that make a work unforgettable to the right person.
-
-- **Silo lock-in is a business-model problem**: Steam sells games, Goodreads sells books, Letterboxd tracks film, Spotify streams music. Large platforms cannot do real cross-medium discovery because sending you to another medium or an indie blog leaks revenue. Human taste, however, crosses every medium naturally.
-- **Two-way bipartite exchange (`People ⇄ Works`)**:
-  1. **Works reveal people**: Every `/works/:id` page defaults to **For You (`taste`)** sorting—ranking reviewers by how closely their subjective 5-tier ratings overlap with yours across *other* works, never by likes or follower counts.
-  2. **People reveal cross-medium works**: Once taste overlap points you to someone on your wavelength (`11 shared · 5 both rated S`), following their space surfaces books, anime, albums, and essays across media you would never have searched for.
-- **Timelines are not the enemy—opaque algorithms are**: Vertical infinite feeds are a low-friction reading format. What ruins social timelines is hidden engagement ranking and pile-on mechanics. On `touched.page`, Home `/` offers **For You** (white-box taste overlap with a 1-tap **Personalized** off-switch that drops straight to the deterministic non-personalized stream) and **Following** (direct query on followed authors, with same-day rating-only batches collapsed into one compact poster strip).
+This page explains the ideas behind `touched.page`—and the tradeoffs we choose not to make.
 
 ---
 
-## 2. "Hell Is Other People": Default Anonymity & Full Withdrawal
+## 1. Skip Global Averages: People and Works Discover Each Other
 
-Taste in games, books, anime, and music is personal. Tying your library to a real-name account or an external developer/forum profile invites policing and judgment. Privacy is enforced as a system default, not a promise:
+Seeing an `8.1 / 10` on a mainstream review site tells you almost nothing about whether *you* will love a game or film. Global averages flatten the sharp qualities that make a work memorable to the right audience.
 
-1. **Credentials only, zero auto-copy**: External OAuth (GitHub, Linux.DO), email, and anonymous invite codes act strictly as authentication and anti-sybil keys. We never auto-copy or backfill your external username, display name, avatar, email, or profile link onto `touched.page`.
-2. **Independent pseudonym on `/onboarding`**: First-time OAuth sign-in seals the verified provider inside a short-lived `HttpOnly` cookie and opens `/onboarding` where you choose an independent `@handle` and display name (blank by default, with an optional neutral pseudonym generator).
-3. **Strict opt-in public links**: External OAuth badges (`oauth_accounts.is_public`), personal blog URLs (`users.blog_url_public`), and self-hosted node URLs (`users.node_url_public`) all default to `false`. Even when opted in, public endpoints emit only `{ provider, username, profileUrl }`—never tokens or trust metadata.
-4. **Account sovereignty & safety rails**:
-   - **Default Work Visibility**: Choose `public` or `private` as the default for newly added works under `/settings` (`Archive` items and manually private items stay strictly private).
-   - **OAuth unbind lockout guard**: Unbinding an OAuth provider requires confirmation, warns if it affects public posting eligibility, and blocks removal with HTTP `409` if it is your last login method.
-   - **7-day handle cooldown**: Changing `@handle` lives in its own confirmation dialog with a 7-day cooldown instead of sitting inside routine profile saves.
-   - **Private mutes (`user_mutes`)**: Mute any work (keyed by portable `namespace:externalId`) or account—whether you dislike a popular title or want to avoid spoilers. Mutes never leak publicly and travel inside your personal backup.
+- **Single-medium silos are a business-model problem**: Steam sells games, Goodreads sells books, Letterboxd tracks film, Spotify streams music. Large platforms rarely help you jump across media because sending you elsewhere hurts their business. Human taste, however, crosses every medium naturally.
+- **Two-way discovery**:
+  1. **Works reveal people**: Every work page defaults to **For You** sorting—ranking reviewers by how closely their 5-tier ratings overlap with yours across *other* works, never by likes or follower counts.
+  2. **People reveal cross-medium works**: Once shared taste points you to someone on your wavelength (`11 shared · 5 both rated S`), following them brings books, anime, albums, and essays across media you would never think to search for.
+- **Clear feeds with an off-switch**: Vertical feeds are fast to scan; what ruins them is hidden ranking and pile-on arguments. Home `/` offers **For You** (which explains why each item appears and lets you turn personalization off in one click) and **Following** (a straightforward feed of the people you follow, grouping multiple rating-only updates from the same day into one compact strip).
 
 ---
 
-## 3. `N = 1` Personal Tool First, Discovery Second
+## 2. Private by Default & Full Control Over Your Identity
 
-Most social trackers fail because an empty network feels useless on Day 1. `touched.page` reverses that priority:
+Taste in games, books, anime, and music is personal. Tying your library to a real-name account or an external developer or forum profile invites judgment. Privacy is the default, not an afterthought:
 
-- **Works for a single user offline**: Even if nobody else exists or the central hub shuts down, `touched.page` (and self-hosted `touched-node`) must hold up as a fast cross-platform **Personal Media Library** (`库`) and personal blog (`随笔`).
-- **Complex product, calm progressive surface**: `touched.page` deliberately fuses a personal media library, Gallery Pill 5-tier TierMaker & Poster Studio, zero-extension URL-paste & 10-provider keyless search across 84 verified sources (`catalog.touched.page`), shareable `/t/:id` topics, long-form Markdown blog with live-hydrated `<touched-work-card>` embeds, Tab 3 personal metadata overlays, optional browser extension, self-hosted node, open protocol, and MCP server. Complexity stays tucked into dedicated studio pages (`/@handle/works/:id/edit`, `/@handle/topics/:id/edit`, `/@handle/poster`, `/@handle/blog/new`) while reading screens stay quiet.
-- **Strictly 2 content concepts**: Across the entire product there are only **Reviews** (`1 user × 1 work = 1 living record` in `user_work_states`, strictly requiring a `1..5` rating on public surfaces, non-commentable to eliminate score-policing, with a restrained monochrome heart that hides `0`) and **Posts** (titled long-form writing linked to `0–N` works, with comments open by default). No overlapping micro-composer or third activity feed.
-- **Subjective 5-tier scale**: `S · A · B · C · D` (English/Japanese/Korean) and `夯 · 顶级 · 人上人 · NPC · 拉完了` (Chinese), customizable globally in `/settings` or per topic. No fake `5.0`-star precision or critic authority labels.
-
----
-
-## 4. Strong Distribution, Weak Center (Nostr's Soul Without Event-Sourcing Bloat)
-
-Purely centralized sites lock your data in; purely decentralized networks struggle with cross-user indexing and push private-key management onto ordinary readers. `touched.page` takes a pragmatic **strong-distribution, weak-center** path:
-
-- **What we borrow from Nostr**: Physical separation of text and media (NSFW covers and backdrops **never** route through `/api/proxy/image`, never cache on server disk, and never enter `og:image` / `twitter:image`), static CORS-open `touched.json v1` with NIP-36 `contentWarning`, full JSON/OPML export & idempotent restore, and zero-SSRF browser Direct Node Pull from followed self-hosted nodes.
-- **What we explicitly reject**: We do **not** turn a personal media library into immutable Nostr Event Sourcing. Libraries are high-frequency mutable state stores that need instant re-ranking, instant privacy flips, and clean withdrawal without managing `nsec` private keys. We keep a clean **State Snapshot** architecture while reserving forward-compatible `pubkey` / `relays` / `sig` fields on `touched.page/v1`.
-- **Transparent Open-Core**: The multi-user discovery hub and WorkDB operations stay hosted; everything that protects personal ownership stays open source under layered attribution licenses—`touched-node`, `catalog-edge`, `extension`, and `touched-android` under `AGPL-3.0-only` + `NOTICE`, and `touched-frontend`, `extension-store`, `mcp`, and `touched.json v1` under `Apache-2.0` + `NOTICE`.
+1. **Login keys only, never auto-copied**: External logins (GitHub, Linux.DO), email, and invite codes are used strictly for sign-in and spam prevention. We never copy your external username, display name, avatar, email, or profile link onto `touched.page`.
+2. **Choose your own pseudonym**: First-time sign-in takes you through onboarding where you pick an independent `@handle` and display name (with an optional neutral pseudonym generator).
+3. **Opt-in public links**: External account badges, personal blog links, and self-hosted node URLs are all hidden by default until you explicitly enable them in Settings.
+4. **Account safety rails**:
+   - **Default visibility**: Pick whether newly added works start as public or private in `/settings` (archived and private entries always stay hidden).
+   - **Safe sign-in management**: Unbinding an external login requires confirmation and blocks removing your last remaining login method so you never lock yourself out.
+   - **Private mutes**: Mute any work or account—whether you dislike a popular title or want to avoid spoilers. Your mute list never appears publicly and travels with your personal backup.
 
 ---
 
-## 5. Visual Craft: Four Product Archetypes & Dual-Theme Contract
+## 3. A Good Personal Tool First, Discovery Second
 
-`touched.page` refuses generic enterprise dashboard chrome. Four visual archetypes anchor every screen:
+Most social trackers fail because an empty network feels useless on Day 1. `touched.page` puts personal utility first:
 
-- **Playnite**: Left library tree, 2:3 mini thumbnails, rating/theme/time grouping, and fast collector triage.
-- **Emby**: Theater-grade ambient hero backdrops (`blur(14px)` aura when no dedicated wide artwork exists) and floating 2:3 posters.
-- **Steam & Gallery Pill Walls**: Crisp 2:3 showcase walls, Gallery Pill Tier Walls (`96px` translucent left pill lane, uniform 5-tier rows, floating glass `#tp-tier-hover-card`), compact rating micro-cards, and visible taste clues.
-- **Qidian-style long-form reading**: Comfortable CJKE line measure, clean hierarchy, quiet side TOC, and live-hydrated inline work cards.
+- **Useful even on your own**: Even with zero followers—or running completely offline on your own `touched-node`—it works as a fast cross-medium **Personal Media Library** and personal blog.
+- **Rich capability, calm screens**: `touched.page` brings together a media library, 5-tier ranking boards, poster export, quick link capture, shareable topic lists, Markdown essays with live work cards, an optional browser extension, self-hosting, an open JSON format, and MCP support. Editing controls live on dedicated editor pages so reading views stay quiet.
+- **Just two content types**: Everything is either a **Review** (one living record per person per work, requiring a rating to appear publicly, with comments turned off to avoid score-policing) or a **Post** (a titled essay linked to any number of works, with comments open by default).
+- **Subjective 5-tier scale**: `S · A · B · C · D` (English/Japanese/Korean) and `夯 · 顶级 · 人上人 · NPC · 拉完了` (Chinese), all customizable in `/settings` or per topic.
 
-Two exact themes let 2:3 artwork take center stage:
+---
 
-- **Pure Carbon Gallery Dark (`#09090B`)**: Neutral pure-carbon canvas with subtle top ambient light, elevated `#17171C -> #121216` cards edged by a `1px` soft-white specular top highlight, neutral zinc ink (`#F4F4F5` / `#A1A1AA` / `#787882`), and translucent glowing tier badges.
-- **Porcelain Light (`#F4F5F8`)**: Cool paper canvas with crisp white cards, slate ink, `tp_theme` SSR cookie persistence, and `color-scheme: only light` to block reload flashes and mobile Auto Dark Mode corruption.
+## 4. Open Data Without Extra Complexity
 
-Desktop (`> 768px`) and mobile (`<= 768px`) diverge natively: desktop keeps the 2-column workbench, TierMaker, and 4-section sticky `/settings`; mobile uses a floating liquid-glass bottom dock, 0ms Soft-Nav route skeletons, smart auto-hide toolbars, borderless hairline lists, iOS-style drill-down `/settings`, and hides the traditional web footer.
+Purely centralized sites lock your data in; purely decentralized networks often make everyday editing clumsy and ask ordinary readers to manage cryptographic keys. `touched.page` takes a practical middle path:
+
+- **What stays portable and open**: Mature work covers load directly in the browser without server image caching or social-preview leaks; every public space publishes a standard `touched.json` file and RSS feed; full JSON and OPML backups export and restore cleanly; and browsers can pull updates straight from followed self-hosted nodes.
+- **Simple state, not forced key management**: A personal media library needs quick re-ranking, instant privacy switches, and clean deletion—without requiring users to manage private keys just to log a book.
+- **Clear open-source boundaries**: Multi-user discovery and shared catalog maintenance run on the hosted service; everything needed to own, capture, host, and read your library (`touched-node`, `catalog-edge`, `extension`, `touched-android`, `touched-frontend`, `extension-store`, `mcp`, and `touched.json`) is open source under AGPL-3.0 or Apache-2.0.
+
+---
+
+## 5. Calm Design Across Desktop & Mobile
+
+`touched.page` avoids cluttered dashboard tables and keeps the focus on cover art and writing:
+
+- **Desktop**: A collector-style library tree paired with a spacious detail stage, visual 5-tier ranking walls, and comfortable long-form essay reading with a quiet table of contents.
+- **Mobile**: A floating bottom navigation bar, clean borderless list rows, grouped drill-down settings, and a dedicated quick-share page for saving links on the go.
+- **Dark & Light themes**: Neutral dark and light palettes that let colorful covers stand out without jarring flashes between page loads.
 
 ---
 
 ## Next Steps
 
 - Ready to start? Head to **[Quick Start](/guide/quick-start)**.
-- Explore the workbench in **[Personal Media Library](/guide/library)**.
-- Want your own server? See **[Self-Hosting touched-node](/guide/self-hosting)**.
+- Explore how the library works in **[Personal Media Library](/guide/library)**.
+- Want to run your own server? See **[Self-Hosting touched-node](/guide/self-hosting)**.

@@ -1,20 +1,20 @@
-# 开放协议：`touched.json v1` 与独立节点直连
+# 开放协议：`touched.json v1`
 
-`touched.page` 的开放协议设计得足够轻量：**任何网站**——无论是 GitHub Pages 静态博客、Cloudflare Worker、自建 `touched-node`，还是你自己写的 Python / Go / Rust 后端——只要对外提供一个带 CORS 的 JSON 文件，就能直接接入跨媒介跨节点订阅网络。
+`touched.page` 的数据格式设计得足够轻量：**任何网站**——无论是 GitHub Pages 静态博客、Cloudflare Worker、自建 `touched-node`，还是自己写的 Python、Go、Rust 后端——只要对外提供一个支持跨域读取的 JSON 文件，就能直接接入跨媒介订阅网络。
 
 ## 在线协议校验与预览演练场 {#在线协议校验与预览演练场}
 
-直接在浏览器内编辑并校验 `touched.page/v1` 载荷，实时检测潜在隐私泄漏（`email`、`private`、`archive`）与 NIP-36 `contentWarning: "nsfw"` 渲染效果，或直接填写任意带 CORS 的 `https://.../touched.json` 地址做零后端拉取测试。
+直接在浏览器内编辑并校验 `touched.page/v1` 数据，检查是否存在隐私泄漏（`email`、`private`、`archive`）与成熟内容标记（`contentWarning: "nsfw"`），也可以粘贴任意公开 `https://.../touched.json` 地址直接在浏览器里测试读取。
 
 <ProtocolPlayground locale="zh" />
 
 ---
 
-## 1. 公开空间协议（`touched.page/v1`）
+## 1. 公开空间格式（`touched.page/v1`）
 
 ### 自动发现与响应头
 
-每个公开个人空间在 `<head>` 中同时声明 RSS 与 `touched.json`：
+在页面 `<head>` 中同时声明 RSS 与 `touched.json`：
 
 ```html
 <link rel="alternate" type="application/rss+xml" title="RSS" href="/@handle/rss.xml" />
@@ -29,7 +29,7 @@ Access-Control-Allow-Origin: *
 Cache-Control: public, max-age=60
 ```
 
-### 完整数据格式（Schema）
+### 完整示例
 
 ```json
 {
@@ -134,24 +134,21 @@ Cache-Control: public, max-age=60
 }
 ```
 
-### 隐私边界与 NIP-36 NSFW 规范
+### 隐私边界与成熟内容标记
 
-- **严格仅输出公开且已打分条目**：绝不输出邮箱、密码哈希、会话凭证、API Key、`private` 私密记录、`archive` 归档条目、私密静音列表，以及未主动公开的 OAuth 绑定或博客外链。公开 `reviews` **严格要求包含 `1..5` 档位评分**（非 `ready` / `archive`），未打分收藏即使填有草稿笔记也仅留在本人库内；公开 `touched.json` 输出规范全局作品字段（个人元数据覆盖仅在个人空间生效）。
-- **NIP-36 `contentWarning: "nsfw"`**：NSFW 作品评价、NSFW 随笔（或关联 NSFW 作品的随笔）输出 `"contentWarning": "nsfw"`；安全内容完全省略该字段。消费端必须按读者自身的 `nsfwMode`（`hide` | `blur` | `show`）渲染，且**严禁**把 NSFW 封面图片送进服务端图片代理缓存。
-- **前向兼容预留**：消费端必须忽略未知字段，方便后续平滑扩展可选的加密身份（`profile.identity` 含 `pubkey`/`npub`/`relays`）与条目签名（`proof` 含 `eventId`/`sig`）。
+- **仅输出公开且已打分的条目**：绝不输出邮箱、令牌、`private` 记录、`archive` 归档、私密静音列表或未公开的外链。公开 `reviews` 仅包含已打分（`1`–`5`）的公开条目，未打分的收藏保持私密。
+- **成熟内容标记（`contentWarning: "nsfw"`）**：成熟作品评价和成熟随笔输出 `"contentWarning": "nsfw"`（普通内容省略该字段）。阅读端须遵循用户的显示偏好（隐藏 / 模糊 / 显示），且不得将成熟封面送入服务器代理缓存。
+- **前向兼容**：阅读端应忽略未知字段，方便未来平滑扩展可选的加密身份或签名字段。
 
 ---
 
-## 2. 浏览器直连独立节点（零 SSRF）与智能去重
+## 2. 浏览器直连订阅与自动去重
 
-跨节点订阅完全在**读者的浏览器内完成**：
+跨节点订阅完全在 **读者的浏览器内完成**：
 
-1. **零服务端外发 / 零 SSRF**：无论是主站还是 `touched-node`，服务端永远不会替用户去请求外部节点 URL。
-2. **手动订阅外部节点**：任意用户可在首页「关注」栏订阅最多 `50` 个外部 `touched.json` 地址。列表仅保存在本地 `localStorage`（`tp-external-nodes-v1`），附带 5 分钟本地缓存与 6 秒超时控制，所有文本与链接均通过安全 DOM API（`createElement` + `textContent`，仅放行 `http(s)://`）渲染防 XSS。
-3. **主动开启独立节点直连**：当你关注的作者运行着自己的 `touched-node` 并在设置/云端桥接页主动公开了 `nodeUrl`（默认关闭），你的浏览器会自动以 CORS 直连拉取对方的 `touched.json`（5 秒超时、5 分钟缓存），并与云端流做智能去重：
-   - 评价按 `namespace:externalId`（回退规范化标题）对齐去重。
-   - 随笔按稳定 `slug`（回退规范化标题）对齐去重。
-   - 独立节点更新的内容会自动替换云端旧缓存并标注 `直连节点 · <域名>`；若对方家庭服务器暂时离线，页面无缝保留云端缓存内容不报错。
+1. **服务器不代拉外部链接**：无论是主站还是 `touched-node`，服务端都不会替用户请求外部节点地址。
+2. **订阅外部节点**：可在首页「关注」栏订阅最多 50 个外部 `touched.json` 地址，列表仅保存在浏览器本地，文本与链接均经过安全处理。
+3. **同好自建节点直连**：当你关注的作者运行自己的 `touched-node` 并在设置中主动公开其 `touched.json` 地址，你的浏览器会直接拉取最新更新，并与云端记录按来源键和文章标识自动去重；如果对方家庭服务器离线，页面会平滑保留云端缓存。
 
 ---
 
@@ -159,20 +156,20 @@ Cache-Control: public, max-age=60
 
 以下接口通过登录 Cookie 或作用域密钥（`Authorization: Bearer tp_live_...`）鉴权，统一返回 `Cache-Control: no-store`：
 
-- `GET /api/me/following.json` — 可携带的关注清单（包含对方已公开的 `nodeUrl`）
-- `GET /api/me/following.opml` — 标准 OPML 2.0 XML，可直接导入 Folo、NetNewsWire、Reeder、Miniflux 等 RSS 阅读器
-- `GET /api/me/export.json` — 完整 `touched.page/backup/v1` 备份包（资料、偏好设置、作品与多语标题与来源、含私密/归档在内的全量记录与 Tab 3 个人元数据覆盖 `customTitle`/`customCategory`/`customSubtype`/`customCreator`/`customReleaseYear`/`customNsfw`/`customCoverUrl`/`customBackdropUrl`、主题清单、个人标签、随笔、关注关系与私密静音列表）
+- `GET /api/me/following.json` — 可携带的关注清单（含对方公开的自建节点地址）
+- `GET /api/me/following.opml` — 标准 OPML 2.0 文件，可直接导入 Folo、NetNewsWire、Reeder、Miniflux 等阅读器
+- `GET /api/me/export.json` — 完整 `touched.page/backup/v1` 备份包（资料、偏好设置、作品与来源、所有公开/私密/归档记录与个人覆盖设置、主题清单、标签、随笔、关注关系与私密静音列表）
 - `POST /api/me/import` — 幂等导入恢复（上限 `2 MB`），主站与 `touched-node` 双向无损互通
 
 ---
 
-## 4. 5 分钟接入网络（30 行上手模板）
+## 4. 5 分钟发布自己的 `/touched.json`
 
-任选下面一种你熟悉的技术栈发布 `/touched.json`，把链接贴进主站或自建节点的「关注 → 外部节点」即可立刻被订阅！
+任选一种你熟悉的技术栈发布 `/touched.json`，再把地址贴进首页「关注 → 外部节点」即可被订阅。
 
-### 模板 A：GitHub Pages / Hugo / Astro 静态 JSON
+### 示例 A：GitHub Pages / Hugo / Astro 静态 JSON
 
-在任意静态博客根目录放入 `public/touched.json`（GitHub Pages 默认对公开站点返回 `Access-Control-Allow-Origin: *`）：
+在静态博客中放入 `public/touched.json`（GitHub Pages 默认返回 `Access-Control-Allow-Origin: *`）：
 
 ```json
 {
@@ -208,7 +205,7 @@ Cache-Control: public, max-age=60
 }
 ```
 
-### 模板 B：Cloudflare Worker（零服务器边缘节点）
+### 示例 B：Cloudflare Worker
 
 ```ts
 export default {
@@ -258,7 +255,7 @@ export default {
 };
 ```
 
-### 模板 C：Python FastAPI
+### 示例 C：Python FastAPI
 
 ```python
 from datetime import datetime, timezone

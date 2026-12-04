@@ -1,13 +1,13 @@
 ---
 layout: home
 title: touched.page
-titleTemplate: Personal Media Library, Blog & Open Discovery Protocol
-description: Organize games, films, anime, books, and albums in one Personal Media Library, paste work URLs or search 84 verified sources zero-extension, find kindred people via white-box taste overlap, and own your data on an open protocol.
+titleTemplate: Personal Media Library, Blog & Taste Discovery
+description: Track games, films, books, and music in one calm personal media library and blog. Rate with your own tier labels, find people who share your taste under a private pseudonym, and export or self-host your data anytime.
 
 hero:
   name: touched.page
   text: Meet people through works and writing.
-  tagline: A cross-medium Personal Media Library, personal blog, zero-extension URL capture & federated search across 84 verified sources, MCP server, and white-box discovery network. Works for N = 1 offline or hosted, with default pseudonymity and full data exit.
+  tagline: Track games, films, books, and music in one calm personal library and blog. Rate works with your own tier labels, discover kindred people through shared taste under an independent pseudonym, and export or self-host your library anytime.
   actions:
     - theme: brand
       text: Open touched.page
@@ -16,16 +16,16 @@ hero:
       text: Read the Manifesto
       link: /guide/manifesto
     - theme: alt
-      text: Self-Host in 3 Minutes
+      text: Self-Host Guide
       link: /guide/self-hosting
 ---
 
 <section class="tp-landing-section">
   <div class="tp-section-head">
-    <div class="tp-section-eyebrow">Real Interface · Pure Carbon Dark & Porcelain Light</div>
-    <h2 class="tp-section-title">Playnite workbench, Emby theater, Gallery Pill Tier Wall, calm reading.</h2>
+    <div class="tp-section-eyebrow">Interface Preview · Dark & Light</div>
+    <h2 class="tp-section-title">One calm space for your library, rankings, and writing.</h2>
     <p class="tp-section-lead">
-      Inspect the white-box discovery stream, desktop library workbench, dual-tab work page, Gallery Pill <code>/t/:id</code> & TierMaker boards, zero-extension federated search & URL-paste capture, live-hydrated essay cards, Tab 3 personal metadata overlays, and mobile PWA views. Toggle the top-bar theme switch for live Pure Carbon Dark (<code>#09090B</code>) and Porcelain Light (<code>#F4F5F8</code>) 2× captures.
+      Browse real screens from the discovery stream, desktop library, work pages, 5-tier ranking boards, shareable topic lists, quick link capture, long-form blog posts, and mobile views. Use the theme switch in the top bar to compare dark and light modes.
     </p>
   </div>
   <ShowcaseTabs locale="en" />
@@ -33,10 +33,10 @@ hero:
 
 <section class="tp-landing-section">
   <div class="tp-section-head">
-    <div class="tp-section-eyebrow">Core Paradigm</div>
-    <h2 class="tp-section-title">No global averages. People and works are mutual currency.</h2>
+    <div class="tp-section-eyebrow">How Discovery Works</div>
+    <h2 class="tp-section-title">Skip global averages. Find people through works you love.</h2>
     <p class="tp-section-lead">
-      Every big catalog is trapped inside one medium's business model (Steam sells games, Goodreads sells books, Letterboxd tracks films) and flattens human taste into an average score. On <code>touched.page</code>, honest subjective tiers across all four media reveal people who share your exact taste—and following them surfaces cross-medium gems you would never search for.
+      Most cultural platforms stay locked inside one medium—games here, books there, films somewhere else—and flatten real taste into an average score. On <code>touched.page</code>, your honest 5-tier ratings across games, films, books, and music reveal people on your wavelength, and following them surfaces works in other media you would never think to search for.
     </p>
   </div>
   <BipartiteGraph locale="en" />
@@ -45,21 +45,21 @@ hero:
 <section class="tp-landing-section">
   <div class="tp-pillars-grid">
     <div class="tp-pillar-card">
-      <h3>N = 1 personal tool first</h3>
+      <h3>Your personal library first</h3>
       <p>
-        Even with zero followers or no hub, <code>touched.page</code> is a fast personal media library and blog: strictly 2 content concepts (<strong>Reviews</strong> + <strong>Posts</strong>), URL-paste & 10 keyless providers via <code>catalog.touched.page</code> across 84 verified sources, Tab 3 personal metadata overlays, Gallery Pill Tier Walls, live-hydrated <code>&lt;touched-work-card&gt;</code> essays, WebSocket space sync, and official MCP.
+        Even if you use it completely on your own, <code>touched.page</code> is a fast personal media library and blog: rate works with your own 5-tier labels, group them into shareable topic lists, write reviews or full blog posts with live work cards, and add entries by pasting a link or searching right inside the app.
       </p>
     </div>
     <div class="tp-pillar-card">
-      <h3>Default anonymity & full withdrawal</h3>
+      <h3>Private by default</h3>
       <p>
-        Media taste is personal. External OAuth and anonymous invite codes never touch your profile identity. All bindings default private, reviews require a <code>1..5</code> rating and disable replies to stop score-policing, mutes stay private forever, community <code>#tag</code> consensus waits for <code>&gt;= 3</code> taggers, and NSFW covers load browser-direct with zero server proxying.
+        Taste is personal. External sign-ins never copy your username, avatar, or profile links onto your account. Choose an independent pseudonym, keep external links private until you opt in, write reviews without comment piles, mute works or accounts privately, and keep mature covers blurred on your device.
       </p>
     </div>
     <div class="tp-pillar-card">
-      <h3>Strong distribution, weak center</h3>
+      <h3>Your data stays yours</h3>
       <p>
-        Our 4-channel catalog keeps the core server at zero outbound external catalog HTTP calls (powered by AGPL-3.0 <code>catalog-edge</code> + browser CORS APIs). Every space publishes <code>touched.json</code> and RSS, ships immutable content-hashed assets (<code>/assets/app.&lt;hash&gt;.{css,js}</code>), exports idempotent JSON/OPML backups, and self-hosts on PGlite with Direct Node Pull.
+        Export your complete library and subscriptions as JSON or OPML anytime, subscribe with standard RSS or <code>touched.json</code>, connect AI assistants through MCP, or run your own self-hosted server in minutes with Docker.
       </p>
     </div>
   </div>
@@ -67,10 +67,10 @@ hero:
 
 <section class="tp-landing-section">
   <div class="tp-section-head">
-    <div class="tp-section-eyebrow">Open-Core Ecosystem · AGPL-3.0 & Apache-2.0</div>
-    <h2 class="tp-section-title">Open repositories and one protocol you can fork, self-host, or extend.</h2>
+    <div class="tp-section-eyebrow">Open-Source Ecosystem · AGPL-3.0 & Apache-2.0</div>
+    <h2 class="tp-section-title">Open tools and one open protocol you can self-host or extend.</h2>
     <p class="tp-section-lead">
-      Self-hosted personal node, standalone Cloudflare Worker (<code>catalog-edge</code>), zero-DB Vercel frontend, optional Manifest V3 extension, declarative rule store, Android thin-shell (<code>touched</code>), official MCP server, and <code>touched.json v1</code> all live openly under the <code>touched-page</code> GitHub organization.
+      The self-hosted personal server, catalog lookup worker, Vercel blog template, optional browser extension, community site-rule directory, Android app (<code>touched</code>), official MCP server, and <code>touched.json</code> format are all maintained openly on GitHub.
     </p>
   </div>
   <EcosystemGrid locale="en" />
@@ -79,16 +79,16 @@ hero:
 <section class="tp-landing-section">
   <div class="tp-cocreate-box">
     <div class="tp-cocreate-copy">
-      <h2>Build the cross-medium web with us</h2>
+      <h2>Build along with us</h2>
       <p>
-        Add a 10-line declarative JSON rule and safe circular badge for your favorite media site, connect your AI assistant via MCP, serve <code>touched.json</code> from your own blog, or run <code>touched-node</code> on your home server.
+        Add capture support for your favorite media site with a short JSON rule, connect your AI assistant via MCP, publish <code>touched.json</code> from your own blog, or run <code>touched-node</code> on your home server.
       </p>
     </div>
     <div class="tp-cocreate-actions">
       <a href="/guide/contributing" class="tp-action-link primary">How to Contribute</a>
       <a href="/guide/mcp" class="tp-action-link secondary">MCP Guide</a>
       <a href="/guide/protocol#interactive-protocol-playground" class="tp-action-link secondary">Protocol Playground</a>
-      <a href="/guide/extension#interactive-rule-pack-validator" class="tp-action-link secondary">Rule Pack Validator</a>
+      <a href="/guide/extension#interactive-rule-pack-validator" class="tp-action-link secondary">Rule Validator</a>
     </div>
   </div>
 </section>

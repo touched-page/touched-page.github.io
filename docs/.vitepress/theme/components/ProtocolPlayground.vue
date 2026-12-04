@@ -137,7 +137,7 @@ async function fetchLiveNode() {
           </li>
         </ul>
         <div v-else class="tp-diag-ok">
-          {{ isZh ? '全部 Schema、来源键与零隐私泄漏检查均已通过。' : 'All schema, source-key, NIP-36, and privacy checks passed.' }}
+          {{ isZh ? '全部格式、来源键与隐私检查均已通过。' : 'All schema, source-key, and privacy checks passed.' }}
         </div>
 
         <div v-if="result.cards.length > 0" class="tp-preview-stack" data-preview-cards>

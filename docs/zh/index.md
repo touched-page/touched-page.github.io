@@ -1,13 +1,13 @@
 ---
 layout: home
 title: touched.page
-titleTemplate: 个人媒体库、博客、MCP 与跨媒介开放发现协议
-description: 让人们在作品和文字之间相遇 — 跨媒介个人媒体库、免装扩展 84 源链接直收与联邦目录搜索、个人博客、官方 MCP 服务端与白盒品味发现网络。
+titleTemplate: 个人媒体库、博客与跨媒介同好发现
+description: 把游戏、影视、书籍与音乐收进同一个安静的个人媒体库和博客。用自己的五档标准打分写评，在独立马甲下通过共同喜欢的作品发现同好，数据随时完整导出或自建托管。
 
 hero:
   name: touched.page
   text: 让人们在作品和文字之间相遇。
-  tagline: 跨媒介个人媒体库、个人博客、免装扩展 84 认证源链接直收与联邦目录搜索、官方 MCP 服务端与白盒品味发现网络。单人离线也完整好用，默认匿名、随时全量迁出，也可三分钟单容器自建节点。
+  tagline: 把游戏、影视、书籍与音乐收进同一个安静的个人媒体库和博客。用自己的五档标准打分写评，在独立马甲下通过共同喜欢的作品发现同好，数据随时完整导出或自建托管。
   actions:
     - theme: brand
       text: 访问 touched.page
@@ -22,10 +22,10 @@ hero:
 
 <section class="tp-landing-section">
   <div class="tp-section-head">
-    <div class="tp-section-eyebrow">真实界面实拍 · 纯净碳黑画廊 / 瓷白亮色</div>
-    <h2 class="tp-section-title">Playnite 工作台、Emby 剧场舞台、画廊胶囊排榜墙与安静阅读。</h2>
+    <div class="tp-section-eyebrow">界面预览 · 深浅双色主题</div>
+    <h2 class="tp-section-title">个人媒体库、五档排榜与长文阅读，收进同一处空间。</h2>
     <p class="tp-section-lead">
-      切换下方 13 个真实界面标签，直接查看白盒发现流、桌面个人媒体库、双 Tab 作品页、96px 画廊胶囊排榜与 <code>/t/:id</code> 分享主题、免密钥联邦目录搜索、粘贴链接直收、随笔实时卡片、Tab 3 个人元数据覆盖以及移动端 PWA 页面。点击右上角主题按钮可实时切换纯净碳黑（<code>#09090B</code>）与瓷白亮色（<code>#F4F5F8</code>）2× 实拍。
+      切换下方界面标签，查看发现流、个人媒体库、作品详情页、五档排榜与可分享主题页、站内搜索、粘贴链接直收、随笔阅读以及手机端页面。点击右上角主题按钮可实时切换深色与浅色预览。
     </p>
   </div>
   <ShowcaseTabs locale="zh" />
@@ -33,10 +33,10 @@ hero:
 
 <section class="tp-landing-section">
   <div class="tp-section-head">
-    <div class="tp-section-eyebrow">核心范式</div>
-    <h2 class="tp-section-title">反对全局均分榜，以「人 ⇄ 作品」互为货币。</h2>
+    <div class="tp-section-eyebrow">发现方式</div>
+    <h2 class="tp-section-title">告别大众均分，由作品遇见同好。</h2>
     <p class="tp-section-lead">
-      大厂做不到跨媒介，是因为商业围墙锁死了（Steam 只卖游戏、起点只卖网文、豆瓣和 Letterboxd 困在各自垂类），大众均分也早就把不同品味拉成了无意义的平均数。在 <code>touched.page</code>，游戏、影视、书籍与唱片共用同一套主观五档——由作品发现同频之人，再由人带你跨过媒介围墙。
+      大多数书影音游平台被锁在各自单一媒介里，大众均分也早就把不同品味抹平了。在 <code>touched.page</code>，游戏、影视、书籍与音乐共用一套主观五档——通过共同喜欢的作品发现同频的人，再顺着他们发现跨媒介的好作品。
     </p>
   </div>
   <BipartiteGraph locale="zh" />
@@ -45,21 +45,21 @@ hero:
 <section class="tp-landing-section">
   <div class="tp-pillars-grid">
     <div class="tp-pillar-card">
-      <h3>N = 1 个人工具优先</h3>
+      <h3>先是顺手的个人媒体库</h3>
       <p>
-        就算全站只有你一个人，它先是一套顺手的跨平台个人媒体库与博客：全站严格只有 <strong>评价</strong> 与 <strong>随笔</strong> 两概念，依托 <code>catalog.touched.page</code> 实现免扩展粘贴链接直收 84 个认证源与 10 个免密钥源搜索、Tab 3 个人元数据覆盖、画廊胶囊五档排榜、随笔内嵌实时水合作品卡、WebSocket 实时热刷与官方 MCP。
+        就算完全一个人离线使用，它也是一套顺手的个人媒体库与博客：用自己的五档标签打分、按主题整理片单、写评价或带作品卡片的长篇随笔，在站内直接搜索或粘贴几十个常见站点链接即可入库。
       </p>
     </div>
     <div class="tp-pillar-card">
-      <h3>默认匿名与完整撤回权</h3>
+      <h3>默认匿名，减少社交负担</h3>
       <p>
-        书影音游品味高度私人。外部 OAuth 与匿名邀请码只负责鉴权，绝不抄录外部身份；公开评价严格要求 <code>1..5</code> 打分且永久禁评防出警，未打分收藏绝不外泄；静音永久私密，社区多数共识 <code>#标签</code> 需 <code>&gt;= 3</code> 名合资格成员独立标出才显示，NSFW 封面直连浏览器且零服务端缓存。
+        看什么、玩什么是私人的事。登录账号只用于验证，不会自动复制你的外部昵称、头像或主页链接；评价不设评论区避免争吵，屏蔽和外链默认私密，敏感封面只在你的设备上本地模糊显示。
       </p>
     </div>
     <div class="tp-pillar-card">
-      <h3>强分布、弱中心，不做过度工程</h3>
+      <h3>数据归你，随时带走或自建</h3>
       <p>
-        四通道目录架构让核心服务端做到<strong>零外部目录 HTTP 出站请求</strong>（由 AGPL-3.0 协议的独立 <code>catalog-edge</code> Worker 与浏览器直连 API 分担）。每个空间原生提供 CORS <code>touched.json</code> 与 RSS、内容哈希不可变静态资源（<code>/assets/app.&lt;hash&gt;.{css,js}</code>）、全量备份、OPML 导迁与 PGlite 单容器独立节点直连。
+        随时导出完整的 JSON 备份与 OPML 订阅列表，自带 RSS 与开放的 <code>touched.json</code>，支持通过 MCP 接入 Claude、Cursor 等 AI 助手，也能用 Docker 几分钟部署属于自己的独立节点。
       </p>
     </div>
   </div>
@@ -67,10 +67,10 @@ hero:
 
 <section class="tp-landing-section">
   <div class="tp-section-head">
-    <div class="tp-section-eyebrow">Open-Core 开源生态 · AGPL-3.0 & Apache-2.0</div>
-    <h2 class="tp-section-title">开放仓库与统一协议，随意自建、定制或参与共建。</h2>
+    <div class="tp-section-eyebrow">开源生态 · AGPL-3.0 & Apache-2.0</div>
+    <h2 class="tp-section-title">开放工具与统一协议，自由自建、定制或参与共建。</h2>
     <p class="tp-section-lead">
-      自建个人节点、独立边缘目录 Worker（<code>catalog-edge</code>）、零数据库 Vercel 前端、可选桌面扩展、声明式规则商店、Android 薄壳客户端（<code>touched</code>）、官方 MCP 服务端与 <code>touched.json v1</code> 规范全部在 <code>touched-page</code> 组织下公开维护。
+      自建个人节点、目录解析 Worker、Vercel 博客模板、可选浏览器扩展、社区规则目录、Android 客户端（<code>touched</code>）、官方 MCP 服务与 <code>touched.json</code> 协议均在 GitHub 公开维护。
     </p>
   </div>
   <EcosystemGrid locale="zh" />
@@ -79,9 +79,9 @@ hero:
 <section class="tp-landing-section">
   <div class="tp-cocreate-box">
     <div class="tp-cocreate-copy">
-      <h2>一起把跨媒介书影音游生态做活</h2>
+      <h2>一起共建</h2>
       <p>
-        你可以用 10 行声明式 JSON 和安全圆形徽标为常去的站点提一条规则 PR，通过 MCP 接入你的 AI 工作流，在自己的博客发布一份 <code>touched.json</code>，或直接把 <code>touched-node</code> 跑在自己的 NAS 和 VPS 上。
+        用一份简短的 JSON 规则为喜欢的站点补充一键收录，通过 MCP 接入你的 AI 助手，在自己的博客发布 <code>touched.json</code>，或把 <code>touched-node</code> 部署在自己的 NAS 与服务器上。
       </p>
     </div>
     <div class="tp-cocreate-actions">

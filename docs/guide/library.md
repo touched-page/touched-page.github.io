@@ -1,19 +1,19 @@
-# Personal Media Library, Catalog Search & TierMaker
+# Personal Media Library, Search & Tier Ranking
 
-Every user space (`/@handle`) is organized into three calm tabs: **`Me` (`我`)**, **`Posts` (`随笔`)**, and **`Library` (`库`)** (visitors see gender-neutral **`Them` (`TA`)** in place of `Me`). Desktop delivers a Playnite + Emby media workbench; mobile renders a native-feel borderless reading shell.
+Every space (`/@handle`) is organized into three simple tabs: **`Me`**, **`Posts`**, and **`Library`** (when visiting someone else's space, `Me` becomes **`Them`**).
 
 ---
 
-## 1. The Four-Layer Organization Model
+## 1. Four Ways to Organize Your Collection
 
-Instead of forcing books, games, films, and records into rigid `watching / dropped` buckets, `touched.page` separates organization into four orthogonal layers:
+Instead of forcing books, games, films, and albums into rigid `watching / dropped` statuses, `touched.page` separates organization into four flexible layers:
 
-| Layer | Cardinality | Purpose |
+| Layer | How It Works | What It Is For |
 | --- | --- | --- |
-| **7 System Lists** | Mutually exclusive (pick 1) | `Collect` (`ready`), **5 Subjective Tiers** (`5`–`1`), and `Archive` (`archive`, strictly private and hidden from all public routes, feeds, and exports) |
-| **Custom Theme Lists (Topics)** | Multi-select (up to 50) | Curated shareable `/t/:topicId` lists with 3-state visibility (`public` / `unlisted` / `private`), per-theme `contextNote`, and isolated `1`–`5` `topicScore` (decoupled from `#tags`) |
-| **Personal `#tags`** | Multi-select (up to 50/work) | Strictly personal per-user work metadata (`#CRPG`, `#roguelike`, `#time-loop`); `/works/:id` shows up to 5 community consensus `#tag` pills only when `>= 3` eligible public taggers agree |
-| **Free-Form Status** | Plain string (`<= 120` chars) | Honest progress in your own words: *"All endings cleared"*, *"Season 1 finished"*, *"Heavy rotation"* |
+| **7 System Lists** | Pick one | `Collect` (want to try), **5 Subjective Tiers** (`5`–`1`), and `Archive` (always private and hidden from public pages, feeds, and exports) |
+| **Custom Topics** | Pick many (up to 50) | Shareable playlists (`/t/:topicId`) with Public, Unlisted, or Private visibility, optional per-topic notes, and independent topic rankings |
+| **Personal `#tags`** | Pick many per work | Your own personal labels (`#CRPG`, `#roguelike`, `#time-loop`); work pages also surface common community `#tags` once enough members tag the same work |
+| **Free-Form Status** | Plain text (up to 120 chars) | Describe progress in your own words: *"All endings cleared"*, *"Season 1 done"*, *"Heavy rotation"* |
 
 ### Subjective 5-Tier Scale (Customizable in `/settings`)
 
@@ -21,64 +21,62 @@ Instead of forcing books, games, films, and records into rigid `watching / dropp
 - **Simplified Chinese**: `夯` (5) · `顶级` (4) · `人上人` (3) · `NPC` (2) · `拉完了` (1)
 - **Traditional Chinese**: `夯` (5) · `頂級` (4) · `人上人` (3) · `NPC` (2) · `拉完了` (1)
 
-Rename all five labels globally in `/settings`, or set custom labels per Theme List.
+Rename all five labels globally in `/settings`, or set custom labels for any individual topic.
 
 ---
 
-## 2. Zero-Extension Capture & Federated Search (`/works/search`)
+## 2. Adding Works Without an Extension (`/works/search`)
 
-You do not need a browser extension to build your library. Open **`+`** from your Library toolbar or visit **`/works/search`** (`Library  Search  New`) to paste any work URL or search local and external catalogs together:
+Click **`+`** in your Library toolbar or open **`/works/search`** to paste a link or search catalogs together:
 
-- **URL-Paste Capture (`https://catalog.touched.page/v1/extract`)**: Paste a URL from **84 verified authoritative sources** (full NeoDB parity plus CN/JP/KR books, web novels & light novels like Qidian, Fanqie, WeRead, JJWXC, Readmoo, RanobeDB, BookWalker, Novelpia, Naver Series, Open Library, Goodreads; Steam, GOG, VNDB, DLsite, ErogameScape, 2DFan; IMDb, AniList, MAL, Letterboxd, TheTVDB; Apple Music, MusicBrainz, Spotify, Bandcamp, and Podcast RSS). A 3-tier SSRF-hardened extractor fills title, cover, creator, release year, and subtype—honestly flagging Cloudflare/login walls (`challenge_blocked`) when the optional browser extension is needed.
-- **10 Keyless Federated Providers + Browser-Direct Open APIs**: Search **RanobeDB**, **Syosetsu**, **Open Library**, **MangaUpdates**, **AniList**, **IMDb**, **MAL (Jikan)**, **GOG**, **Apple Podcasts**, and **MusicBrainz** via `catalog.touched.page/v1/keyless/search` alongside browser-direct **Bangumi**, **VNDB**, **iTunes / Apple Music**, **Google Books**, and optional local BYOK **TMDB / OMDb** (plus edge Steam/IGDB).
-- **Zero-Outbound Core Server & `Link existing`**: Typing filters local WorkDB instantly without keystroke network spam; the core server handles only pure SQL `/works/catalog-overlay` and HMAC-verified `/works/catalog-materialize` with **0 outbound external catalog HTTP calls**. Click **`+ Add`** to materialize a new entry or **`Link existing`** to bind a new platform source onto an existing work.
+- **Paste a link to prefill**: Paste a URL from dozens of game, film, anime, book, music, and podcast sites (Steam, GOG, Bangumi, VNDB, IMDb, TMDB, AniList, MAL, Letterboxd, Open Library, Goodreads, Qidian, WeRead, BookWalker, Apple Music, MusicBrainz, Spotify, Bandcamp, Podcast RSS, and more) to fill title, cover, creator, and year automatically. If a site blocks automated previews or requires login, the app tells you clearly so you can use the optional browser extension instead.
+- **Search public catalogs**: Search your local library alongside multiple open game, book, film, anime, music, and podcast catalogs from one search bar (plus optional personal TMDB or OMDb keys stored locally in your browser).
+- **Add or link existing**: Click **`+ Add`** to save a new work, or **`Link existing`** to attach another platform page onto a work already in your library.
 
-<img src="/screenshots/en/url-extract-light.png" alt="URL-Paste Capture on /works/search (Light)" class="tp-only-light-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
-<img src="/screenshots/en/url-extract-dark.png" alt="URL-Paste Capture on /works/search (Dark)" class="tp-only-dark-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
-
----
-
-## 3. Reviews (`评价`), Live-Hydrated Essay Cards & Work Detail
-
-Across the entire product there are strictly **2** content concepts:
-
-1. **Reviews (`1 user × 1 work = 1 living record`)**:
-   - Stored directly in `user_work_states` (`rating`, `systemList`, `statusText`, `summaryNote`, `visibility`).
-   - Public reviews strictly require a **`1..5` rating** (`rating BETWEEN 1 AND 5`, `visibility = 'public'`, non-`ready`/`archive`) on all public feeds (`/works/:id`, Discover `/`, `/@handle`, `/touched.json`, `/rss.xml`). Unrated/`ready` works remain privately in your Library even if they hold draft notes.
-   - Supports `2,000` visual-width units (`1,000` CJK / `2,000` ASCII). Line 1 (`< 100` CJK chars) renders as a serif pull-quote with expand/collapse below; reviews are non-commentable (`403`) with a restrained monochrome heart (hiding `0`).
-2. **Posts (`随笔`) with Live-Hydrated `<touched-work-card>`**:
-   - Titled long-form Markdown essays (`<= 50,000` chars) written in `/@handle/blog/new`, linked to `0–N` works, with automatic TOC, open comments by default, and outbound RSS (`/@handle/rss.xml?scope=all|posts|reviews`).
-   - Inline **`<touched-work-card>`** embeds inside essays automatically live-hydrate on render—pulling your current tier, free-form status, source badges, and personal cover overlay without editing old posts.
-
-<img src="/screenshots/en/article-reader-light.png" alt="Essay Reader with Live-Hydrated Work Card (Light)" class="tp-only-light-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
-<img src="/screenshots/en/article-reader-dark.png" alt="Essay Reader with Live-Hydrated Work Card (Dark)" class="tp-only-dark-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
-
-On **`/works/:id`**, the Emby Hero stays pinned at the top (showing community consensus `#tags` once `>= 3` eligible public taggers agree) while **`Reviews (N) | Posts (M)`** switch in place below—sharing zero-flash AJAX sorting (**For You** | **Latest** | **Top**), 5-tier filters, and a **2-column Card Grid ⇄ List** toggle.
+<img src="/screenshots/en/url-extract-light.png" alt="Pasting a work link on /works/search (Light)" class="tp-only-light-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
+<img src="/screenshots/en/url-extract-dark.png" alt="Pasting a work link on /works/search (Dark)" class="tp-only-dark-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
 
 ---
 
-## 4. Desktop Workbench, Tab 3 Media Overlays & Mobile Shell
+## 3. Reviews, Posts & Work Detail Pages
 
-### Desktop (`> 768px`)
-- **Playnite Tree + Emby Stage**: Two-button sidebar header (`Rank` + `+`), three underline tabs (**By Rating · By Theme · By Time**), compact glass Filter Popover (single-select topic scope + inline **Manage** trigger, tiers, media, tags), and Archive tucked at the footer.
-- **Tab 3 Personal Metadata Overlays (`/@:handle/works/:id/edit?tab=media`)**: Must-own-to-edit Tab 3 lets owners customize `customTitle`, `customCategory`, `customSubtype`, `customCreator`, `customReleaseYear`, `customCoverUrl`, `customBackdropUrl`, `customNsfw`, and pick from a **`48×72px` multi-source cover grid**—applied solely on your personal space and `/t/:id` without polluting public WorkDB. You can also merge library duplicates (with undo) or split linked sources cleanly back to their own extracted snapshots.
+Everything in `touched.page` falls into **two** clear content types:
 
-<img src="/screenshots/en/work-edit-meta-light.png" alt="Work Editor Tab 3 Personal Metadata Overlay & Cover Picker (Light)" class="tp-only-light-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
-<img src="/screenshots/en/work-edit-meta-dark.png" alt="Work Editor Tab 3 Personal Metadata Overlay & Cover Picker (Dark)" class="tp-only-dark-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
+1. **Reviews (one living record per person per work)**:
+   - Public reviews require a tier rating (`1`–`5`) and public visibility. Unrated bookmarks in `Collect` stay quietly in your personal library even if you jot down draft notes.
+   - Supports up to 1,000 CJK characters (or 2,000 English characters), with a short opening line highlighted cleanly and longer text expandable below. Comments are turned off on reviews to avoid score-policing, leaving only a simple like heart.
+2. **Posts (long-form essays with live work cards)**:
+   - Titled Markdown essays written in `/@handle/blog/new`, linked to any number of works, with an automatic table of contents, open comments by default, and standard RSS (`/@handle/rss.xml`).
+   - Embedded **`<touched-work-card>`** cards inside your posts automatically show your latest rating, status, platform links, and custom cover—so re-rating a work keeps old essays up to date.
 
-- **Circular Badges across 84 Verified Sources**: Major platforms render official Simple Icons vectors alongside crisp geometric monograms (`VN`, `ES`, `DL`); private items show a single monochrome lock icon with zero extra text.
-- **Owner-Only WebSocket Live Sync (`/api/me/ws`)**: When viewing your own `/@handle`, captures from the browser extension, mobile app, or MCP server silently refresh `<main>` in place—preserving scroll and deferring while inputs, dialogs, or TierMaker edits are active.
-- **Visitor Mode**: Switch between **All**, **Shared Taste**, and **Unseen Gems** inside the glass Filter Popover and collect works via in-place AJAX.
+<img src="/screenshots/en/article-reader-light.png" alt="Post reader with embedded work card (Light)" class="tp-only-light-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
+<img src="/screenshots/en/article-reader-dark.png" alt="Post reader with embedded work card (Dark)" class="tp-only-dark-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
 
-### Mobile (`<= 768px`)
-- **Soft-Nav App Shell**: Floating liquid-glass bottom dock (`Discover` / `Me · Posts · Library`) with 0ms active feedback, pointerdown prefetch, and route-matched skeletons—plus smart auto-hide toolbars on scroll.
-- **Borderless Hairline List & PWA `/share`**: Symmetric 1-row `36px` toolbar (search + unified glass filter + `+` + `⋯`), untruncated titles on line 1, `[Tier] Status · Date` on line 2, pure monochrome lock icon on private works, `/share` URL auto-extraction via `catalog.touched.page`, and zero traditional web footer.
-- **Mobile `/settings` (iOS Drill-Down Scheme A)**: Clean Overview with Account Summary + 4 monochrome-icon grouped inset cards (**Profile & Tiers**, **Extension & Keys**, **Data & Protocol**, **App & Account**) that drill into dedicated sub-pages with a sticky `‹ Settings` bar.
+On **`/works/:id`**, the work header sits above switchable **Reviews** and **Posts** tabs, with instant sorting (**For You** | **Latest** | **Top**), 5-tier filtering, and a card grid or list layout toggle.
 
 ---
 
-## 5. Gallery Pill Tier Walls (`/t/:topicId`, TierMaker & Poster Studio)
+## 4. Customizing Your Library Across Desktop & Mobile
 
-- **Shareable Topics (`/t/:topicId`)**: Every custom topic gets a playlist-style page with a `128×128px` 2×2 mosaic built strictly from non-NSFW, non-private covers, `80×120px` tracklist rows, zero-reload **`List | Tier`** switching (`?view=list|tier`), and **`Public` / `Unlisted` (`noindex`) / `Private` (`404`)** visibility.
-- **Gallery Pill Tier Walls (`TierMaker`, Visitor Tier Wall & `/t/:id?view=tier`)**: Desktop replaces heavy solid label blocks with a translucent **`96px` left pill lane** (lightweight glowing tier pills + counts), uniform row heights (`calc(var(--tm-poster-h, 104px) + 20px)` in TierMaker so all 5 tiers fit on one screen), compact **`88×132px`** posters on read-only tier walls, and a shared **`#tp-tier-hover-card`** floating glass hover card. Mobile `/t/:id?view=tier` renders a clean 3-column poster gallery with top glass tier pills.
-- **Poster Studio (`/@handle/poster`)**: Uses the pure-text **`[ Library  Poster ]`** Liquid-Glass header pill for high-DPI PNG exports with safe NSFW cover blur/exclude defaults.
+### Desktop
+- **Two-column workbench**: Browse your library on the left by rating, topic, or date while viewing covers, notes, tags, and verified platform links on the right, with archived items tucked quietly at the bottom.
+- **Personal covers and details**: In the Media tab of your work editor (`/@:handle/works/:id/edit?tab=media`), you can customize the display title, category, creator, release year, mature-content setting, or pick your favorite cover across linked sources—affecting only your own space without overwriting shared public entries. You can also merge duplicate items in your library (with undo) or split linked sources cleanly.
+
+<img src="/screenshots/en/work-edit-meta-light.png" alt="Customizing personal cover and work details (Light)" class="tp-only-light-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
+<img src="/screenshots/en/work-edit-meta-dark.png" alt="Customizing personal cover and work details (Dark)" class="tp-only-dark-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
+
+- **Live updates**: When viewing your own space, new items captured from the browser extension, phone, or MCP refresh cleanly in place without interrupting active typing or editing.
+- **Visiting others**: Filter another person's library by **All**, **Shared Taste**, or **Unseen Gems**, and add works to your own library in one click.
+
+### Mobile
+- **App-like mobile shell**: A floating bottom navigation bar, quick single-row toolbar, clean borderless list rows with untruncated titles, and private lock indicators.
+- **Quick link sharing (`/share`)**: Paste or share links directly on mobile to prefill details and save in seconds.
+- **Grouped settings**: Clean mobile settings overview drilling into dedicated sub-pages for Profile & Tiers, Extension & Keys, Data & Protocol, and App & Account.
+
+---
+
+## 5. Shareable Topics, TierMaker & Poster Export
+
+- **Shareable Topics (`/t/:topicId`)**: Every custom topic has its own playlist-style page with an automatic safe cover collage, instant **List | Tier** view switching, and **Public**, **Unlisted**, or **Private** visibility.
+- **5-Tier Ranking Boards**: Drag and drop works across all five tiers for your whole library or any single topic, hover over covers to inspect notes and status, adjust cover size, and share clean read-only tier walls on desktop or mobile.
+- **Poster Studio (`/@handle/poster`)**: Export crisp high-resolution PNG posters of your rankings or collection, with safe blur or hide defaults for mature covers.

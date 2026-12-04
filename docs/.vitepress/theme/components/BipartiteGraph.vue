@@ -91,7 +91,7 @@ const isZh = props.locale === 'zh';
         <circle cx="34" cy="38" r="16" class="tp-avatar emerald" />
         <text x="34" y="43" text-anchor="middle" class="tp-avatar-txt">{{ isZh ? '潮' : 'M' }}</text>
         <text x="62" y="33" class="tp-node-title">{{ isZh ? '@mori · 独立节点' : '@mori · Self-Hosted Node' }}</text>
-        <text x="62" y="53" class="tp-node-sub">{{ isZh ? '直连 mori.example/touched.json' : 'Direct CORS touched.json pull' }}</text>
+        <text x="62" y="53" class="tp-node-sub">{{ isZh ? '直连 mori.example/touched.json' : 'Self-hosted touched.json feed' }}</text>
       </g>
     </svg>
 
@@ -174,7 +174,7 @@ const isZh = props.locale === 'zh';
         <circle cx="28" cy="27" r="14" class="tp-avatar emerald" />
         <text x="28" y="31.5" text-anchor="middle" class="tp-avatar-txt">{{ isZh ? '潮' : 'M' }}</text>
         <text x="52" y="24" class="tp-mob-title">{{ isZh ? '@mori · 自建独立节点' : '@mori · Self-Hosted Node' }}</text>
-        <text x="52" y="41" class="tp-mob-sub">{{ isZh ? '浏览器 CORS 直连 touched.json' : 'Direct CORS touched.json pull' }}</text>
+        <text x="52" y="41" class="tp-mob-sub">{{ isZh ? '浏览器直连 touched.json' : 'Self-hosted touched.json feed' }}</text>
       </g>
 
       <!-- Arrow 3 -> 4 (Dashed Discovery) -->

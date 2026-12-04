@@ -10,8 +10,8 @@ const items = computed(() => {
     return [
       {
         name: 'touched-node',
-        badge: 'AGPL-3.0 · Docker / PGlite',
-        desc: '单人自建个人媒体库与博客节点。内置嵌入式 PGlite（零外置数据库）、核心服务端零外部目录出站、可分享 /t/:id 主题页、原生 /mcp 端点与全量备份，可选搭配独立 catalog-edge。',
+        badge: 'AGPL-3.0 · Docker 自建',
+        desc: '单人自建个人媒体库与博客节点。自带本地数据库（也可换外接 PostgreSQL），支持可分享主题页、RSS、touched.json、全量备份与内置 MCP。',
         href: 'https://github.com/touched-page/touched-node',
         docHref: '/zh/guide/self-hosting',
         docLabel: '部署文档',
@@ -20,7 +20,7 @@ const items = computed(() => {
       {
         name: 'catalog-edge',
         badge: 'AGPL-3.0 · Cloudflare Workers',
-        desc: '零运行时依赖的独立边缘 Worker：覆盖 84 个认证来源的防 SSRF URL 解析（/v1/extract）、15 个免密钥与中日韩书库搜索源及 10 分钟 HMAC 签名，支持一键部署。',
+        desc: '独立目录解析 Worker：支持数十个书影音游站点的粘贴链接填表与多源目录搜索，零运行时依赖，可一键部署到自己的 Cloudflare 账号。',
         href: 'https://github.com/touched-page/catalog-edge',
         docHref: 'https://deploy.workers.cloudflare.com/?url=https://github.com/touched-page/catalog-edge',
         docLabel: '一键部署',
@@ -29,8 +29,8 @@ const items = computed(() => {
       },
       {
         name: 'touched-frontend',
-        badge: 'Apache-2.0 · Vercel 零数据库',
-        desc: '一键部署到 Vercel 的开源独立博客与媒体库前端，通过服务端作用域密钥连接主站或自建节点，附带可嵌入任意博客的 <touched-work-card>。',
+        badge: 'Apache-2.0 · Vercel 模板',
+        desc: '一键部署到 Vercel 的独立博客与媒体库前端，无需维护数据库，附带可嵌入任意静态博客的 <touched-work-card> 卡片。',
         href: 'https://github.com/touched-page/touched-frontend',
         docHref: '/zh/guide/frontend',
         docLabel: '模板指南',
@@ -38,8 +38,8 @@ const items = computed(() => {
       },
       {
         name: 'extension',
-        badge: 'AGPL-3.0 · Manifest V3',
-        desc: '可选桌面浏览器伴侣扩展：配合站内 84 个认证源链接直收，专门攻克 Cloudflare 盾与登录墙站点并支持浏览时一键收录，内置 12 站点入门包（v1.2.0 含声明式安全 badge 圆标）。',
+        badge: 'AGPL-3.0 · Chrome / Edge',
+        desc: '可选浏览器扩展：浏览作品页时一键打分、写评与关联多平台来源，也适合需要浏览器登录才能访问的站点。',
         href: 'https://github.com/touched-page/extension',
         docHref: '/zh/guide/extension',
         docLabel: '扩展说明',
@@ -47,8 +47,8 @@ const items = computed(() => {
       },
       {
         name: 'extension-store',
-        badge: 'Apache-2.0 · 声明式 JSON',
-        desc: '社区站点规则商店注册表。零远程 JavaScript，只靠一份声明式 JSON 与安全 badge 徽标就能为任意书影音游站点提交 10 行 PR 支持一键收录。',
+        badge: 'Apache-2.0 · 纯 JSON 规则',
+        desc: '社区站点规则目录。不执行任何远程脚本，提交一份简短的 JSON 规则即可让扩展支持新的书影音游网站。',
         href: 'https://github.com/touched-page/extension-store',
         docHref: '/zh/guide/extension#提交你的站点规则',
         docLabel: '提交规则 PR',
@@ -56,8 +56,8 @@ const items = computed(() => {
       },
       {
         name: 'touched-android',
-        badge: 'AGPL-3.0 · Kotlin / APK',
-        desc: '轻量级 Android WebView 薄壳客户端，与 PWA /share 及 catalog-edge 协同工作，支持豆瓣、起点、Bilibili、微信读书、Steam 系统分享直收与端侧零跨域抓取。',
+        badge: 'AGPL-3.0 · Android APK',
+        desc: '轻量 Android 客户端（touched），支持从起点、豆瓣、Bilibili、微信读书、Steam 直接分享入库，并可一键切换自建节点。',
         href: 'https://github.com/touched-page/touched-android',
         docHref: '/zh/guide/android',
         docLabel: '下载 APK',
@@ -65,8 +65,8 @@ const items = computed(() => {
       },
       {
         name: 'mcp',
-        badge: 'Apache-2.0 · Streamable HTTP + stdio',
-        desc: '官方 Model Context Protocol 服务端，提供 12 个只读与安全写入工具，免安装远程 /mcp 或本地 npx 直连 Claude Desktop、Cursor、OpenCode 与 OpenChamber。',
+        badge: 'Apache-2.0 · AI 接入',
+        desc: '官方 MCP 服务，让 Claude Desktop、Cursor、OpenCode 读取你的品味画像与媒体库，或帮你起草私密随笔草稿。',
         href: 'https://github.com/touched-page/mcp',
         docHref: '/zh/guide/mcp',
         docLabel: 'MCP 指南',
@@ -74,8 +74,8 @@ const items = computed(() => {
       },
       {
         name: 'touched.json v1',
-        badge: 'Apache-2.0 · 开放协议 / CORS 直连',
-        desc: '静态文件就能跑的公开数据与跨节点订阅协议。含 NIP-36 NSFW 分级、OPML 2.0、全量备份导入与 30 行上手模板，把开源仓库矩阵和任意个人博客串成一张网。',
+        badge: 'Apache-2.0 · 开放格式',
+        desc: '静态文件就能运行的公开数据与跨节点订阅格式，搭配 OPML 订阅导出与全量备份，把自建节点和个人博客连在一起。',
         href: '/zh/guide/protocol',
         docHref: '/zh/guide/protocol',
         docLabel: '阅读协议',
@@ -88,8 +88,8 @@ const items = computed(() => {
   return [
     {
       name: 'touched-node',
-      badge: 'AGPL-3.0 · Docker / PGlite',
-      desc: 'Single-user Personal Media Library, blog, and open protocol node with embedded PGlite (or PostgreSQL), zero-outbound core server, shareable /t/:id topics, built-in /mcp endpoint, full backup/restore, and optional catalog-edge integration.',
+      badge: 'AGPL-3.0 · Self-Hosted',
+      desc: 'Single-container personal media library and blog with a built-in database (or PostgreSQL), shareable topics, RSS, touched.json, full backups, and built-in MCP.',
       href: 'https://github.com/touched-page/touched-node',
       docHref: '/guide/self-hosting',
       docLabel: 'Self-Hosting Guide',
@@ -98,7 +98,7 @@ const items = computed(() => {
     {
       name: 'catalog-edge',
       badge: 'AGPL-3.0 · Cloudflare Workers',
-      desc: 'Zero-runtime-dependency Cloudflare Worker for 84-site SSRF-hardened URL metadata extraction (/v1/extract), 15 keyless & CJK catalog providers, and 10-minute HMAC catalogSig signing with 1-click deploy.',
+      desc: 'Lightweight Worker that searches public media catalogs and prefills work details from pasted links across dozens of sites, ready for one-click deploy.',
       href: 'https://github.com/touched-page/catalog-edge',
       docHref: 'https://deploy.workers.cloudflare.com/?url=https://github.com/touched-page/catalog-edge',
       docLabel: '1-Click Deploy',
@@ -107,8 +107,8 @@ const items = computed(() => {
     },
     {
       name: 'touched-frontend',
-      badge: 'Apache-2.0 · Zero-DB Vercel',
-      desc: 'One-click Vercel blog and media library template powered by server-side scoped API keys, plus the standalone <touched-work-card> Web Component for Hugo, Astro, or WordPress.',
+      badge: 'Apache-2.0 · Vercel Template',
+      desc: 'Customizable personal blog and media library template for Vercel with no database to manage, plus the <touched-work-card> widget for Hugo, Astro, or WordPress.',
       href: 'https://github.com/touched-page/touched-frontend',
       docHref: '/guide/frontend',
       docLabel: 'Frontend Guide',
@@ -116,8 +116,8 @@ const items = computed(() => {
     },
     {
       name: 'extension',
-      badge: 'AGPL-3.0 · Manifest V3',
-      desc: 'Optional desktop companion complementing our 84 verified sources for Cloudflare-shielded or login-walled pages and 1-click browsing capture, shipping with 12-site starter rules (v1.2.0 declarative circular badges).',
+      badge: 'AGPL-3.0 · Chrome / Edge',
+      desc: 'Optional browser extension for saving, rating, and linking works in one click while browsing—especially helpful on login-gated sites.',
       href: 'https://github.com/touched-page/extension',
       docHref: '/guide/extension',
       docLabel: 'Extension Guide',
@@ -125,8 +125,8 @@ const items = computed(() => {
     },
     {
       name: 'extension-store',
-      badge: 'Apache-2.0 · Declarative JSON',
-      desc: 'Community site-rules registry with zero remote JavaScript. Add one-click capture support and safe circular badges for any media site in a 10-line declarative JSON PR.',
+      badge: 'Apache-2.0 · Plain JSON Rules',
+      desc: 'Community directory of site capture rules with zero remote JavaScript. Add one-click support for a new media site in a short pull request.',
       href: 'https://github.com/touched-page/extension-store',
       docHref: '/guide/extension#submit-a-site-rule-pr',
       docLabel: 'Submit a Rule PR',
@@ -134,8 +134,8 @@ const items = computed(() => {
     },
     {
       name: 'touched-android',
-      badge: 'AGPL-3.0 · Kotlin / APK',
-      desc: 'Thin Android WebView shell working alongside Mobile PWA /share and catalog-edge to deliver native ACTION_SEND capture from Qidian, Douban, Bilibili, WeRead, and Steam plus zero-CORS on-device extraction.',
+      badge: 'AGPL-3.0 · Android APK',
+      desc: 'Lightweight Android app (touched) for sharing books, shows, and games straight from other apps into your library, with easy self-hosted server switching.',
       href: 'https://github.com/touched-page/touched-android',
       docHref: '/guide/android',
       docLabel: 'Download APK',
@@ -143,8 +143,8 @@ const items = computed(() => {
     },
     {
       name: 'mcp',
-      badge: 'Apache-2.0 · Streamable HTTP + stdio',
-      desc: 'Official Model Context Protocol server exposing 12 curated safe tools over remote /mcp or local npx stdio for Claude Desktop, Cursor, OpenCode, and OpenChamber.',
+      badge: 'Apache-2.0 · AI Integration',
+      desc: 'Official MCP server connecting your media library, ratings, and private post drafts to Claude Desktop, Cursor, and OpenCode.',
       href: 'https://github.com/touched-page/mcp',
       docHref: '/guide/mcp',
       docLabel: 'MCP Guide',
@@ -152,8 +152,8 @@ const items = computed(() => {
     },
     {
       name: 'touched.json v1',
-      badge: 'Apache-2.0 · Open Protocol / CORS',
-      desc: 'Static-friendly public profile, review, and post protocol with NIP-36 NSFW warnings, browser Direct Node Pull, OPML 2.0, and 30-line starter implementations unifying the open repositories and any external blog.',
+      badge: 'Apache-2.0 · Open Format',
+      desc: 'Static-friendly public JSON format for profiles, reviews, and posts—paired with OPML, RSS, and full backups so any blog or personal server can join.',
       href: '/guide/protocol',
       docHref: '/guide/protocol',
       docLabel: 'Read Spec',

@@ -1,20 +1,20 @@
 # Open Protocol: `touched.json v1`
 
-`touched.page` is designed so **any** website—a static GitHub Pages blog, a Cloudflare Worker, a self-hosted `touched-node`, or a custom Python/Go/Rust backend—can participate in the cross-medium network by serving one CORS-enabled JSON file.
+`touched.page` is designed so **any** website—a static GitHub Pages blog, a Cloudflare Worker, a self-hosted `touched-node`, or a custom Python, Go, or Rust backend—can join the cross-medium network by serving one CORS-enabled JSON file.
 
 ## Interactive Protocol Playground {#interactive-protocol-playground}
 
-Test a `touched.page/v1` JSON payload live in your browser, catch accidental privacy leaks (`email`, `private`, `archive`), verify NIP-36 `contentWarning: "nsfw"` behavior, or fetch any CORS-enabled `touched.json` URL directly with zero backend proxy.
+Edit and validate a `touched.page/v1` JSON payload live in your browser, catch accidental privacy leaks (`email`, `private`, `archive`), test mature-content handling (`contentWarning: "nsfw"`), or fetch any public `touched.json` URL directly from your browser.
 
 <ProtocolPlayground locale="en" />
 
 ---
 
-## 1. Public Space Protocol (`touched.page/v1`)
+## 1. Public Space Format (`touched.page/v1`)
 
 ### Discovery & Headers
 
-Every public space advertises `touched.json` alongside RSS in `<head>`:
+Advertise `touched.json` alongside RSS in `<head>`:
 
 ```html
 <link rel="alternate" type="application/rss+xml" title="RSS" href="/@handle/rss.xml" />
@@ -29,7 +29,7 @@ Access-Control-Allow-Origin: *
 Cache-Control: public, max-age=60
 ```
 
-### Complete Schema
+### Complete Example
 
 ```json
 {
@@ -134,45 +134,42 @@ Cache-Control: public, max-age=60
 }
 ```
 
-### Privacy & NIP-36 Rules
+### Privacy & Content-Warning Rules
 
-- **Strictly public, rated output**: Never emit emails, password hashes, tokens, `private` records, `archive` entries, private mutes, or unconsented OAuth bindings / blog URLs. Public `reviews` strictly require a **`1..5` rating** (`rating BETWEEN 1 AND 5`, `visibility = "public"`, `systemList` neither `ready` nor `archive`)—unrated/`ready` works remain private even if they contain draft notes. Public `touched.json` emits canonical work fields (personal metadata overlays apply on personal spaces only).
-- **NIP-36 `contentWarning: "nsfw"`**: Emit `"contentWarning": "nsfw"` on reviews of NSFW works and NSFW posts (or posts referencing NSFW works); omit the field completely on safe items. Readers MUST enforce the viewer's `nsfwMode` (`hide` | `blur` | `show`) and **never** route NSFW cover images through a server-side proxy cache.
-- **Forward-compatible extensibility**: Consumers MUST ignore unknown fields so future revisions can add optional `profile.identity` (`{ pubkey, npub, relays }`) and item-level `proof` (`{ eventId, sig }`) without breaking v1 parsers.
+- **Public, rated items only**: Never include emails, tokens, `private` records, `archive` entries, private mutes, or hidden external links. Public `reviews` include only rated (`1`–`5`) public items, leaving unrated bookmarks private.
+- **Mature content flag (`contentWarning: "nsfw"`)**: Mark reviews of mature works and mature posts with `"contentWarning": "nsfw"` (omit the field on regular items). Readers must respect the viewer's preference (`hide` | `blur` | `show`) and never proxy or cache mature cover images on a server.
+- **Forward compatibility**: Readers must ignore unknown fields so future revisions can add optional cryptographic identity or signatures without breaking v1 parsers.
 
 ---
 
-## 2. Browser Direct Node Pull (Zero SSRF) & Smart Dedup
+## 2. Direct Browser Subscriptions & Deduplication
 
-Cross-node subscriptions run **strictly inside the viewer's browser**:
+Cross-node subscriptions run **directly in the viewer's browser**:
 
-1. **Zero Server Egress / Zero SSRF**: Neither `touched.page` nor `touched-node` fetches user-submitted remote node URLs server-side.
-2. **Manual External Subscriptions**: Any user can subscribe to up to `50` external `touched.json` URLs from Home `/` (`Following` tab). Subscriptions live in browser `localStorage` (`tp-external-nodes-v1`) with a 5-minute cache and 6-second `AbortController` timeout, sanitized strictly via safe DOM APIs (`createElement` + `textContent`, `https://` / `http://` links only).
-3. **Opt-In Direct Self-Hosted Node Pull**: When a followed user opts in (`node_url_public = true`, off by default), the viewer's browser fetches their `touched.json` directly over CORS (`5s` timeout, `5-min` cache) and deduplicates against hub-cached entries:
-   - Reviews match by canonical `namespace:externalId` (falling back to normalized title).
-   - Posts match by stable `slug` (falling back to normalized title).
-   - Fresher direct-node items replace stale hub cards with a quiet `Direct node · <host>` badge; if the peer's home server is offline, the browser seamlessly keeps the hub-cached copy.
+1. **No server-side fetching**: Neither `touched.page` nor `touched-node` fetches user-submitted external node URLs on the server.
+2. **External node list**: Subscribe to up to 50 external `touched.json` URLs from Home `/` (**Following** tab). Your list is stored locally in the browser and rendered safely as plain text and validated `http(s)` links.
+3. **Opt-in direct peer reading**: When someone you follow runs their own `touched-node` and chooses to publish their `touched.json` address, your browser fetches fresh updates straight from their server and deduplicates them against cloud entries (matching reviews by source key and posts by slug), falling back smoothly to the cloud copy whenever their home server is offline.
 
 ---
 
 ## 3. Portability: OPML 2.0 & Full Backup (`touched.page/backup/v1`)
 
-Authenticated via session cookie or scoped API key (`Authorization: Bearer tp_live_...`), all endpoints emit `Cache-Control: no-store`:
+Authenticated via session cookie or scoped API key (`Authorization: Bearer tp_live_...`), all export endpoints return `Cache-Control: no-store`:
 
-- `GET /api/me/following.json` — portable following graph (including opted-in `nodeUrl` values)
-- `GET /api/me/following.opml` — standard OPML 2.0 XML compatible with NetNewsWire, Folo, Reeder, and Miniflux
-- `GET /api/me/export.json` — full `touched.page/backup/v1` archive (profile, preferences, works + `titlesI18n` + `sourceRefs`, all states including private/archive, Tab 3 personal metadata overlays `customTitle`/`customCategory`/`customSubtype`/`customCreator`/`customReleaseYear`/`customNsfw`/`customCoverUrl`/`customBackdropUrl`, custom theme lists, tags, posts, following, and strictly private mutes)
-- `POST /api/me/import` — idempotent restore (up to `2 MB`), safe to run across Cloud and `touched-node`
+- `GET /api/me/following.json` — portable following list (including opted-in self-hosted node URLs)
+- `GET /api/me/following.opml` — standard OPML 2.0 XML for NetNewsWire, Folo, Reeder, and Miniflux
+- `GET /api/me/export.json` — complete `touched.page/backup/v1` archive (profile, preferences, works, personal display overrides, all ratings and states including private/archive, topics, tags, posts, follows, and private mutes)
+- `POST /api/me/import` — idempotent restore (up to `2 MB`), compatible across `touched.page` and `touched-node`
 
 ---
 
-## 4. Join the Network in 5 Minutes (30-Line Starters)
+## 4. Publish Your Own `/touched.json` in 5 Minutes
 
-Pick whichever stack you already run, publish `/touched.json`, and paste its URL into Home -> **Following** -> **External nodes**!
+Pick whichever stack you already use, serve `/touched.json`, and paste its URL into Home -> **Following** -> **External nodes**.
 
 ### Starter A: Static JSON on GitHub Pages / Hugo / Astro
 
-Drop `public/touched.json` into any static site generator (GitHub Pages automatically serves `Access-Control-Allow-Origin: *` on public sites):
+Place `public/touched.json` in your static site (GitHub Pages sends `Access-Control-Allow-Origin: *` automatically):
 
 ```json
 {
@@ -207,7 +204,7 @@ Drop `public/touched.json` into any static site generator (GitHub Pages automati
 }
 ```
 
-### Starter B: Cloudflare Worker (Zero-Origin Edge Node)
+### Starter B: Cloudflare Worker
 
 ```ts
 export default {

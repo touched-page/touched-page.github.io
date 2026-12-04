@@ -43,41 +43,41 @@ const isZh = props.locale === 'zh';
       <g transform="translate(18, 56)">
         <rect width="194" height="84" rx="12" class="tp-arch-box accent" />
         <text x="14" y="28" class="tp-arch-title">catalog-edge (AGPL-3.0)</text>
-        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? 'URL 直收 · 15 免密钥源' : 'URL-paste & 15 keyless APIs' }}</text>
-        <text x="14" y="66" class="tp-arch-sub">{{ isZh ? '84 认证源 · PWA /share' : '84 verified sources · /share' }}</text>
+        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? '粘贴链接填表 · 公开搜索' : 'Link paste & catalog search' }}</text>
+        <text x="14" y="66" class="tp-arch-sub">{{ isZh ? '覆盖数十个常见站点' : 'Dozens of media sites' }}</text>
       </g>
       <g transform="translate(18, 162)">
         <rect width="194" height="84" rx="12" class="tp-arch-box" />
         <text x="14" y="28" class="tp-arch-title">extension · android</text>
-        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? '可选一键收录 · CF 墙兜底' : 'Optional MV3 · CF-wall fallback' }}</text>
-        <text x="14" y="66" class="tp-arch-sub">{{ isZh ? 'site-rules/v1 · ACTION_SEND' : 'site-rules/v1 · ACTION_SEND' }}</text>
+        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? '可选浏览器扩展一键收' : 'Optional 1-click browser capture' }}</text>
+        <text x="14" y="66" class="tp-arch-sub">{{ isZh ? 'JSON 规则 · 手机系统分享' : 'JSON rules · Android share' }}</text>
       </g>
 
       <!-- Col 2: Nodes -->
       <g transform="translate(260, 56)">
         <rect width="192" height="84" rx="12" class="tp-arch-box accent" />
         <text x="14" y="28" class="tp-arch-title">touched-node (AGPL-3.0)</text>
-        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? '单容器 PGlite / PG' : 'Single-container PGlite / PG' }}</text>
-        <text x="14" y="66" class="tp-arch-sub">{{ isZh ? '离线自治 · 可选云桥接' : 'Offline-first · /cloud sync' }}</text>
+        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? '单容器本地库 / PostgreSQL' : 'Single container · local DB / PG' }}</text>
+        <text x="14" y="66" class="tp-arch-sub">{{ isZh ? '离线自治 · 可选云同步' : 'Offline-first · optional sync' }}</text>
       </g>
       <g transform="translate(260, 162)">
         <rect width="192" height="84" rx="12" class="tp-arch-box" />
         <text x="14" y="28" class="tp-arch-title">touched.page Cloud</text>
-        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? '多用户白盒品味发现' : 'Multi-user taste discovery' }}</text>
-        <text x="14" y="66" class="tp-arch-sub">{{ isZh ? '跨平台 WorkDB 聚合' : 'Shared WorkDB aggregation' }}</text>
+        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? '多用户品味发现' : 'Multi-user taste discovery' }}</text>
+        <text x="14" y="66" class="tp-arch-sub">{{ isZh ? '跨平台作品信息聚合' : 'Shared cross-site catalog' }}</text>
       </g>
 
       <!-- Col 3: Open Protocol -->
       <g transform="translate(500, 56)">
         <rect width="192" height="84" rx="12" class="tp-arch-box accent" />
         <text x="14" y="28" class="tp-arch-title">touched.json v1</text>
-        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? 'CORS * 公开空间协议' : 'CORS * public JSON feed' }}</text>
-        <text x="14" y="66" class="tp-arch-sub">{{ isZh ? 'NIP-36 NSFW 分离' : 'NIP-36 NSFW separation' }}</text>
+        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? '公开 JSON 订阅格式' : 'Open public JSON feed' }}</text>
+        <text x="14" y="66" class="tp-arch-sub">{{ isZh ? '成熟内容标记与本地模糊' : 'Content warning support' }}</text>
       </g>
       <g transform="translate(500, 162)">
         <rect width="192" height="84" rx="12" class="tp-arch-box" />
         <text x="14" y="28" class="tp-arch-title">backup/v1 & OPML</text>
-        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? '全量备份与幂等恢复' : 'Full export & idempotent import' }}</text>
+        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? '全量备份与无损恢复' : 'Full export & restore' }}</text>
         <text x="14" y="66" class="tp-arch-sub">{{ isZh ? '标准 RSS / 作用域 API' : 'Standard RSS & scoped API' }}</text>
       </g>
 
@@ -85,13 +85,13 @@ const isZh = props.locale === 'zh';
       <g transform="translate(740, 56)">
         <rect width="202" height="84" rx="12" class="tp-arch-box" />
         <text x="14" y="28" class="tp-arch-title">{{ isZh ? '浏览器节点直连 · MCP' : 'Direct Pull · MCP' }}</text>
-        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? '零 SSRF 跨节点订阅' : 'Zero-SSRF CORS peer pull' }}</text>
-        <text x="14" y="66" class="tp-arch-sub">{{ isZh ? '/mcp + stdio 接入 AI' : '/mcp + stdio AI clients' }}</text>
+        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? '浏览器直接订阅外部节点' : 'Direct browser peer reading' }}</text>
+        <text x="14" y="66" class="tp-arch-sub">{{ isZh ? '/mcp 与本地 CLI 接入 AI' : 'Remote /mcp & local AI CLI' }}</text>
       </g>
       <g transform="translate(740, 162)">
         <rect width="202" height="84" rx="12" class="tp-arch-box" />
         <text x="14" y="28" class="tp-arch-title">touched-frontend</text>
-        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? 'Vercel 零数据库博客' : 'Zero-DB Vercel template' }}</text>
+        <text x="14" y="48" class="tp-arch-sub">{{ isZh ? 'Vercel 独立博客模板' : 'Custom Vercel blog template' }}</text>
         <text x="14" y="66" class="tp-arch-sub">&lt;touched-work-card&gt; · RSS</text>
       </g>
 
@@ -112,7 +112,7 @@ const isZh = props.locale === 'zh';
       <g transform="translate(10, 24)">
         <rect width="296" height="62" rx="12" class="tp-arch-box" />
         <text x="14" y="25" class="tp-arch-mob-title">catalog-edge (AGPL-3.0) · /share</text>
-        <text x="14" y="46" class="tp-arch-mob-sub">{{ isZh ? '84 源链接直收、15 免密钥源与可选扩展/Android' : '84-source URL extract, 15 keyless APIs & optional MV3' }}</text>
+        <text x="14" y="46" class="tp-arch-mob-sub">{{ isZh ? '链接解析、公开目录搜索与可选扩展/Android' : 'Link extraction, catalog search & optional clients' }}</text>
       </g>
 
       <line x1="158" y1="88" x2="158" y2="112" stroke="#2563EB" stroke-width="2.2" />
@@ -123,8 +123,8 @@ const isZh = props.locale === 'zh';
       <g transform="translate(10, 140)">
         <rect width="296" height="72" rx="12" class="tp-arch-box accent" />
         <text x="14" y="25" class="tp-arch-mob-title">touched-node (AGPL-3.0) ⇄ touched.page</text>
-        <text x="14" y="45" class="tp-arch-mob-sub">{{ isZh ? '单容器 PGlite/PG 离线自治，或主站跨媒介发现' : 'Self-hosted PGlite/PG or hosted hub' }}</text>
-        <text x="14" y="61" class="tp-arch-mob-sub">{{ isZh ? '可选 /cloud 双向桥接同步' : 'Optional /cloud bidirectional sync' }}</text>
+        <text x="14" y="45" class="tp-arch-mob-sub">{{ isZh ? '单容器本地数据库，或使用托管主站' : 'Self-hosted container or hosted site' }}</text>
+        <text x="14" y="61" class="tp-arch-mob-sub">{{ isZh ? '可选 /cloud 双向同步' : 'Optional /cloud bidirectional sync' }}</text>
       </g>
 
       <line x1="158" y1="214" x2="158" y2="238" stroke="#2563EB" stroke-width="2.2" />
@@ -135,7 +135,7 @@ const isZh = props.locale === 'zh';
       <g transform="translate(10, 266)">
         <rect width="296" height="62" rx="12" class="tp-arch-box" />
         <text x="14" y="25" class="tp-arch-mob-title">touched.json v1 · OPML · backup/v1</text>
-        <text x="14" y="46" class="tp-arch-mob-sub">{{ isZh ? 'CORS * 公开读取、NIP-36 NSFW 与幂等迁移' : 'CORS * JSON, NIP-36 NSFW & full backup' }}</text>
+        <text x="14" y="46" class="tp-arch-mob-sub">{{ isZh ? '公开 JSON 订阅、内容分级与全量迁移' : 'Open JSON feed, content warnings & backups' }}</text>
       </g>
 
       <line x1="158" y1="330" x2="158" y2="354" stroke="#059669" stroke-width="2.2" stroke-dasharray="5 4" />
@@ -146,7 +146,7 @@ const isZh = props.locale === 'zh';
       <g transform="translate(10, 382)">
         <rect width="296" height="58" rx="12" class="tp-arch-box" />
         <text x="14" y="24" class="tp-arch-mob-title">{{ isZh ? '节点直连 · MCP · touched-frontend' : 'Direct Pull · MCP · frontend' }}</text>
-        <text x="14" y="44" class="tp-arch-mob-sub">{{ isZh ? '零 SSRF 阅读、AI 工具与 <touched-work-card>' : 'Zero-SSRF pull, AI tools & work cards' }}</text>
+        <text x="14" y="44" class="tp-arch-mob-sub">{{ isZh ? '浏览器直连阅读、AI 工具与作品卡片' : 'Browser peer reading, AI tools & work cards' }}</text>
       </g>
     </svg>
   </div>

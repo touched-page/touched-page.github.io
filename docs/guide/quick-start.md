@@ -1,27 +1,27 @@
 # Quick Start
 
-There are three ways to use `touched.page`, and all three speak the same open backup and protocol format—you can start on Cloud today and move to your own server later without losing a single record.
+There are three ways to use `touched.page`, and all three share the same backup and open data format—so you can start on the hosted site today and move to your own server later without losing anything.
 
-| Path | Best For | Time to Start | Data Location |
+| Option | Best For | Setup Time | Where Your Data Lives |
 | --- | --- | --- | --- |
-| **1. Hosted Cloud** (`https://touched.page`) | Zero maintenance, instant cross-medium discovery, WorkDB linking | 30 seconds | Hosted cloud + 1-click JSON/OPML export |
-| **2. Self-Hosted `touched-node`** | Full data sovereignty on a VPS, NAS, or home server | 3 minutes | Your disk (embedded PGlite or PostgreSQL) |
-| **3. Custom Vercel Frontend** (`touched-frontend`) | Your own domain & custom design with zero database ops | 2 minutes | Pulls from Cloud or your `touched-node` via API key |
+| **1. Hosted Site** (`https://touched.page`) | Zero setup, instant taste discovery across users | 30 seconds | Hosted cloud + 1-click JSON/OPML export |
+| **2. Self-Hosted `touched-node`** | Full control on your own VPS, NAS, or home server | 3 minutes | Your own disk (built-in local DB or PostgreSQL) |
+| **3. Custom Vercel Frontend** (`touched-frontend`) | Your own domain and design with no database to manage | 2 minutes | Pulls from `touched.page` or your `touched-node` via API key |
 
 ---
 
 ## Option 1: Start on `https://touched.page` (30 Seconds)
 
-1. Visit **[https://touched.page/login](https://touched.page/login)** and sign in with GitHub, Linux.DO, or email (with optional anonymous invite code support during invite-gated onboarding).
-2. On first sign-in, pick an independent pseudonym (`@handle` and display name) on `/onboarding`. Nothing is copied from your external OAuth account, and you can set **Default Work Visibility** (`public` or `private`) anytime in `/settings`.
-3. Add 3–5 works right away with **zero extensions required**: open **`/works/search`** (`+` in your Library) and either paste a work URL from **84 verified authoritative sources** (parsed via `https://catalog.touched.page/v1/extract`) or search **10 keyless providers + browser-direct open APIs** (RanobeDB, Open Library, IMDb, AniList, MusicBrainz, GOG, Bangumi, VNDB, Steam, Apple Music, Google Books), or share URLs on mobile via PWA **`/share`**. Optional **[Browser Extension](/guide/extension)** and **[Android Thin-Shell (`touched`)](/guide/android)** handle Cloudflare/login-walled sites and 1-click browsing capture.
-4. Open Home `/` (`For You` tab) to see white-box taste overlap reasons appear immediately (with a 1-tap **Personalized** off-switch), or open your **`Library`** (`/@handle?tab=library`) to build shareable `/t/:id` topics, customize Tab 3 metadata overlays, and rank your Gallery Pill TierMaker board.
+1. Visit **[https://touched.page/login](https://touched.page/login)** and sign in.
+2. On first sign-in, choose an independent `@handle` and display name. Nothing is copied from your external login account, and you can choose whether new works default to public or private in `/settings`.
+3. Add 3–5 works right away without installing any extension: click **`+`** in your Library (or open **`/works/search`**) to paste a work link from dozens of popular game, film, book, anime, and music sites—or search public catalogs directly. On phones, you can also paste links at **`/share`**, or install the optional **[Browser Extension](/guide/extension)** and **[Android App (`touched`)](/guide/android)** for one-click saving.
+4. Open Home `/` to see taste-matched reviews appear immediately (with a one-tap **Personalized** toggle), or open your **Library** to organize custom topics and build a 5-tier ranking board.
 
 ---
 
 ## Option 2: Self-Host `touched-node` in 3 Minutes
 
-Prebuilt multi-arch Docker images (`linux/amd64` and `linux/arm64`) ship with embedded **PGlite**—no external PostgreSQL server required.
+The multi-arch Docker image (`linux/amd64` and `linux/arm64`) includes a built-in local database—no separate database server required.
 
 ```bash
 git clone https://github.com/touched-page/touched-node.git
@@ -34,37 +34,35 @@ printf 'OWNER_KEY=tp_live_%s\n' "$(openssl rand -hex 32)" >> .env
 docker compose up -d
 ```
 
-Verify your node is live and serving the open protocol:
+Verify your node is running:
 
 ```bash
 curl -s http://127.0.0.1:4411/healthz
-# {"ok":true,"mode":"personal-node","storage":"pglite","cloudLinked":false}
-
 curl -sI http://127.0.0.1:4411/touched.json | grep -iE 'HTTP/|access-control-allow-origin'
 ```
 
-Open `http://127.0.0.1:4411/unlock` with your `OWNER_KEY` to edit. Read the full **[Self-Hosting Guide](/guide/self-hosting)** for Caddy HTTPS reverse proxy, external PostgreSQL, Cloud Bridge, and Direct Node Pull.
+Open `http://127.0.0.1:4411/unlock` with your `OWNER_KEY` to start editing. Read the **[Self-Hosting Guide](/guide/self-hosting)** for HTTPS reverse proxy setup, external PostgreSQL, Cloud Sync, and direct peer reading.
 
 ---
 
-## Option 3: Launch a Zero-DB Custom Frontend on Vercel
+## Option 3: Launch a Custom Site on Vercel
 
-Already using `touched.page` or `touched-node` and want your own custom domain and theme?
+Already using `touched.page` or `touched-node` and want your own domain and custom look?
 
-1. Generate a scoped `tp_live_...` API key with `read:self` in `/settings` (or use your `touched-node` `OWNER_KEY`).
-2. Deploy **[`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend)** to Vercel and set server-side environment variables:
+1. Create a read-only `tp_live_...` API key (`read:self`) in `/settings` (or use your `touched-node` `OWNER_KEY`).
+2. Deploy **[`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend)** to Vercel and set two server-side environment variables:
    - `TOUCHED_API_KEY`: your `tp_live_...` key (never exposed to browsers)
-   - `TOUCHED_API_BASE_URL`: `https://touched.page` or your self-hosted node origin
+   - `TOUCHED_API_BASE_URL`: `https://touched.page` or your self-hosted node URL
 
-See **[Custom Frontend & Embeds](/guide/frontend)** for full customization and `<touched-work-card>` usage.
+See **[Custom Frontend & Embeds](/guide/frontend)** for customization and `<touched-work-card>` usage.
 
 ---
 
-## Moving Between Cloud and Self-Hosted Anytime
+## Move Between Cloud and Self-Hosted Anytime
 
-Both `touched.page` and `touched-node` share the exact same `touched.page/backup/v1` archive format:
+Both `touched.page` and `touched-node` use the same full backup format:
 
 - **Export**: Settings -> **Export full backup** (`GET /api/me/export.json`)
 - **Import**: Settings -> **Import backup JSON** (`POST /api/me/import`)
 
-Imports are idempotent—re-importing the same backup safely merges works, states, custom theme lists, tags, posts, and private mutes without creating duplicates.
+Re-importing the same backup safely merges works, ratings, topics, tags, posts, and private mutes without creating duplicates.
