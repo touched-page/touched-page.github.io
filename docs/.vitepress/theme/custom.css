@@ -749,6 +749,10 @@ html {
   margin: 14px 0 22px;
 }
 
+.tp-sites-extra-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .tp-sites-extra-card {
   background: var(--tp-doc-card-bg);
   border: 1px solid var(--tp-doc-card-border);
@@ -772,7 +776,8 @@ html {
 
 @media (max-width: 860px) {
   .tp-pillars-grid,
-  .tp-sites-methods {
+  .tp-sites-methods,
+  .tp-sites-extra-grid-3 {
     grid-template-columns: 1fr;
   }
   .tp-landing-section {

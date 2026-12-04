@@ -14,7 +14,7 @@ You can add works to your library on `touched.page` in three ways—without need
   </div>
   <div class="tp-sites-method-card">
     <h3>Paste a Link</h3>
-    <p>Copy a work page URL into <code>/works/search</code> or mobile <code>/share</code> to fill in the title, cover, creator, and release year automatically across 80+ recognized media sites, podcast RSS feeds, and standard webpages.</p>
+    <p>Copy a work page URL into <code>/works/search</code> or mobile <code>/share</code> to read the title, cover, creator, and release year automatically on supported public pages, podcast RSS feeds, and standard webpages. Sites with bot protection, login walls, or slow cross-border access work best via the browser extension or quick manual fill.</p>
   </div>
   <div class="tp-sites-method-card">
     <h3>Browser Extension</h3>
@@ -25,7 +25,7 @@ You can add works to your library on `touched.page` in three ways—without need
 <div class="tp-sites-legend">
   <span class="tp-sites-legend-item"><span class="tp-cap tp-cap-yes">Yes</span> Works out of the box</span>
   <span class="tp-sites-legend-item"><span class="tp-cap tp-cap-lang">Language</span> Joins automatically for that script</span>
-  <span class="tp-sites-legend-item"><span class="tp-cap tp-cap-note">Yes*</span> May prompt login or bot checks; extension recommended</span>
+  <span class="tp-sites-legend-item"><span class="tp-cap tp-cap-note">Yes*</span> May hit bot checks, login walls, or timeouts; extension or manual fill recommended</span>
   <span class="tp-sites-legend-item"><span class="tp-cap tp-cap-ext">Built-in</span> Ready in the extension</span>
   <span class="tp-sites-legend-item"><span class="tp-cap tp-cap-pack">Starter Pack</span> One-click add in extension Rule Store</span>
 </div>
@@ -47,12 +47,12 @@ PC and console storefronts, visual novel databases, board game catalogs, and mul
 | <span class="tp-site-name">Douban Games</span><span class="tp-site-sub">Game pages · douban.com/game</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">Yes*</span> | <span class="tp-cap tp-cap-ext">Built-in</span> |
 | <span class="tp-site-name">TapTap</span><span class="tp-site-sub">Mobile and cross-platform games · taptap.cn / taptap.io</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-pack">Starter Pack</span> |
 | <span class="tp-site-name">HowLongToBeat</span><span class="tp-site-sub">PC and console games · howlongtobeat.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-pack">Starter Pack</span> |
-| <span class="tp-site-name">2DFan</span><span class="tp-site-sub">Visual novels and galgame pages · 2dfan.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
+| <span class="tp-site-name">2DFan</span><span class="tp-site-sub">Visual novels and galgame pages · 2dfan.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">Yes*</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">DLsite</span><span class="tp-site-sub">Indie, doujin, and voice works · dlsite.com (marked mature)</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">FANZA / DMM</span><span class="tp-site-sub">PC and doujin games · dmm.co.jp / fanza.com (marked mature)</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">Yes*</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Getchu</span><span class="tp-site-sub">Japanese PC games · getchu.com (marked mature)</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">Yes*</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Itch.io</span><span class="tp-site-sub">Indie games and game jams · itch.io</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
-| <span class="tp-site-name">BoardGameGeek</span><span class="tp-site-sub">Board and tabletop games · boardgamegeek.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
+| <span class="tp-site-name">BoardGameGeek</span><span class="tp-site-sub">Board and tabletop games · boardgamegeek.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">Yes*</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Epic Games Store</span><span class="tp-site-sub">PC store pages · store.epicgames.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">Yes*</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">MobyGames / Metacritic / OpenCritic</span><span class="tp-site-sub">Multi-platform game catalogs and review hubs</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
 
@@ -73,7 +73,7 @@ Movies, TV dramas, documentaries, anime series, and film databases.
 | <span class="tp-site-name">AniList</span><span class="tp-site-sub">Anime series and films · anilist.co</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">MyAnimeList</span><span class="tp-site-sub">Anime pages · myanimelist.net</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-pack">Starter Pack</span> |
 | <span class="tp-site-name">Letterboxd</span><span class="tp-site-sub">Film pages · letterboxd.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-pack">Starter Pack</span> |
-| <span class="tp-site-name">Bilibili Bangumi</span><span class="tp-site-sub">Anime media and play pages · bilibili.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-ext">Built-in</span> |
+| <span class="tp-site-name">Bilibili Bangumi</span><span class="tp-site-sub">Anime media and play pages · bilibili.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">Yes*</span> | <span class="tp-cap tp-cap-ext">Built-in</span> |
 | <span class="tp-site-name">TheTVDB</span><span class="tp-site-sub">TV series and movie entries · thetvdb.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Metacritic</span><span class="tp-site-sub">Movie and TV pages · metacritic.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
 
@@ -93,7 +93,7 @@ Books, comics, manga, light novels, and web fiction across Chinese, Japanese, Ko
 | <span class="tp-site-name">Google Books</span><span class="tp-site-sub">Global book catalog · books.google.com (optional local key in /settings)</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Open Library</span><span class="tp-site-sub">Open international book catalog · openlibrary.org</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">RanobeDB</span><span class="tp-site-sub">Light novel series and editions · ranobedb.org</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
-| <span class="tp-site-name">BookWalker</span><span class="tp-site-sub">Light novels, manga, and e-books · bookwalker.jp, Global, Taiwan</span> | <span class="tp-cap tp-cap-lang">Japanese</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
+| <span class="tp-site-name">BookWalker</span><span class="tp-site-sub">Light novels, manga, and e-books · bookwalker.jp, Global, Taiwan</span> | <span class="tp-cap tp-cap-lang">Japanese</span> | <span class="tp-cap tp-cap-note">Yes*</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Naver Series</span><span class="tp-site-sub">Korean web novels and comics · series.naver.com</span> | <span class="tp-cap tp-cap-lang">Korean</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Novelpia</span><span class="tp-site-sub">Korean web novels · novelpia.com</span> | <span class="tp-cap tp-cap-lang">Korean</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Bangumi</span><span class="tp-site-sub">Books, manga, and light novels · bgm.tv</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-ext">Built-in</span> |
@@ -105,26 +105,37 @@ Books, comics, manga, light novels, and web fiction across Chinese, Japanese, Ko
 
 </div>
 
-### More Recognized Book, Light Novel & Library Links (Paste a Link)
+### Additional Book & Light Novel Sites via Paste a Link
 
-Copy any book or series page URL from the sites below into `/works/search` or mobile `/share` to parse its details directly:
+Paste a book or series page URL from the sites below into `/works/search` or mobile `/share` to read its metadata automatically:
 
 <div class="tp-sites-extra-grid">
   <div class="tp-sites-extra-card">
+    <h4>Full metadata on Chinese & Japanese platforms</h4>
+    <p>Fanqie Novel (fanqienovel.com) · JJWXC (jjwxc.net) · Kakuyomu (kakuyomu.jp) · AlphaPolis (alphapolis.co.jp)</p>
+  </div>
+  <div class="tp-sites-extra-card">
+    <h4>Title & cover auto-read (author or year may need a quick touch-up)</h4>
+    <p>KADOKAWA · Dengeki Bunko · MF Bunko J · Fantasia Bunko · Sneaker Bunko · OVERLAP · Dash X Bunko · NDL Search (National Diet Library) · Readmoo (readmoo.com) · The StoryGraph (thestorygraph.com)</p>
+  </div>
+</div>
+
+### Additional Recognized Book & Library Domains (Extension or Manual Fill)
+
+These sites currently use strict bot protection, login walls, or slow cross-border connections so server-side link fetch is unreliable; saving them with the browser extension or manually filling details still recognizes the site identity, shows its badge, and merges shared entries cleanly.
+
+<div class="tp-sites-extra-grid tp-sites-extra-grid-3">
+  <div class="tp-sites-extra-card">
     <h4>Chinese & Traditional Chinese</h4>
-    <p>Fanqie Novel (fanqienovel.com) · JJWXC (jjwxc.net) · Ciweimao (ciweimao.com) · SFACG (book.sfacg.com) · Wenku8 (wenku8.net) · Gongzicp (gongzicp.com) · Ypshuo (ypshuo.com) · Books.com.tw (books.com.tw) · Readmoo (readmoo.com)</p>
+    <p>Ciweimao (ciweimao.com) · SFACG (book.sfacg.com) · Wenku8 (wenku8.net) · Gongzicp (gongzicp.com) · Ypshuo (ypshuo.com) · Books.com.tw (books.com.tw)</p>
   </div>
   <div class="tp-sites-extra-card">
-    <h4>Japanese Web Fiction & Light Novel Imprints</h4>
-    <p>Kakuyomu · Hameln (syosetu.org) · AlphaPolis · KADOKAWA · Dengeki Bunko · MF Bunko J · GA Bunko · Fantasia Bunko · Sneaker Bunko · Gagaga Bunko · OVERLAP · Dash X Bunko · NDL Search (National Diet Library)</p>
-  </div>
-  <div class="tp-sites-extra-card">
-    <h4>Korean Web Fiction & E-Books</h4>
-    <p>Munpia (novel.munpia.com) · KakaoPage (page.kakao.com) · Ridibooks (ridibooks.com)</p>
+    <h4>Japanese & Korean</h4>
+    <p>Hameln (syosetu.org) · GA Bunko (ga.sbcr.jp) · Gagaga Bunko (gagagabunko.jp) · Munpia (novel.munpia.com) · KakaoPage (page.kakao.com) · Ridibooks (ridibooks.com)</p>
   </div>
   <div class="tp-sites-extra-card">
     <h4>International & Public Libraries</h4>
-    <p>Amazon Books (US / JP / UK / DE / FR / CA / CN) · Royal Road · Archive of Our Own (AO3) · NovelUpdates · The StoryGraph · WorldCat · BookWyrm · BnF (French National Library) · Bibliotek.dk</p>
+    <p>Amazon Books · Royal Road · Archive of Our Own (AO3) · NovelUpdates · WorldCat · BookWyrm · BnF (French National Library) · Bibliotek.dk</p>
   </div>
 </div>
 
@@ -139,21 +150,21 @@ Albums, soundtracks, independent releases, and podcasts.
 | <span class="tp-site-name">Apple Music</span><span class="tp-site-sub">Albums and soundtracks · music.apple.com</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Apple Podcasts</span><span class="tp-site-sub">Podcasts and shows · podcasts.apple.com</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">MusicBrainz</span><span class="tp-site-sub">Open album and release catalog · musicbrainz.org</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-pack">Starter Pack</span> |
-| <span class="tp-site-name">Douban Music</span><span class="tp-site-sub">Albums and singles · music.douban.com</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-note">Yes*</span> | <span class="tp-cap tp-cap-ext">Built-in</span> |
+| <span class="tp-site-name">Douban Music</span><span class="tp-site-sub">Albums and singles · music.douban.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">Yes*</span> | <span class="tp-cap tp-cap-ext">Built-in</span> |
 | <span class="tp-site-name">Bangumi</span><span class="tp-site-sub">Soundtracks and game/anime albums · bgm.tv</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-ext">Built-in</span> |
 | <span class="tp-site-name">RateYourMusic</span><span class="tp-site-sub">Album releases · rateyourmusic.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">Yes*</span> | <span class="tp-cap tp-cap-pack">Starter Pack</span> |
 | <span class="tp-site-name">Spotify</span><span class="tp-site-sub">Albums, tracks, shows, and episodes · open.spotify.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">YouTube Music</span><span class="tp-site-sub">Tracks and playlists · music.youtube.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
-| <span class="tp-site-name">Bandcamp</span><span class="tp-site-sub">Independent albums and tracks · bandcamp.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
-| <span class="tp-site-name">Discogs</span><span class="tp-site-sub">Releases and master albums · discogs.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
-| <span class="tp-site-name">Xiaoyuzhou</span><span class="tp-site-sub">Chinese podcasts and episodes · xiaoyuzhoufm.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
-| <span class="tp-site-name">NetEase Cloud Music</span><span class="tp-site-sub">Albums and tracks · music.163.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
+| <span class="tp-site-name">Bandcamp</span><span class="tp-site-sub">Independent albums and tracks · bandcamp.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">Yes*</span> | <span class="tp-cap-none">—</span> |
+| <span class="tp-site-name">Discogs</span><span class="tp-site-sub">Releases and master albums · discogs.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">Yes*</span> | <span class="tp-cap-none">—</span> |
+| <span class="tp-site-name">Xiaoyuzhou</span><span class="tp-site-sub">Chinese podcasts and episodes · xiaoyuzhoufm.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">Yes*</span> | <span class="tp-cap-none">—</span> |
+| <span class="tp-site-name">NetEase Cloud Music</span><span class="tp-site-sub">Albums and tracks · music.163.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">Yes*</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Podcast RSS Feeds</span><span class="tp-site-sub">Any standard RSS or Atom podcast feed URL (saved as a personal link)</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
 
 </div>
 
 ::: tip Cross-media encyclopedias
-Pasting a link from **Wikipedia**, **Wikidata**, or **Moegirlpedia** also fills in title, cover, and category automatically—useful for older, regional, or cross-media works without an active store page.
+Pasting a link from **Wikipedia** or **Wikidata** also fills in title, cover, and category automatically—useful for older, regional, or cross-media works without an active store page. **Moegirlpedia** is also recognized (use the browser extension or manual fill if bot checks appear).
 :::
 
 ## Frequently Asked Questions
@@ -166,7 +177,7 @@ Want one-click browser capture for another site you use regularly? Anyone can co
 
 ### Why does pasting a link sometimes suggest the browser extension?
 
-A few sites—such as Douban, RateYourMusic, Amazon, or regional storefronts—require signing in or show bot-verification screens when fetched automatically. When that happens, `touched.page` tells you clearly instead of saving broken text. Opening the page in your own browser and clicking the optional **[Browser Extension](/guide/extension)** captures the page cleanly in one click, or you can fill in the entry manually.
+Some sites—such as Douban, RateYourMusic, Amazon, or regional storefronts—require signing in, show bot-verification screens, or time out across borders when fetched automatically. When that happens, `touched.page` tells you clearly instead of saving broken text. Opening the page in your own browser and clicking the optional **[Browser Extension](/guide/extension)** captures the page cleanly in one click, or you can fill in the entry manually.
 
 ### Can one work link to multiple platforms?
 

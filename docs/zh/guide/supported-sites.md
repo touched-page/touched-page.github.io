@@ -14,7 +14,7 @@ description: 查看 touched.page 在游戏、影视动画、书籍漫画网文�
   </div>
   <div class="tp-sites-method-card">
     <h3>粘贴链接</h3>
-    <p>把作品页面网址直接粘贴到 <code>/works/search</code> 或手机端 <code>/share</code>，自动读取标题、封面、作者与年份。支持 80 多个常见媒体站点、播客 RSS 与常规网页。</p>
+    <p>把作品页面网址粘贴到 <code>/works/search</code> 或手机端 <code>/share</code>，可在支持自动读取的公开页面、播客 RSS 与常规网页上自动填入标题、封面、作者与年份；遇到人机验证、登录墙或跨境访问较慢的站点时，使用浏览器扩展或手动补填更顺手。</p>
   </div>
   <div class="tp-sites-method-card">
     <h3>浏览器扩展</h3>
@@ -25,7 +25,7 @@ description: 查看 touched.page 在游戏、影视动画、书籍漫画网文�
 <div class="tp-sites-legend">
   <span class="tp-sites-legend-item"><span class="tp-cap tp-cap-yes">支持</span> 开箱可用</span>
   <span class="tp-sites-legend-item"><span class="tp-cap tp-cap-lang">语种触发</span> 输入对应文字自动启用</span>
-  <span class="tp-sites-legend-item"><span class="tp-cap tp-cap-note">支持*</span> 部分页面可能触发登录或人机验证，推荐用扩展</span>
+  <span class="tp-sites-legend-item"><span class="tp-cap tp-cap-note">支持*</span> 可能触发人机验证、登录限制或超时，推荐用扩展或手动补填</span>
   <span class="tp-sites-legend-item"><span class="tp-cap tp-cap-ext">内置</span> 扩展安装即用</span>
   <span class="tp-sites-legend-item"><span class="tp-cap tp-cap-pack">入门包</span> 扩展规则商店一键安装</span>
 </div>
@@ -47,12 +47,12 @@ PC 与主机游戏商店、视觉小说与 Galgame 数据库、桌游目录与�
 | <span class="tp-site-name">豆瓣游戏</span><span class="tp-site-sub">游戏条目页 · douban.com/game</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">支持*</span> | <span class="tp-cap tp-cap-ext">内置</span> |
 | <span class="tp-site-name">TapTap</span><span class="tp-site-sub">手游与跨平台游戏 · taptap.cn / taptap.io</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-pack">入门包</span> |
 | <span class="tp-site-name">HowLongToBeat</span><span class="tp-site-sub">主机与 PC 游戏库 · howlongtobeat.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-pack">入门包</span> |
-| <span class="tp-site-name">2DFan</span><span class="tp-site-sub">视觉小说与 Galgame 资料库 · 2dfan.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
+| <span class="tp-site-name">2DFan</span><span class="tp-site-sub">视觉小说与 Galgame 资料库 · 2dfan.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">支持*</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">DLsite</span><span class="tp-site-sub">同人游戏与音声作品 · dlsite.com（自动标记成熟内容）</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">FANZA / DMM</span><span class="tp-site-sub">PC 与同人游戏 · dmm.co.jp / fanza.com（自动标记成熟内容）</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">支持*</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Getchu</span><span class="tp-site-sub">日系 PC 游戏 · getchu.com（自动标记成熟内容）</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">支持*</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Itch.io</span><span class="tp-site-sub">独立游戏与小型实验作品 · itch.io</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
-| <span class="tp-site-name">BoardGameGeek</span><span class="tp-site-sub">桌面游戏与策略桌游 · boardgamegeek.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
+| <span class="tp-site-name">BoardGameGeek</span><span class="tp-site-sub">桌面游戏与策略桌游 · boardgamegeek.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">支持*</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Epic Games Store</span><span class="tp-site-sub">PC 商店页 · store.epicgames.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">支持*</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">MobyGames / Metacritic / OpenCritic</span><span class="tp-site-sub">综合游戏目录与评价聚合站</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
 
@@ -73,7 +73,7 @@ PC 与主机游戏商店、视觉小说与 Galgame 数据库、桌游目录与�
 | <span class="tp-site-name">AniList</span><span class="tp-site-sub">动画与剧场版 · anilist.co</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">MyAnimeList</span><span class="tp-site-sub">动画条目页 · myanimelist.net</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-pack">入门包</span> |
 | <span class="tp-site-name">Letterboxd</span><span class="tp-site-sub">电影资料页 · letterboxd.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-pack">入门包</span> |
-| <span class="tp-site-name">哔哩哔哩番剧</span><span class="tp-site-sub">番剧介绍页与播放页 · bilibili.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-ext">内置</span> |
+| <span class="tp-site-name">哔哩哔哩番剧</span><span class="tp-site-sub">番剧介绍页与播放页 · bilibili.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">支持*</span> | <span class="tp-cap tp-cap-ext">内置</span> |
 | <span class="tp-site-name">TheTVDB</span><span class="tp-site-sub">剧集与电影目录 · thetvdb.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Metacritic</span><span class="tp-site-sub">电影与剧集页面 · metacritic.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
 
@@ -93,7 +93,7 @@ PC 与主机游戏商店、视觉小说与 Galgame 数据库、桌游目录与�
 | <span class="tp-site-name">Google Books</span><span class="tp-site-sub">全球图书目录 · books.google.com（可选在 /settings 填个人密钥）</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Open Library</span><span class="tp-site-sub">开放国际图书目录 · openlibrary.org</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">RanobeDB</span><span class="tp-site-sub">轻小说系列与单行本 · ranobedb.org</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
-| <span class="tp-site-name">BookWalker</span><span class="tp-site-sub">日文 / 繁体 / 国际轻小说与漫画 · bookwalker.jp 等</span> | <span class="tp-cap tp-cap-lang">日文搜</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
+| <span class="tp-site-name">BookWalker</span><span class="tp-site-sub">日文 / 繁体 / 国际轻小说与漫画 · bookwalker.jp 等</span> | <span class="tp-cap tp-cap-lang">日文搜</span> | <span class="tp-cap tp-cap-note">支持*</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Naver Series</span><span class="tp-site-sub">韩国网文与漫画 · series.naver.com</span> | <span class="tp-cap tp-cap-lang">韩文搜</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Novelpia</span><span class="tp-site-sub">韩国网文平台 · novelpia.com</span> | <span class="tp-cap tp-cap-lang">韩文搜</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Bangumi</span><span class="tp-site-sub">书籍、漫画与轻小说 · bgm.tv</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-ext">内置</span> |
@@ -105,26 +105,37 @@ PC 与主机游戏商店、视觉小说与 Galgame 数据库、桌游目录与�
 
 </div>
 
-### 更多支持粘贴链接的书站、文库与图书馆目录
+### 支持粘贴链接自动读取的书站与文库
 
-把下面这些站点的书籍或作品页链接直接粘贴到 `/works/search` 或手机端 `/share`，即可自动解析书名、作者与封面：
+把下面这些站点的书籍或作品页链接直接粘贴到 `/works/search` 或手机端 `/share`，可直接自动读取页面信息：
 
 <div class="tp-sites-extra-grid">
   <div class="tp-sites-extra-card">
-    <h4>中文与繁体书站</h4>
-    <p>番茄小说（fanqienovel.com）· 晋江文学城（jjwxc.net）· 刺猬猫（ciweimao.com）· SF轻小说（book.sfacg.com）· 轻小说文库（wenku8.net）· 长佩文学（gongzicp.com）· 阅评说（ypshuo.com）· 博客来（books.com.tw）· 读墨 Readmoo（readmoo.com）</p>
+    <h4>中文与日文直读完整信息</h4>
+    <p>番茄小说（fanqienovel.com）· 晋江文学城（jjwxc.net）· Kakuyomu（kakuyomu.jp）· AlphaPolis（alphapolis.co.jp）</p>
   </div>
   <div class="tp-sites-extra-card">
-    <h4>日本网文与轻小说文库</h4>
-    <p>Kakuyomu · Hameln（syosetu.org）· AlphaPolis · KADOKAWA · 电击文库 · MF文库J · GA文库 · Fantasia文库 · Sneaker文库 · Gagaga文库 · OVERLAP · Dash X文库 · 日本国立国会图书馆 NDL Search</p>
+    <h4>可自动读取书名与封面（作者或年份可能需要顺手微调）</h4>
+    <p>KADOKAWA · 电击文库 · MF文库J · Fantasia文库 · Sneaker文库 · OVERLAP · Dash X文库 · 日本国立国会图书馆 NDL Search · 读墨 Readmoo（readmoo.com）· The StoryGraph（thestorygraph.com）</p>
+  </div>
+</div>
+
+### 已认可的更多书站与图书馆域名（推荐用扩展或手动补填）
+
+这些网站目前启用了较严格的人机验证、登录限制或跨境访问不稳定，直接粘贴链接通常难以从服务端稳定抓取；使用浏览器扩展保存或手动补填信息后，依然会被识别为正规媒体来源，显示站点标识，并与其他用户的同一作品自动合并。
+
+<div class="tp-sites-extra-grid tp-sites-extra-grid-3">
+  <div class="tp-sites-extra-card">
+    <h4>中文与繁体</h4>
+    <p>刺猬猫（ciweimao.com）· SF轻小说（book.sfacg.com）· 轻小说文库（wenku8.net）· 长佩文学（gongzicp.com）· 阅评说（ypshuo.com）· 博客来（books.com.tw）</p>
   </div>
   <div class="tp-sites-extra-card">
-    <h4>韩国网文与电子书</h4>
-    <p>Munpia（novel.munpia.com）· KakaoPage（page.kakao.com）· Ridibooks（ridibooks.com）</p>
+    <h4>日文与韩文</h4>
+    <p>Hameln（syosetu.org）· GA文库（ga.sbcr.jp）· Gagaga文库（gagagabunko.jp）· Munpia（novel.munpia.com）· KakaoPage（page.kakao.com）· Ridibooks（ridibooks.com）</p>
   </div>
   <div class="tp-sites-extra-card">
     <h4>国际书站与公共图书馆</h4>
-    <p>Amazon 图书（美/日/英/德/法/加/中）· Royal Road · Archive of Our Own（AO3）· NovelUpdates · The StoryGraph · WorldCat · BookWyrm · 法国国家图书馆 BnF · Bibliotek.dk</p>
+    <p>Amazon 图书 · Royal Road · Archive of Our Own（AO3）· NovelUpdates · WorldCat · BookWyrm · 法国国家图书馆 BnF · Bibliotek.dk</p>
   </div>
 </div>
 
@@ -139,21 +150,21 @@ PC 与主机游戏商店、视觉小说与 Galgame 数据库、桌游目录与�
 | <span class="tp-site-name">Apple Music</span><span class="tp-site-sub">专辑与原声带 · music.apple.com</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Apple Podcasts</span><span class="tp-site-sub">播客节目 · podcasts.apple.com</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">MusicBrainz</span><span class="tp-site-sub">开放音乐与专辑资料库 · musicbrainz.org</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-pack">入门包</span> |
-| <span class="tp-site-name">豆瓣音乐</span><span class="tp-site-sub">专辑与单曲 · music.douban.com</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-note">支持*</span> | <span class="tp-cap tp-cap-ext">内置</span> |
+| <span class="tp-site-name">豆瓣音乐</span><span class="tp-site-sub">专辑与单曲 · music.douban.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">支持*</span> | <span class="tp-cap tp-cap-ext">内置</span> |
 | <span class="tp-site-name">Bangumi</span><span class="tp-site-sub">动画与游戏原声带 · bgm.tv</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-ext">内置</span> |
 | <span class="tp-site-name">RateYourMusic</span><span class="tp-site-sub">专辑与发行版本 · rateyourmusic.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">支持*</span> | <span class="tp-cap tp-cap-pack">入门包</span> |
 | <span class="tp-site-name">Spotify</span><span class="tp-site-sub">专辑、单曲与播客 · open.spotify.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">YouTube Music</span><span class="tp-site-sub">曲目与歌单 · music.youtube.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
-| <span class="tp-site-name">Bandcamp</span><span class="tp-site-sub">独立专辑与曲目 · bandcamp.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
-| <span class="tp-site-name">Discogs</span><span class="tp-site-sub">专辑发行与黑胶目录 · discogs.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
-| <span class="tp-site-name">小宇宙</span><span class="tp-site-sub">中文播客节目与单集 · xiaoyuzhoufm.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
-| <span class="tp-site-name">网易云音乐</span><span class="tp-site-sub">专辑与单曲 · music.163.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
+| <span class="tp-site-name">Bandcamp</span><span class="tp-site-sub">独立专辑与曲目 · bandcamp.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">支持*</span> | <span class="tp-cap-none">—</span> |
+| <span class="tp-site-name">Discogs</span><span class="tp-site-sub">专辑发行与黑胶目录 · discogs.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">支持*</span> | <span class="tp-cap-none">—</span> |
+| <span class="tp-site-name">小宇宙</span><span class="tp-site-sub">中文播客节目与单集 · xiaoyuzhoufm.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">支持*</span> | <span class="tp-cap-none">—</span> |
+| <span class="tp-site-name">网易云音乐</span><span class="tp-site-sub">专辑与单曲 · music.163.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">支持*</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">播客 RSS 地址</span><span class="tp-site-sub">任意标准 RSS / Atom 播客订阅源（以个人链接形式保存）</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
 
 </div>
 
 ::: tip 跨媒介百科页面
-除了上面四类垂直网站，直接粘贴 **维基百科（Wikipedia）**、**Wikidata** 或 **萌娘百科** 的词条链接，也能自动识别标题、封面与媒介分类——找不到商店页的老作品或冷门作品用它很顺手。
+除了上面四类垂直网站，直接粘贴 **维基百科（Wikipedia）** 或 **Wikidata** 的词条链接，也能自动读取标题、封面与媒介分类；**萌娘百科** 也已作为受认可站点支持（若遇到人机验证，改用浏览器扩展或手动补填即可）——找不到商店页的老作品或冷门作品用它们很顺手。
 :::
 
 ## 常见问题
@@ -166,7 +177,7 @@ PC 与主机游戏商店、视觉小说与 Galgame 数据库、桌游目录与�
 
 ### 为什么有些站点粘贴链接会提示改用浏览器扩展？
 
-部分网站（例如豆瓣详情页、RateYourMusic、Amazon 或部分地区商店）会在自动抓取时要求登录或弹出人机验证。遇到这种情况，`touched.page` 会直接告诉你，而不会存下一堆乱码或验证码页面。此时在你自己的浏览器打开页面，用可选的 **[浏览器扩展](/zh/guide/extension)** 点一下即可直接读取，或者手动补填条目。
+部分网站（例如豆瓣详情页、RateYourMusic、Amazon 或部分地区商店）会在自动抓取时要求登录、弹出人机验证，或存在跨境连接超时。遇到这种情况，`touched.page` 会直接告诉你，而不会存下一堆乱码或验证码页面。此时在你自己的浏览器打开页面，用可选的 **[浏览器扩展](/zh/guide/extension)** 点一下即可直接读取，或者手动补填条目。
 
 ### 同一部作品可以同时关联多个网站吗？
 
