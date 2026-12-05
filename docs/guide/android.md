@@ -9,12 +9,12 @@ It pairs the mobile web interface and quick **`/share`** page with two native An
 
 ---
 
-## 1. Download Preview APK
+## 1. Download APK
 
-Download the signed preview APK directly from GitHub Releases:
+Download the signed official APK directly from GitHub Releases:
 
-- **Direct APK (`v0.1.0-preview.1`)**: **[touched-android-v0.1.0-preview.1.apk](https://github.com/touched-page/touched-android/releases/download/v0.1.0-preview.1/touched-android-v0.1.0-preview.1.apk)**
-- **Release Notes & SHA-256**: **[v0.1.0-preview.1 on GitHub](https://github.com/touched-page/touched-android/releases/tag/v0.1.0-preview.1)**
+- **Direct APK (`v0.1.0`)**: **[touched-android-v0.1.0.apk](https://github.com/touched-page/touched-android/releases/download/v0.1.0/touched-android-v0.1.0.apk)**
+- **Release Notes & SHA-256**: **[v0.1.0 on GitHub](https://github.com/touched-page/touched-android/releases/tag/v0.1.0)** (or [Latest Release](https://github.com/touched-page/touched-android/releases/latest))
 - **Requirements**: Android 8.0+ (`minSdk = 26`, `compileSdk = 35`), requests only network access (`INTERNET`).
 
 ---

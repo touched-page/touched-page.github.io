@@ -9,12 +9,12 @@
 
 ---
 
-## 1. 下载预览版安装包（APK）
+## 1. 下载正式版安装包（APK）
 
 直接从 GitHub Releases 下载官方签名安装包：
 
-- **直接下载（`v0.1.0-preview.1`）**：**[touched-android-v0.1.0-preview.1.apk](https://github.com/touched-page/touched-android/releases/download/v0.1.0-preview.1/touched-android-v0.1.0-preview.1.apk)**
-- **发布说明与校验值**：**[GitHub Release v0.1.0-preview.1](https://github.com/touched-page/touched-android/releases/tag/v0.1.0-preview.1)**
+- **直接下载（`v0.1.0`）**：**[touched-android-v0.1.0.apk](https://github.com/touched-page/touched-android/releases/download/v0.1.0/touched-android-v0.1.0.apk)**
+- **发布说明与校验值**：**[GitHub Release v0.1.0](https://github.com/touched-page/touched-android/releases/tag/v0.1.0)**（或查看[最新版本](https://github.com/touched-page/touched-android/releases/latest)）
 - **系统要求**：Android 8.0 及以上（`minSdk = 26`、`compileSdk = 35`），仅申请联网权限（`INTERNET`）。
 
 ---
