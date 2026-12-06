@@ -47,7 +47,7 @@ hero:
     <div class="tp-pillar-card">
       <h3>Your personal library first</h3>
       <p>
-        Even if you use it completely on your own, <code>touched.page</code> is a fast personal media library and blog: rate works with your own 5-tier labels, group them into shareable topic lists, write reviews or full blog posts with live work cards, and add entries by pasting a link or searching right inside the app.
+        Even if you use it completely on your own, <code>touched.page</code> is a fast personal media library and blog: rate works with your own 5-tier labels, group them into shareable topic lists, export ranking posters in Poster Studio, write reviews or full blog posts with live work cards, pick favorites from public Bangumi or AniList shelves, or paste a link and search right inside the app.
       </p>
     </div>
     <div class="tp-pillar-card">
@@ -70,7 +70,7 @@ hero:
     <div class="tp-section-eyebrow">Open-Source Ecosystem · AGPL-3.0 & Apache-2.0</div>
     <h2 class="tp-section-title">Open tools and one open protocol you can self-host or extend.</h2>
     <p class="tp-section-lead">
-      The self-hosted personal server, catalog lookup worker, Vercel blog template, optional browser extension, community site-rule directory, Android app (<code>touched</code>), official MCP server, and <code>touched.json</code> format are all maintained openly on GitHub.
+      The 5-platform <code>touched</code> app (Windows, macOS, Linux, Android, and iOS), self-hosted personal server, catalog lookup worker, Vercel blog template, optional browser extension, community site-rule directory, official MCP server, and <code>touched.json</code> format are all maintained openly on GitHub.
     </p>
   </div>
   <EcosystemGrid locale="en" />
@@ -81,14 +81,14 @@ hero:
     <div class="tp-cocreate-copy">
       <h2>Build along with us</h2>
       <p>
-        Add capture support for your favorite media site with a short JSON rule, connect your AI assistant via MCP, publish <code>touched.json</code> from your own blog, or run <code>touched-node</code> on your home server.
+        Add capture support for your favorite media site with a short JSON rule, connect your AI assistant via MCP, publish <code>touched.json</code> from your own blog, run <code>touched-node</code> on your home server, or share product ideas in <code>touched-page/feedback</code>.
       </p>
     </div>
     <div class="tp-cocreate-actions">
       <a href="/guide/contributing" class="tp-action-link primary">How to Contribute</a>
+      <a href="/guide/app" class="tp-action-link secondary">Desktop & Mobile App</a>
       <a href="/guide/mcp" class="tp-action-link secondary">MCP Guide</a>
-      <a href="/guide/protocol#interactive-protocol-playground" class="tp-action-link secondary">Protocol Playground</a>
-      <a href="/guide/extension#interactive-rule-pack-validator" class="tp-action-link secondary">Rule Validator</a>
+      <a href="https://github.com/touched-page/feedback/issues" target="_blank" rel="noopener noreferrer" class="tp-action-link secondary">Feedback</a>
     </div>
   </div>
 </section>

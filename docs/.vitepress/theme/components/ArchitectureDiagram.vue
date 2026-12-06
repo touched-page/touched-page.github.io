@@ -48,9 +48,9 @@ const isZh = props.locale === 'zh';
       </g>
       <g transform="translate(18, 162)">
         <rect width="194" height="84" rx="12" class="tp-arch-box" />
-        <text x="14" y="28" class="tp-arch-title">extension · android</text>
+        <text x="14" y="28" class="tp-arch-title">extension · touched-app</text>
         <text x="14" y="48" class="tp-arch-sub">{{ isZh ? '可选浏览器扩展一键收' : 'Optional 1-click browser capture' }}</text>
-        <text x="14" y="66" class="tp-arch-sub">{{ isZh ? 'JSON 规则 · 手机系统分享' : 'JSON rules · Android share' }}</text>
+        <text x="14" y="66" class="tp-arch-sub">{{ isZh ? 'JSON 规则 · 五端原生客户端' : 'JSON rules · 5-platform app' }}</text>
       </g>
 
       <!-- Col 2: Nodes -->
@@ -112,7 +112,7 @@ const isZh = props.locale === 'zh';
       <g transform="translate(10, 24)">
         <rect width="296" height="62" rx="12" class="tp-arch-box" />
         <text x="14" y="25" class="tp-arch-mob-title">catalog-edge (AGPL-3.0) · /share</text>
-        <text x="14" y="46" class="tp-arch-mob-sub">{{ isZh ? '链接解析、公开目录搜索与可选扩展/Android' : 'Link extraction, catalog search & optional clients' }}</text>
+        <text x="14" y="46" class="tp-arch-mob-sub">{{ isZh ? '链接解析、公开目录搜索、扩展与五端客户端' : 'Link extraction, catalog search, extension & app' }}</text>
       </g>
 
       <line x1="158" y1="88" x2="158" y2="112" stroke="#2563EB" stroke-width="2.2" />

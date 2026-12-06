@@ -49,7 +49,7 @@ Purely centralized sites lock your data in; purely decentralized networks often 
 
 - **What stays portable and open**: Mature work covers load directly in the browser without server image caching or social-preview leaks; every public space publishes a standard `touched.json` file and RSS feed; full JSON and OPML backups export and restore cleanly; and browsers can pull updates straight from followed self-hosted nodes.
 - **Simple state, not forced key management**: A personal media library needs quick re-ranking, instant privacy switches, and clean deletion—without requiring users to manage private keys just to log a book.
-- **Clear open-source boundaries**: Multi-user discovery and shared catalog maintenance run on the hosted service; everything needed to own, capture, host, and read your library (`touched-node`, `catalog-edge`, `extension`, `touched-android`, `touched-frontend`, `extension-store`, `mcp`, and `touched.json`) is open source under AGPL-3.0 or Apache-2.0.
+- **Clear open-source boundaries**: Multi-user discovery and shared catalog maintenance run on the hosted service; everything needed to own, capture, host, and read your library (`touched-app`, `touched-node`, `catalog-edge`, `extension`, `touched-frontend`, `extension-store`, `mcp`, and `touched.json`) is open source under AGPL-3.0 or Apache-2.0.
 
 ---
 

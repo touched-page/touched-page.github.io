@@ -2,7 +2,7 @@
 
 [`touched-page/touched-node`](https://github.com/touched-page/touched-node) (`AGPL-3.0-only` + `NOTICE`) is the self-hosted single-user personal media library, blog, and open-protocol server for `touched.page`.
 
-It runs from a single multi-arch Docker image (`ghcr.io/touched-page/touched-node:latest`, supporting `linux/amd64` and `linux/arm64`) with a built-in local database by default—no separate PostgreSQL server and no third-party login required. It works out of the box with the browser extension, Android app, built-in `/mcp` server, optional `catalog-edge` Worker, and optional Cloud Sync.
+It runs from a single multi-arch Docker image (`ghcr.io/touched-page/touched-node:latest`, supporting `linux/amd64` and `linux/arm64`) with a built-in local database by default—no separate PostgreSQL server and no third-party login required. It works out of the box with the browser extension, the 5-platform **[`touched` app](/guide/app)** (Windows, macOS, Linux, Android, and iOS), built-in `/mcp` server, optional `catalog-edge` Worker, and optional Cloud Sync.
 
 <img src="/screenshots/en/node-cloud-light.png" alt="touched-node Cloud Sync and direct node status (Light)" class="tp-only-light-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
 <img src="/screenshots/en/node-cloud-dark.png" alt="touched-node Cloud Sync and direct node status (Dark)" class="tp-only-dark-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />

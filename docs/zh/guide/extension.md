@@ -20,7 +20,7 @@
 在扩展面板打开 **站点规则** 即可浏览内置的 **社区规则商店**，索引源为 **[`touched-page/extension-store`](https://github.com/touched-page/extension-store)**：
 
 - 默认读取 `https://raw.githubusercontent.com/touched-page/extension-store/main/registry.json`；若 GitHub 暂时不可达，会自动回退到当前站点的 `/api/extension/rules/starter.json`。
-- **官方入门包**：开箱覆盖 Letterboxd、MyAnimeList（动画与漫画）、Goodreads、HowLongToBeat、TapTap、IGDB、起点中文网、TMDB（电影与剧集）、哔哩哔哩番剧、微信读书、RateYourMusic 与 MusicBrainz。
+- **官方入门包**：开箱覆盖 Xbox、NeoDB、Letterboxd、MyAnimeList（动画与漫画）、Goodreads、HowLongToBeat、TapTap、IGDB、起点中文网、TMDB（电影与剧集）、哔哩哔哩番剧、微信读书、RateYourMusic 与 MusicBrainz。
 - 也支持直接订阅任意 HTTPS Raw JSON 规则链接或导入本地 JSON 文件。
 
 ---

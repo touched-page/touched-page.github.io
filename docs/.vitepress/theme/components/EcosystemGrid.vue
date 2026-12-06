@@ -9,6 +9,15 @@ const items = computed(() => {
   if (props.locale === 'zh') {
     return [
       {
+        name: 'touched-app',
+        badge: 'AGPL-3.0 · 五端客户端',
+        desc: '全平台客户端（touched），覆盖 Windows、macOS、Linux、Android 与 iOS，支持离线阅读、本机 Steam/GOG/Epic 游戏扫描与启动、系统分享入库、本地海报导出与节点切换。',
+        href: 'https://github.com/touched-page/touched-app',
+        docHref: '/zh/guide/app',
+        docLabel: '客户端指南',
+        icon: 'devices',
+      },
+      {
         name: 'touched-node',
         badge: 'AGPL-3.0 · Docker 自建',
         desc: '单人自建个人媒体库与博客节点。自带本地数据库（也可换外接 PostgreSQL），支持可分享主题页、RSS、touched.json、全量备份与内置 MCP。',
@@ -20,7 +29,7 @@ const items = computed(() => {
       {
         name: 'catalog-edge',
         badge: 'AGPL-3.0 · Cloudflare Workers',
-        desc: '独立目录解析 Worker：支持数十个书影音游站点的粘贴链接填表与多源目录搜索，零运行时依赖，可一键部署到自己的 Cloudflare 账号。',
+        desc: '独立目录解析 Worker：支持数十个书影音游站点（含 Xbox 与 NeoDB）的粘贴链接填表与多源目录搜索，零运行时依赖，可一键部署到自己的 Cloudflare 账号。',
         href: 'https://github.com/touched-page/catalog-edge',
         docHref: 'https://deploy.workers.cloudflare.com/?url=https://github.com/touched-page/catalog-edge',
         docLabel: '一键部署',
@@ -55,15 +64,6 @@ const items = computed(() => {
         icon: 'store',
       },
       {
-        name: 'touched-android',
-        badge: 'AGPL-3.0 · Android APK',
-        desc: '轻量 Android 客户端（touched），支持从起点、豆瓣、Bilibili、微信读书、Steam 直接分享入库，并可一键切换自建节点。',
-        href: 'https://github.com/touched-page/touched-android',
-        docHref: '/zh/guide/android',
-        docLabel: '下载 APK',
-        icon: 'phone',
-      },
-      {
         name: 'mcp',
         badge: 'Apache-2.0 · AI 接入',
         desc: '官方 MCP 服务，让 Claude Desktop、Cursor、OpenCode 读取你的品味画像与媒体库，或帮你起草私密随笔草稿。',
@@ -81,11 +81,29 @@ const items = computed(() => {
         docLabel: '阅读协议',
         icon: 'braces',
         internal: true,
-        wide: true,
+      },
+      {
+        name: 'feedback',
+        badge: '公开反馈与建议',
+        desc: '遇到 Bug、希望补充新站点，或有产品体验建议？欢迎直接在公开反馈仓库发起 Issue 讨论。',
+        href: 'https://github.com/touched-page/feedback',
+        docHref: 'https://github.com/touched-page/feedback/issues',
+        docLabel: '提交反馈',
+        externalDoc: true,
+        icon: 'feedback',
       },
     ];
   }
   return [
+    {
+      name: 'touched-app',
+      badge: 'AGPL-3.0 · 5 Platforms',
+      desc: 'Dedicated touched app for Windows, macOS, Linux, Android, and iOS—with offline reading, local Steam/GOG/Epic game scanning and launch, Android share-to-add, local poster export, and node switching.',
+      href: 'https://github.com/touched-page/touched-app',
+      docHref: '/guide/app',
+      docLabel: 'App Guide',
+      icon: 'devices',
+    },
     {
       name: 'touched-node',
       badge: 'AGPL-3.0 · Self-Hosted',
@@ -98,7 +116,7 @@ const items = computed(() => {
     {
       name: 'catalog-edge',
       badge: 'AGPL-3.0 · Cloudflare Workers',
-      desc: 'Lightweight Worker that searches public media catalogs and prefills work details from pasted links across dozens of sites, ready for one-click deploy.',
+      desc: 'Lightweight Worker that searches public media catalogs and prefills work details from pasted links across dozens of sites (including Xbox and NeoDB), ready for one-click deploy.',
       href: 'https://github.com/touched-page/catalog-edge',
       docHref: 'https://deploy.workers.cloudflare.com/?url=https://github.com/touched-page/catalog-edge',
       docLabel: '1-Click Deploy',
@@ -133,15 +151,6 @@ const items = computed(() => {
       icon: 'store',
     },
     {
-      name: 'touched-android',
-      badge: 'AGPL-3.0 · Android APK',
-      desc: 'Lightweight Android app (touched) for sharing books, shows, and games straight from other apps into your library, with easy self-hosted server switching.',
-      href: 'https://github.com/touched-page/touched-android',
-      docHref: '/guide/android',
-      docLabel: 'Download APK',
-      icon: 'phone',
-    },
-    {
       name: 'mcp',
       badge: 'Apache-2.0 · AI Integration',
       desc: 'Official MCP server connecting your media library, ratings, and private post drafts to Claude Desktop, Cursor, and OpenCode.',
@@ -159,7 +168,16 @@ const items = computed(() => {
       docLabel: 'Read Spec',
       icon: 'braces',
       internal: true,
-      wide: true,
+    },
+    {
+      name: 'feedback',
+      badge: 'Issues & Ideas',
+      desc: 'Found a bug, want support for another site, or have a product suggestion? Share it in our public feedback repository.',
+      href: 'https://github.com/touched-page/feedback',
+      docHref: 'https://github.com/touched-page/feedback/issues',
+      docLabel: 'Open Issue',
+      externalDoc: true,
+      icon: 'feedback',
     },
   ];
 });
@@ -176,7 +194,8 @@ const items = computed(() => {
             <svg v-else-if="item.icon === 'layout'" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
             <svg v-else-if="item.icon === 'puzzle'" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.439 7.85c-.049.322.059.648.289.878l1.568 1.568c.47.47.706 1.087.706 1.704s-.235 1.233-.706 1.704l-1.611 1.611a.98.98 0 0 1-.837.276c-.47-.07-.802-.48-.968-.925a2.501 2.501 0 1 0-3.214 3.214c.446.166.855.497.925.968a.979.979 0 0 1-.276.837l-1.61 1.61a2.404 2.404 0 0 1-1.705.707 2.402 2.402 0 0 1-1.704-.706l-1.568-1.568a1.026 1.026 0 0 0-.877-.29c-.493.074-.84.504-1.02.968a2.5 2.5 0 1 1-3.237-3.237c.464-.18.894-.527.967-1.02a1.026 1.026 0 0 0-.289-.877l-1.568-1.568A2.402 2.402 0 0 1 1.998 12c0-.617.236-1.234.706-1.704L4.23 8.77c.24-.24.581-.353.917-.303.515.077.877.528 1.073 1.01a2.5 2.5 0 1 0 3.259-3.259c-.482-.196-.933-.558-1.01-1.073-.05-.336.062-.676.303-.917l1.525-1.525A2.402 2.402 0 0 1 12 1.998c.617 0 1.234.236 1.704.706l1.568 1.568c.23.23.556.338.877.29.493-.074.84-.504 1.02-.968a2.5 2.5 0 1 1 3.237 3.237c-.464.18-.894.527-.967 1.02Z"/></svg>
             <svg v-else-if="item.icon === 'store'" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
-            <svg v-else-if="item.icon === 'phone'" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            <svg v-else-if="item.icon === 'devices'" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="14" height="10" rx="2"/><line x1="6" y1="18" x2="12" y2="18"/><line x1="9" y1="14" x2="9" y2="18"/><rect x="15" y="9" width="7" height="11" rx="1.5"/><line x1="18.5" y1="17.5" x2="18.51" y2="17.5"/></svg>
+            <svg v-else-if="item.icon === 'feedback'" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
             <svg v-else-if="item.icon === 'mcp'" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>
             <svg v-else width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"/><path d="M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg>
           </span>

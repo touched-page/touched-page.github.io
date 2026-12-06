@@ -47,7 +47,7 @@ hero:
     <div class="tp-pillar-card">
       <h3>先是顺手的个人媒体库</h3>
       <p>
-        就算完全一个人离线使用，它也是一套顺手的个人媒体库与博客：用自己的五档标签打分、按主题整理片单、写评价或带作品卡片的长篇随笔，在站内直接搜索或粘贴几十个常见站点链接即可入库。
+        就算完全一个人离线使用，它也是一套顺手的个人媒体库与博客：用自己的五档标签打分、按主题整理片单、在海报工作室导出排榜图、写评价或带作品卡片的长篇随笔，支持站内直搜、粘贴链接或从公开 Bangumi / AniList 收藏挑选入库。
       </p>
     </div>
     <div class="tp-pillar-card">
@@ -70,7 +70,7 @@ hero:
     <div class="tp-section-eyebrow">开源生态 · AGPL-3.0 & Apache-2.0</div>
     <h2 class="tp-section-title">开放工具与统一协议，自由自建、定制或参与共建。</h2>
     <p class="tp-section-lead">
-      自建个人节点、目录解析 Worker、Vercel 博客模板、可选浏览器扩展、社区规则目录、Android 客户端（<code>touched</code>）、官方 MCP 服务与 <code>touched.json</code> 协议均在 GitHub 公开维护。
+      覆盖五端的 <code>touched</code> 客户端（Windows、macOS、Linux、Android、iOS）、自建个人节点、目录解析 Worker、Vercel 博客模板、可选浏览器扩展、社区规则目录、官方 MCP 服务与 <code>touched.json</code> 协议均在 GitHub 公开维护。
     </p>
   </div>
   <EcosystemGrid locale="zh" />
@@ -81,14 +81,14 @@ hero:
     <div class="tp-cocreate-copy">
       <h2>一起共建</h2>
       <p>
-        用一份简短的 JSON 规则为喜欢的站点补充一键收录，通过 MCP 接入你的 AI 助手，在自己的博客发布 <code>touched.json</code>，或把 <code>touched-node</code> 部署在自己的 NAS 与服务器上。
+        用一份简短的 JSON 规则为喜欢的站点补充一键收录，通过 MCP 接入你的 AI 助手，在自己的博客发布 <code>touched.json</code>，把 <code>touched-node</code> 部署在自己的服务器上，或在 <code>touched-page/feedback</code> 提交问题与想法。
       </p>
     </div>
     <div class="tp-cocreate-actions">
       <a href="/zh/guide/contributing" class="tp-action-link primary">参与共建指南</a>
+      <a href="/zh/guide/app" class="tp-action-link secondary">全平台客户端</a>
       <a href="/zh/guide/mcp" class="tp-action-link secondary">MCP 接入指南</a>
-      <a href="/zh/guide/protocol#在线协议校验与预览演练场" class="tp-action-link secondary">协议演练场</a>
-      <a href="/zh/guide/extension#在线规则包校验与-url-测试器" class="tp-action-link secondary">规则校验器</a>
+      <a href="https://github.com/touched-page/feedback/issues" target="_blank" rel="noopener noreferrer" class="tp-action-link secondary">问题反馈</a>
     </div>
   </div>
 </section>

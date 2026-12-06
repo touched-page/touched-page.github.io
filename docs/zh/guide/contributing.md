@@ -1,6 +1,6 @@
 # 参与共建指南
 
-`touched.page` 采用清晰的分层 **Open-Core** 开源方式：应用仓库（`touched-node`、`catalog-edge`、`extension`、`touched-android`）采用 **AGPL-3.0-only** 并附带 `NOTICE` 署名说明，协议文档、模板、规则商店与 MCP 仓库（`mcp`、`touched-frontend`、`extension-store`、`touched-page.github.io`、`.github`）采用 **Apache-2.0**，全部公开在 **[`github.com/touched-page`](https://github.com/touched-page)**。
+`touched.page` 采用清晰的分层 **Open-Core** 开源方式：应用仓库（`touched-app`、`touched-node`、`catalog-edge`、`extension`）采用 **AGPL-3.0-only** 并附带 `NOTICE` 署名说明，协议文档、模板、规则商店与 MCP 仓库（`mcp`、`touched-frontend`、`extension-store`、`touched-page.github.io`、`.github`）采用 **Apache-2.0**，全部公开在 **[`github.com/touched-page`](https://github.com/touched-page)**。
 
 无论你只有 10 分钟还是有一个周末，下面是最容易直接上手的 **五条共建方向**。
 
@@ -27,8 +27,8 @@
 - 仓库：**[`touched-page/touched-frontend`](https://github.com/touched-page/touched-frontend)**
 - 基于同一套 `TOUCHED_API_KEY` 数据接口，打造不同视觉风格的个人空间主题，或改进 `<touched-work-card>` 外链卡片组件。
 
-### 5. 扩展 `touched-android` 与桌面扩展 `extension`
-- Android 客户端：**[`touched-page/touched-android`](https://github.com/touched-page/touched-android)** — 补充更多读书/影音/播客 App 的分享链接清理规则，优化平板与手势体验。
+### 5. 扩展 `touched-app` 与桌面扩展 `extension`
+- 全平台客户端：**[`touched-page/touched-app`](https://github.com/touched-page/touched-app)** — 优化 Windows、macOS、Linux、Android 与 iOS 体验，支持更多本地游戏启动器，补充更多读书/影音/播客 App 的分享链接清理规则。
 - 桌面浏览器扩展：**[`touched-page/extension`](https://github.com/touched-page/extension)** — 改进多语言标题识别、Firefox/Safari 适配与快捷键。
 
 ---
@@ -37,8 +37,9 @@
 
 完整的架构说明与路线图见 **[系统架构与开源边界](/zh/guide/architecture)**，也可直接在浏览器体验 **[规则校验器](/zh/guide/extension#在线规则包校验与-url-测试器)** 与 **[协议演练场](/zh/guide/protocol#在线协议校验与预览演练场)**。
 
-- **开源应用（`AGPL-3.0-only` + `NOTICE`）**：`touched-node`、`catalog-edge`、`extension`、`touched-android`。
+- **开源应用（`AGPL-3.0-only` + `NOTICE`）**：`touched-app`、`touched-node`、`catalog-edge`、`extension`。
 - **开源协议、模板、规则目录与 MCP（`Apache-2.0` + `NOTICE`）**：`touched-frontend`、`extension-store`、`mcp`、`touched-page.github.io`、`.github`。
+- **公开反馈与建议（`touched-page/feedback`）**：主站 Bug、站点补充与功能建议统一在 **[`touched-page/feedback/issues`](https://github.com/touched-page/feedback/issues)** 收集。
 - **仅托管主站运维（`https://touched.page`）**：多用户反滥用风控、外部登录运营密钥与主站运维部署。
 
 凡是关乎个人数据主权、采集、备份迁移与跨节点订阅的能力，全部开源且支持独立自建。
@@ -51,8 +52,8 @@
 
 1. **保持「评价 + 随笔」两类内容**：公开评价需要打分，随笔需要标题，不增加重复的碎片动态。
 2. **保护隐私与成熟内容**：绝不把成熟封面送入服务端代理缓存，也绝不把私密记录、归档、静音列表或未公开外链暴露到公开接口。
-3. **跨节点读取留在客户端**：外部 `touched.json` 订阅由浏览器直接完成（Android 端侧抓页须拦截本机和内网地址）。
+3. **跨节点读取留在客户端**：外部 `touched.json` 订阅由浏览器直接完成（`touched-app` 端侧抓取须拦截本机和内网地址）。
 4. **直白文案与单色图标**：界面文案保持平实准确，图标统一使用简洁单色线性 SVG，不使用彩色 Emoji。
 5. **同时检查深色与浅色主题**：确保界面改动在两种主题下都清晰协调。
 
-有想法、Bug 反馈或新的站点规则包，欢迎直接在 **[github.com/touched-page](https://github.com/touched-page)** 对应仓库发起 Issue 或 Pull Request。
+产品问题与功能建议欢迎前往 **[`touched-page/feedback`](https://github.com/touched-page/feedback/issues)** 发起 Issue；提交代码或规则 PR 请直接前往 **[github.com/touched-page](https://github.com/touched-page)** 对应仓库。

@@ -18,7 +18,7 @@ description: 了解 touched.page 的整体结构、数据模型、透明 Open-Co
 - **采集与目录层**：
   1. **浏览器直连开放目录**：`/works/search` 直接在浏览器中查询 Bangumi、VNDB、iTunes / Apple Music、Google Books 与 AniList 等开放接口（并支持本地填写个人 TMDB / OMDb 密钥）。
   2. **独立目录解析 Worker（[`touched-page/catalog-edge`](https://github.com/touched-page/catalog-edge)）**：轻量 Cloudflare Worker，负责多源公开目录搜索以及数十个常见站点的粘贴链接元数据提取，仅返回结构化 JSON，遇到登录墙或人机验证时直接停止。
-  3. **可选伴侣客户端**：[`touched-page/extension`](https://github.com/touched-page/extension)（搭配 [`extension-store`](https://github.com/touched-page/extension-store)）、[`touched-page/touched-android`](https://github.com/touched-page/touched-android) 与 [`touched-page/mcp`](https://github.com/touched-page/mcp)，分别负责需登录站点与浏览时一键收录、手机系统分享入库以及 AI 助手接入。
+  3. **可选伴侣客户端**：[`touched-page/touched-app`](https://github.com/touched-page/touched-app)（覆盖 Windows、macOS、Linux、Android、iOS 的全平台客户端）、[`touched-page/extension`](https://github.com/touched-page/extension)（搭配 [`extension-store`](https://github.com/touched-page/extension-store)）与 [`touched-page/mcp`](https://github.com/touched-page/mcp)，分别负责离线阅读与本地游戏扫描、移动端系统分享入库、需登录站点一键收录以及 AI 助手接入。
   4. **核心服务不外发目录请求**：核心应用服务端不对外请求外部目录接口，让离线自建节点保持干净轻量。
 - **个人节点与实时更新**：[`touched-page/touched-node`](https://github.com/touched-page/touched-node) 单容器运行，默认自带本地数据库（也可切换外接 PostgreSQL），可按需搭配自己的 `catalog-edge` Worker，或在 `/cloud` 可选同步免费主站账号。在主站浏览本人空间时，来自扩展、手机或 MCP 的新记录会自动局部刷新，不打断正在进行的输入或排榜。
 - **开放协议与数据迁移**：公开空间输出带跨域许可的 `touched.json`（`touched.page/v1`）与标准 RSS；所有者随时导出 `following.opml`、`following.json` 与全量备份 `touched.page/backup/v1`。我们采用直观可编辑的状态快照模型，让改档、切私密和撤回即刻生效，无需普通用户管理私钥，同时预留面向未来的签名扩展位。
@@ -43,7 +43,7 @@ description: 了解 touched.page 的整体结构、数据模型、透明 Open-Co
 
 ### 个人定制与公共目录共治
 - **个人覆盖信息**：你可以在自己已入库作品的「媒体」编辑页自定义显示标题、分类、作者、发行年份、封面、背景与成熟内容标记，仅在本人空间与主题页生效，不影响公共作品页。
-- **社区共识维护**：合资格成员可以通过多数共识改善公共封面、标题、分类、成熟内容标记与多来源合并，所有变更都保留可逆修订记录，随时可以回退。
+- **社区共识维护**：合资格成员可以通过多数共识改善公共封面、标题、分类、成熟内容标记与多来源合并，所有变更都保留可逆修订记录，随时可以回退。完整通俗说明见 **[社区如何共同维护作品库](https://touched.page/docs/community-workdb)**。
 - **清理与拆分**：移出个人库时，不再被引用的纯个人条目会自动清理，而带认证来源的作品会保持原链接可达并在再次添加时无缝复用；拆分合并来源时会准确恢复各来源原本的提取信息。
 
 ---
@@ -57,7 +57,7 @@ description: 了解 touched.page 的整体结构、数据模型、透明 Open-Co
 | **`touched-node`** | **AGPL-3.0-only + NOTICE** | 完整单人个人媒体库、博客、五档排榜、海报导出、本地数据库或 PostgreSQL、云端同步、节点直连、内置 `/mcp` 与全量备份恢复 | 保证个人数据终身自治与离线独立运行 |
 | **`catalog-edge`** | **AGPL-3.0-only + NOTICE** | 独立 Cloudflare Worker，负责粘贴链接解析与公开目录搜索 | 保持核心服务干净轻量，解析逻辑完全公开可审计 |
 | **`extension`** | **AGPL-3.0-only + NOTICE** | 可选 Chrome / Edge 扩展、内置入门规则包与纯 JSON 规则引擎 | 采集逻辑透明，方便任何人扩展支持站点 |
-| **`touched-android`** | **AGPL-3.0-only + NOTICE** | Android 薄壳客户端（`touched`）、系统分享入库、端侧元数据提取与节点切换 | 权限极简透明（仅需 `INTERNET`），原生支持自建节点 |
+| **`touched-app`** | **AGPL-3.0-only + NOTICE** | 覆盖五端的统一客户端（`touched`：Windows、macOS、Linux、Android、iOS），支持离线只读库、本机游戏扫描与启动、Android 系统分享入库、本地海报导出、应用内更新与节点切换 | 保证桌面与移动端客户端完全开源透明，并原生支持自建节点 |
 | **`touched-frontend`** | **Apache-2.0 + NOTICE** | Vercel 零数据库博客与媒体库模板 + 独立 `<touched-work-card>` 卡片组件 | 让独立域名与页面风格完全自由定制 |
 | **`extension-store`** | **Apache-2.0 + NOTICE** | 社区纯 JSON 站点规则目录与自动校验脚本 | 任何人都能用简短 PR 添加新站点 |
 | **`mcp`** | **Apache-2.0 + NOTICE** | 官方 MCP 服务（远程 `/mcp` + 本地 CLI），提供 12 个工具并强制私密草稿 | 让 AI 安全读取真实品味，不绑定特定平台 |
@@ -87,7 +87,7 @@ description: 了解 touched.page 的整体结构、数据模型、透明 Open-Co
 | **开放格式 `touched.json v1`** | 已上线 | 开发 Astro / Hugo 插件或 Go / Rust / Python 适配器（可用 [协议演练场](/zh/guide/protocol#在线协议校验与预览演练场) 检验） |
 | **`touched-frontend` 与作品卡片** | 已上线 | 设计新风格的独立前端主题或改进卡片组件 |
 | **官方 MCP 服务** | 已上线 | 分享跨媒介荐片、读书清单工作流与实用提示词（见 [MCP 指南](/zh/guide/mcp)） |
-| **Android 客户端（`touched`）** | 进行中 | 为更多读书、影音、播客 App 补充分享链接清理规则 |
+| **全平台客户端（`touched`）** | 已上线 | 完善 Windows、macOS、Linux、Android、iOS 细节，补充更多本地游戏启动器与分享链接清理规则（见 [客户端指南](/zh/guide/app)） |
 | **数据导入迁移工具** | 开放认领 | 编写离线脚本，把豆瓣、Steam、Letterboxd、Goodreads、Bangumi 历史记录转换为 `touched.page/backup/v1` |
 
-想一起动手？请查看 **[参与共建指南](/zh/guide/contributing)**，或直接在浏览器体验 **[协议演练场](/zh/guide/protocol#在线协议校验与预览演练场)** 与 **[规则校验器](/zh/guide/extension#在线规则包校验与-url-测试器)**。
+想一起动手？请查看 **[参与共建指南](/zh/guide/contributing)**，遇到问题或有功能想法欢迎前往 **[`touched-page/feedback`](https://github.com/touched-page/feedback/issues)**，或直接在浏览器体验 **[协议演练场](/zh/guide/protocol#在线协议校验与预览演练场)** 与 **[规则校验器](/zh/guide/extension#在线规则包校验与-url-测试器)**。

@@ -14,7 +14,7 @@
 
 1. 访问 **[https://touched.page/login](https://touched.page/login)** 登录。
 2. 首次登录时自主设定独立的 `@handle` 与显示名；系统不会复制你的外部账号资料，你也可以在 `/settings` 选择新入库作品默认公开还是私密。
-3. 无需先装任何扩展即可添加作品：点击媒体库里的 **`+`**（或访问 **`/works/search`**），直接粘贴数十个常见游戏、影视、动画、书籍与音乐站点的链接，或直接站内搜索（完整站点与能力清单见 **[支持站点](/zh/guide/supported-sites)**）。手机端可在 **`/share`** 粘贴链接，也可按需安装 **[浏览器扩展](/zh/guide/extension)** 与 **[Android 客户端（`touched`）](/zh/guide/android)** 方便随时一键记录。
+3. 无需先装任何扩展即可添加作品：点击媒体库里的 **`+`**（或访问 **`/works/search`**），直接粘贴数十个常见游戏、影视、动画、书籍与音乐站点的链接（含 Xbox 与 NeoDB）、站内搜索，或点击 **从外站挑选** 浏览并导入自己的公开 **Bangumi / AniList** 收藏（完整站点见 **[支持站点](/zh/guide/supported-sites)**）。手机端可在 **`/share`** 粘贴链接，也可按需安装 **[浏览器扩展](/zh/guide/extension)** 与覆盖五端的 **[`touched` 客户端](/zh/guide/app)**（Windows、macOS、Linux、Android、iOS）。
 4. 回到首页 `/` 即可看到带清晰推荐理由的动态流（顶部随时可一键关闭个性化），或进入自己的 **`库`** 整理自定义主题与五档排榜。
 
 ---

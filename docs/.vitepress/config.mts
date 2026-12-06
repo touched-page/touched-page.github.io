@@ -11,6 +11,9 @@ export default defineConfig({
   appearance: true,
   sitemap: {
     hostname: HOSTNAME,
+    transformItems(items) {
+      return items.filter(item => !/(^|\/)guide\/android$/.test(item.url));
+    },
   },
 
   head: [
@@ -117,11 +120,11 @@ export default defineConfig({
           {
             text: 'Self-Hosting & Clients',
             items: [
+              { text: 'Desktop & Mobile App (touched)', link: '/guide/app' },
               { text: 'Self-Hosting touched-node', link: '/guide/self-hosting' },
               { text: 'AI & MCP Server', link: '/guide/mcp' },
               { text: 'Extension & Rule Store', link: '/guide/extension' },
               { text: 'Custom Frontend & Embeds', link: '/guide/frontend' },
-              { text: 'Android Thin-Shell', link: '/guide/android' },
             ],
           },
           {
@@ -139,7 +142,7 @@ export default defineConfig({
         },
         footer: {
           message: 'Open-core ecosystem under AGPL-3.0 (apps) & Apache-2.0 (protocol / SDKs). Built around works, writing, and data sovereignty.',
-          copyright: 'touched.page · <a href="https://touched.page">touched.page</a> · <a href="https://github.com/touched-page">GitHub</a>',
+          copyright: 'touched.page · <a href="https://touched.page">touched.page</a> · <a href="https://github.com/touched-page">GitHub</a> · <a href="https://github.com/touched-page/feedback/issues">Feedback</a>',
         },
         docFooter: {
           prev: 'Previous',
@@ -182,11 +185,11 @@ export default defineConfig({
           {
             text: '自建与多端客户端',
             items: [
+              { text: '全平台客户端（touched）', link: '/zh/guide/app' },
               { text: '自建 touched-node', link: '/zh/guide/self-hosting' },
               { text: 'AI 与 MCP 接入', link: '/zh/guide/mcp' },
               { text: '浏览器扩展与规则商店', link: '/zh/guide/extension' },
               { text: '自定义前端与外链卡片', link: '/zh/guide/frontend' },
-              { text: 'Android 薄壳客户端', link: '/zh/guide/android' },
             ],
           },
           {
@@ -204,7 +207,7 @@ export default defineConfig({
         },
         footer: {
           message: 'Open-Core 开源生态（应用 AGPL-3.0 · 协议与工具 Apache-2.0）· 让人们在作品和文字之间相遇',
-          copyright: 'touched.page · <a href="https://touched.page">访问主站</a> · <a href="https://github.com/touched-page">GitHub</a>',
+          copyright: 'touched.page · <a href="https://touched.page">访问主站</a> · <a href="https://github.com/touched-page">GitHub</a> · <a href="https://github.com/touched-page/feedback/issues">问题反馈</a>',
         },
         docFooter: {
           prev: '上一页',

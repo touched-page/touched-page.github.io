@@ -49,7 +49,7 @@
 
 - **可带走、可直连**：敏感封面直接由浏览器加载并本地模糊，不经服务器缓存也不泄露到分享缩略图；每个公开空间自动提供标准 `touched.json` 与 RSS；随时支持全量 JSON 与 OPML 备份恢复；浏览器可直接读取同好自建的独立节点。
 - **轻快可编辑的状态**：个人媒体库需要随时改档、切私密与撤回，不要求普通用户为了记一本书去管理私钥。
-- **清晰的开源边界**：多用户发现与公共作品库运维由托管主站承担；凡是关乎个人拥有权、采集、呈现、自建与 AI 接入的组件（`touched-node`、`catalog-edge`、`extension`、`touched-android`、`touched-frontend`、`extension-store`、`mcp` 与 `touched.json`）均以 AGPL-3.0 或 Apache-2.0 协议开源。
+- **清晰的开源边界**：多用户发现与公共作品库运维由托管主站承担；凡是关乎个人拥有权、采集、呈现、自建与 AI 接入的组件（`touched-app`、`touched-node`、`catalog-edge`、`extension`、`touched-frontend`、`extension-store`、`mcp` 与 `touched.json`）均以 AGPL-3.0 或 Apache-2.0 协议开源。
 
 ---
 

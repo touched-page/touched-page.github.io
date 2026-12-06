@@ -29,8 +29,10 @@
 
 点击媒体库顶部的 **`+`** 或打开 **`/works/search`**，即可在同一界面粘贴作品链接或检索站内与公开目录：
 
-- **粘贴链接自动填表**：支持数十个常见游戏、影视、动画、书籍、音乐与播客站点（如 Steam、GOG、Bangumi、VNDB、IMDb、TMDB、AniList、MAL、Letterboxd、Open Library、Goodreads、起点、微信读书、BookWalker、Apple Music、MusicBrainz、Spotify、Bandcamp 与播客 RSS），自动解析标题、封面、作者与年份。如果目标站点要求登录或开启人机验证，页面会如实提示，方便改用可选浏览器扩展收录。
+- **粘贴链接自动填表**：支持数十个常见游戏、影视、动画、书籍、音乐与播客站点（如 Steam、Xbox、GOG、NeoDB、Bangumi、VNDB、IMDb、TMDB、AniList、MAL、Letterboxd、Open Library、Goodreads、起点、微信读书、BookWalker、Apple Music、MusicBrainz、Spotify、Bandcamp 与播客 RSS），自动解析标题、封面、作者与年份。如果目标站点要求登录或开启人机验证，页面会如实提示，方便改用可选浏览器扩展收录。
 - **站内多源搜索**：同时检索本地库与多个公开书影音游目录（也可在本地浏览器填写自己的 TMDB 或 OMDb 密钥扩展影视搜索）。
+- **从 Bangumi / AniList 公开收藏挑选**：点击 **从外站挑选** 输入公开用户名，按高分优先或全部浏览、自动区分未入库与已在库中，挑出真正想保留的作品再入库。
+- **桌面端本机游戏扫描**：在桌面端 **[`touched` 客户端](/zh/guide/app)** 里可直接只读扫描本机已安装的 Steam、GOG 与 Epic 游戏，一键补齐未入库条目，并在库里直接启动游戏。
 - **一键入库或关联已有**：点击 **`+ 入库`** 添加新条目，或点击 **`关联已有`** 把新平台的页面合并到你库里已有的同一部作品。各平台具体支持「站内直搜」「粘贴链接」还是「浏览器扩展」见 **[支持站点](/zh/guide/supported-sites)**。
 
 <img src="/screenshots/zh/url-extract-light.png" alt="在搜索页粘贴作品链接自动解析（浅色）" class="tp-only-light-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
@@ -60,7 +62,7 @@
 
 ### 桌面端
 - **双栏个人媒体库**：左侧按评价、主题或时间快速分组，右侧舒适浏览封面、状态、标签与多平台链接，归档区单独收在底部。
-- **自定义个人封面与信息**：在自己已入库作品的编辑页「媒体」栏（`/@:handle/works/:id/edit?tab=media`），可以单独修改显示标题、分类、作者、发行年份、成熟内容标记，或在多个来源封面中挑选自己喜欢的版本——只影响你的个人空间，不会覆盖公共作品信息。也支持在库内合并重复条目（可撤销）或拆分来源。
+- **自定义个人封面与信息**：在自己已入库作品的编辑页「媒体」栏（`/@:handle/works/:id/edit?tab=media`），可以单独修改显示标题、分类、作者、发行年份、成熟内容标记，或在多个来源封面中挑选自己喜欢的版本——只影响你的个人空间，不会覆盖公共作品信息。也支持在库内合并重复条目（可撤销）或拆分来源。完整说明见 **[社区如何共同维护作品库](https://touched.page/docs/community-workdb)**。
 
 <img src="/screenshots/zh/work-edit-meta-light.png" alt="自定义作品个人封面与详细信息（浅色）" class="tp-only-light-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
 <img src="/screenshots/zh/work-edit-meta-dark.png" alt="自定义作品个人封面与详细信息（深色）" class="tp-only-dark-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
@@ -70,7 +72,7 @@
 
 ### 手机端
 - **顺手的移动端框架**：底部悬浮导航、简洁单行工具栏、完整片名不截断的无外框细线列表与私密锁标。
-- **快速分享页（`/share`）**：在手机浏览器或 Android 客户端粘贴/分享作品链接，几秒内自动识别并选档入库。
+- **快速分享页（`/share`）**：在手机浏览器或 **[`touched` 客户端](/zh/guide/app)** 粘贴/分享作品链接，几秒内自动识别并选档入库。
 - **分组设置页**：手机设置页按「资料与评价」「扩展与密钥」「数据与协议」「应用与账号」四组收纳，点选进入对应子页。
 
 ---
@@ -79,4 +81,4 @@
 
 - **分享主题页（`/t/:topicId`）**：每个自定义主题都有独立的歌单式分享页，自动用安全封面拼出头图，支持无刷新切换 **列表 | 排榜**，并可设为 **公开**、**仅凭链接** 或 **私密**。
 - **五档排榜墙**：支持为整座媒体库或单个主题拖拽排榜，桌面端悬停封面可快速查看短评与状态并调节封面大小，手机端自动切换为清晰的三列海报画廊。
-- **海报工作室（`/@handle/poster`）**：导出高清 PNG 排榜或作品海报，默认自动模糊或隐藏敏感封面。
+- **海报工作室（`/@handle/poster`）**：导出高清 PNG 排榜或作品海报，默认自动模糊或隐藏敏感封面；在 **[`touched` 客户端](/zh/guide/app)** 内可直接在设备本地读取封面完成完整导出，无需经过服务端图片代理。

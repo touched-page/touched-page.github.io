@@ -2,7 +2,7 @@
 
 [`touched-page/touched-node`](https://github.com/touched-page/touched-node)（`AGPL-3.0-only` + `NOTICE`）是 `touched.page` 官方开源的单人个人媒体库、博客与开放协议节点。
 
-它提供多架构 Docker 镜像（`ghcr.io/touched-page/touched-node:latest`，支持 `linux/amd64` 与 `linux/arm64`），默认自带本地数据库——无需额外部署 PostgreSQL，也不需要第三方登录。开箱支持浏览器扩展、Android 客户端、内置 `/mcp` 服务、可选 `catalog-edge` 目录解析以及可选云端同步。
+它提供多架构 Docker 镜像（`ghcr.io/touched-page/touched-node:latest`，支持 `linux/amd64` 与 `linux/arm64`），默认自带本地数据库——无需额外部署 PostgreSQL，也不需要第三方登录。开箱支持浏览器扩展、覆盖五端的 **[`touched` 客户端](/zh/guide/app)**（Windows、macOS、Linux、Android、iOS）、内置 `/mcp` 服务、可选 `catalog-edge` 目录解析以及可选云端同步。
 
 <img src="/screenshots/zh/node-cloud-light.png" alt="touched-node 云端同步与独立节点状态（浅色）" class="tp-only-light-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
 <img src="/screenshots/zh/node-cloud-dark.png" alt="touched-node 云端同步与独立节点状态（深色）" class="tp-only-dark-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />

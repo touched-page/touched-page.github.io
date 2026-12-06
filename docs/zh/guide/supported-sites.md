@@ -39,6 +39,8 @@ PC 与主机游戏商店、视觉小说与 Galgame 数据库、桌游目录与�
 | 站点 | 站内直搜 | 粘贴链接 | 浏览器扩展 |
 | --- | --- | --- | --- |
 | <span class="tp-site-name">Steam</span><span class="tp-site-sub">PC 游戏商店 · store.steampowered.com</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-ext">内置</span> |
+| <span class="tp-site-name">Xbox 商店</span><span class="tp-site-sub">Xbox 与 PC 游戏 · xbox.com</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-pack">入门包</span> |
+| <span class="tp-site-name">NeoDB</span><span class="tp-site-sub">跨媒介目录（游戏）· neodb.social</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-pack">入门包</span> |
 | <span class="tp-site-name">IGDB</span><span class="tp-site-sub">PC、主机与独立游戏资料库 · igdb.com</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-pack">入门包</span> |
 | <span class="tp-site-name">GOG</span><span class="tp-site-sub">PC 与经典游戏商店 · gog.com</span> | <span class="tp-cap tp-cap-lang">英文搜</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">VNDB</span><span class="tp-site-sub">视觉小说多语言数据库 · vndb.org</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-ext">内置</span> |
@@ -69,6 +71,7 @@ PC 与主机游戏商店、视觉小说与 Galgame 数据库、桌游目录与�
 | <span class="tp-site-name">TMDB</span><span class="tp-site-sub">电影与剧集 · themoviedb.org（支持在 /settings 填入本机令牌）</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-ext">内置</span> |
 | <span class="tp-site-name">IMDb</span><span class="tp-site-sub">全球电影与剧集 · imdb.com（可选在 /settings 填入本机 OMDb 密钥）</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-ext">内置</span> |
 | <span class="tp-site-name">豆瓣电影</span><span class="tp-site-sub">电影、剧集、纪录片与动画 · movie.douban.com</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-note">支持*</span> | <span class="tp-cap tp-cap-ext">内置</span> |
+| <span class="tp-site-name">NeoDB</span><span class="tp-site-sub">电影、剧集与动画 · neodb.social</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-pack">入门包</span> |
 | <span class="tp-site-name">Bangumi</span><span class="tp-site-sub">动画、剧场版与三次元剧集 · bgm.tv</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-ext">内置</span> |
 | <span class="tp-site-name">AniList</span><span class="tp-site-sub">动画与剧场版 · anilist.co</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">MyAnimeList</span><span class="tp-site-sub">动画条目页 · myanimelist.net</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-pack">入门包</span> |
@@ -88,6 +91,7 @@ PC 与主机游戏商店、视觉小说与 Galgame 数据库、桌游目录与�
 | 站点 | 站内直搜 | 粘贴链接 | 浏览器扩展 |
 | --- | --- | --- | --- |
 | <span class="tp-site-name">豆瓣读书</span><span class="tp-site-sub">图书与漫画 · book.douban.com</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-note">支持*</span> | <span class="tp-cap tp-cap-ext">内置</span> |
+| <span class="tp-site-name">NeoDB</span><span class="tp-site-sub">图书与版本 · neodb.social</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-pack">入门包</span> |
 | <span class="tp-site-name">微信读书</span><span class="tp-site-sub">中文电子书 · weread.qq.com</span> | <span class="tp-cap tp-cap-lang">中文搜</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-pack">入门包</span> |
 | <span class="tp-site-name">起点中文网</span><span class="tp-site-sub">中文网络小说 · book.qidian.com</span> | <span class="tp-cap tp-cap-lang">中文搜</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-pack">入门包</span> |
 | <span class="tp-site-name">Google Books</span><span class="tp-site-sub">全球图书目录 · books.google.com（可选在 /settings 填个人密钥）</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
@@ -150,6 +154,7 @@ PC 与主机游戏商店、视觉小说与 Galgame 数据库、桌游目录与�
 | <span class="tp-site-name">Apple Music</span><span class="tp-site-sub">专辑与原声带 · music.apple.com</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Apple Podcasts</span><span class="tp-site-sub">播客节目 · podcasts.apple.com</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">MusicBrainz</span><span class="tp-site-sub">开放音乐与专辑资料库 · musicbrainz.org</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-pack">入门包</span> |
+| <span class="tp-site-name">NeoDB</span><span class="tp-site-sub">专辑与播客 · neodb.social</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-pack">入门包</span> |
 | <span class="tp-site-name">豆瓣音乐</span><span class="tp-site-sub">专辑与单曲 · music.douban.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">支持*</span> | <span class="tp-cap tp-cap-ext">内置</span> |
 | <span class="tp-site-name">Bangumi</span><span class="tp-site-sub">动画与游戏原声带 · bgm.tv</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-yes">支持</span> | <span class="tp-cap tp-cap-ext">内置</span> |
 | <span class="tp-site-name">RateYourMusic</span><span class="tp-site-sub">专辑与发行版本 · rateyourmusic.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">支持*</span> | <span class="tp-cap tp-cap-pack">入门包</span> |
@@ -163,8 +168,8 @@ PC 与主机游戏商店、视觉小说与 Galgame 数据库、桌游目录与�
 
 </div>
 
-::: tip 跨媒介百科页面
-除了上面四类垂直网站，直接粘贴 **维基百科（Wikipedia）** 或 **Wikidata** 的词条链接，也能自动读取标题、封面与媒介分类；**萌娘百科** 也已作为受认可站点支持（若遇到人机验证，改用浏览器扩展或手动补填即可）——找不到商店页的老作品或冷门作品用它们很顺手。
+::: tip 跨媒介百科页面与外站收藏挑选
+除了上面四类垂直网站，直接粘贴 **维基百科（Wikipedia）** 或 **Wikidata** 的词条链接，也能自动读取标题、封面与媒介分类；**萌娘百科** 也已作为受认可站点支持（若遇到人机验证，改用浏览器扩展或手动补填即可）——找不到商店页的老作品或冷门作品用它们很顺手。在 `/works/search` 中还可以直接从公开的 **Bangumi** 或 **AniList** 收藏挑选入库，或在桌面端 **[`touched` 客户端](/zh/guide/app)** 里扫描本机已安装的 **Steam / GOG / Epic** 游戏。
 :::
 
 ## 常见问题

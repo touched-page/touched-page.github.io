@@ -39,6 +39,8 @@ PC and console storefronts, visual novel databases, board game catalogs, and mul
 | Site | Direct Search | Paste a Link | Extension |
 | --- | --- | --- | --- |
 | <span class="tp-site-name">Steam</span><span class="tp-site-sub">PC games · store.steampowered.com</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-ext">Built-in</span> |
+| <span class="tp-site-name">Xbox Store</span><span class="tp-site-sub">Xbox & PC console games · xbox.com</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-pack">Starter Pack</span> |
+| <span class="tp-site-name">NeoDB</span><span class="tp-site-sub">Cross-media catalog (games) · neodb.social</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-pack">Starter Pack</span> |
 | <span class="tp-site-name">IGDB</span><span class="tp-site-sub">PC, console, and indie games · igdb.com</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-pack">Starter Pack</span> |
 | <span class="tp-site-name">GOG</span><span class="tp-site-sub">PC and classic games · gog.com</span> | <span class="tp-cap tp-cap-lang">English</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">VNDB</span><span class="tp-site-sub">Visual novels with multilingual titles · vndb.org</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-ext">Built-in</span> |
@@ -69,6 +71,7 @@ Movies, TV dramas, documentaries, anime series, and film databases.
 | <span class="tp-site-name">TMDB</span><span class="tp-site-sub">Movies and TV series · themoviedb.org (optional local token in /settings)</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-ext">Built-in</span> |
 | <span class="tp-site-name">IMDb</span><span class="tp-site-sub">Global movies and TV · imdb.com (optional local OMDb key in /settings)</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-ext">Built-in</span> |
 | <span class="tp-site-name">Douban Movies</span><span class="tp-site-sub">Movies, TV dramas, and anime · movie.douban.com</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-note">Yes*</span> | <span class="tp-cap tp-cap-ext">Built-in</span> |
+| <span class="tp-site-name">NeoDB</span><span class="tp-site-sub">Movies, TV series, and anime · neodb.social</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-pack">Starter Pack</span> |
 | <span class="tp-site-name">Bangumi</span><span class="tp-site-sub">Anime, films, and live-action shows · bgm.tv</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-ext">Built-in</span> |
 | <span class="tp-site-name">AniList</span><span class="tp-site-sub">Anime series and films · anilist.co</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">MyAnimeList</span><span class="tp-site-sub">Anime pages · myanimelist.net</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-pack">Starter Pack</span> |
@@ -88,6 +91,7 @@ Books, comics, manga, light novels, and web fiction across Chinese, Japanese, Ko
 | Site | Direct Search | Paste a Link | Extension |
 | --- | --- | --- | --- |
 | <span class="tp-site-name">Douban Books</span><span class="tp-site-sub">Books and comics · book.douban.com</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-note">Yes*</span> | <span class="tp-cap tp-cap-ext">Built-in</span> |
+| <span class="tp-site-name">NeoDB</span><span class="tp-site-sub">Books and editions · neodb.social</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-pack">Starter Pack</span> |
 | <span class="tp-site-name">WeRead</span><span class="tp-site-sub">Chinese e-books · weread.qq.com</span> | <span class="tp-cap tp-cap-lang">Chinese</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-pack">Starter Pack</span> |
 | <span class="tp-site-name">Qidian</span><span class="tp-site-sub">Chinese web novels · book.qidian.com</span> | <span class="tp-cap tp-cap-lang">Chinese</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-pack">Starter Pack</span> |
 | <span class="tp-site-name">Google Books</span><span class="tp-site-sub">Global book catalog · books.google.com (optional local key in /settings)</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
@@ -150,6 +154,7 @@ Albums, soundtracks, independent releases, and podcasts.
 | <span class="tp-site-name">Apple Music</span><span class="tp-site-sub">Albums and soundtracks · music.apple.com</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">Apple Podcasts</span><span class="tp-site-sub">Podcasts and shows · podcasts.apple.com</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap-none">—</span> |
 | <span class="tp-site-name">MusicBrainz</span><span class="tp-site-sub">Open album and release catalog · musicbrainz.org</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-pack">Starter Pack</span> |
+| <span class="tp-site-name">NeoDB</span><span class="tp-site-sub">Albums and podcasts · neodb.social</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-pack">Starter Pack</span> |
 | <span class="tp-site-name">Douban Music</span><span class="tp-site-sub">Albums and singles · music.douban.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">Yes*</span> | <span class="tp-cap tp-cap-ext">Built-in</span> |
 | <span class="tp-site-name">Bangumi</span><span class="tp-site-sub">Soundtracks and game/anime albums · bgm.tv</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-yes">Yes</span> | <span class="tp-cap tp-cap-ext">Built-in</span> |
 | <span class="tp-site-name">RateYourMusic</span><span class="tp-site-sub">Album releases · rateyourmusic.com</span> | <span class="tp-cap-none">—</span> | <span class="tp-cap tp-cap-note">Yes*</span> | <span class="tp-cap tp-cap-pack">Starter Pack</span> |
@@ -163,8 +168,8 @@ Albums, soundtracks, independent releases, and podcasts.
 
 </div>
 
-::: tip Cross-media encyclopedias
-Pasting a link from **Wikipedia** or **Wikidata** also fills in title, cover, and category automatically—useful for older, regional, or cross-media works without an active store page. **Moegirlpedia** is also recognized (use the browser extension or manual fill if bot checks appear).
+::: tip Cross-media encyclopedias & shelf picking
+Pasting a link from **Wikipedia** or **Wikidata** also fills in title, cover, and category automatically—useful for older, regional, or cross-media works without an active store page. **Moegirlpedia** is also recognized (use the browser extension or manual fill if bot checks appear). You can also pick favorites from a public **Bangumi** or **AniList** shelf directly inside `/works/search`, or scan installed **Steam**, **GOG**, and **Epic** games with the desktop **[`touched` app](/guide/app)**.
 :::
 
 ## Frequently Asked Questions

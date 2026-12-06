@@ -20,7 +20,7 @@ The **[`touched-page/extension`](https://github.com/touched-page/extension)** br
 Open the **Site Rules** panel inside the extension to browse the built-in **Rule Store**, backed by **[`touched-page/extension-store`](https://github.com/touched-page/extension-store)**:
 
 - Loads `https://raw.githubusercontent.com/touched-page/extension-store/main/registry.json` (and falls back automatically to your server's `/api/extension/rules/starter.json` if GitHub is unreachable).
-- **Starter Pack**: Covers Letterboxd, MyAnimeList (anime & manga), Goodreads, HowLongToBeat, TapTap, IGDB, Qidian, TMDB (movies & TV), Bilibili Bangumi, WeRead, RateYourMusic, and MusicBrainz out of the box.
+- **Starter Pack**: Covers Xbox, NeoDB, Letterboxd, MyAnimeList (anime & manga), Goodreads, HowLongToBeat, TapTap, IGDB, Qidian, TMDB (movies & TV), Bilibili Bangumi, WeRead, RateYourMusic, and MusicBrainz out of the box.
 - You can also subscribe to any HTTPS raw JSON rule pack URL or import local JSON directly.
 
 ---

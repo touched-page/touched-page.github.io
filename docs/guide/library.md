@@ -29,8 +29,10 @@ Rename all five labels globally in `/settings`, or set custom labels for any ind
 
 Click **`+`** in your Library toolbar or open **`/works/search`** to paste a link or search catalogs together:
 
-- **Paste a link to prefill**: Paste a URL from dozens of game, film, anime, book, music, and podcast sites (Steam, GOG, Bangumi, VNDB, IMDb, TMDB, AniList, MAL, Letterboxd, Open Library, Goodreads, Qidian, WeRead, BookWalker, Apple Music, MusicBrainz, Spotify, Bandcamp, Podcast RSS, and more) to fill title, cover, creator, and year automatically. If a site blocks automated previews or requires login, the app tells you clearly so you can use the optional browser extension instead.
+- **Paste a link to prefill**: Paste a URL from dozens of game, film, anime, book, music, and podcast sites (Steam, Xbox, GOG, NeoDB, Bangumi, VNDB, IMDb, TMDB, AniList, MAL, Letterboxd, Open Library, Goodreads, Qidian, WeRead, BookWalker, Apple Music, MusicBrainz, Spotify, Bandcamp, Podcast RSS, and more) to fill title, cover, creator, and year automatically. If a site blocks automated previews or requires login, the app tells you clearly so you can use the optional browser extension instead.
 - **Search public catalogs**: Search your local library alongside multiple open game, book, film, anime, music, and podcast catalogs from one search bar (plus optional personal TMDB or OMDb keys stored locally in your browser).
+- **Pick from Bangumi or AniList shelves**: Enter a public Bangumi or AniList username in **Pick from shelf** to browse top-rated or full lists, filter out works already in your library, and add picks without bulk clutter.
+- **Scan installed desktop games**: Inside the desktop **[`touched` app](/guide/app)**, run a read-only scan of installed Steam, GOG, and Epic games to add missing titles in one place and launch installed games directly from your library.
 - **Add or link existing**: Click **`+ Add`** to save a new work, or **`Link existing`** to attach another platform page onto a work already in your library. For the full breakdown of which platforms support direct search, link pasting, or one-click extension capture, see **[Supported Sites](/guide/supported-sites)**.
 
 <img src="/screenshots/en/url-extract-light.png" alt="Pasting a work link on /works/search (Light)" class="tp-only-light-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
@@ -60,7 +62,7 @@ On **`/works/:id`**, the work header sits above switchable **Reviews** and **Pos
 
 ### Desktop
 - **Two-column workbench**: Browse your library on the left by rating, topic, or date while viewing covers, notes, tags, and verified platform links on the right, with archived items tucked quietly at the bottom.
-- **Personal covers and details**: In the Media tab of your work editor (`/@:handle/works/:id/edit?tab=media`), you can customize the display title, category, creator, release year, mature-content setting, or pick your favorite cover across linked sources—affecting only your own space without overwriting shared public entries. You can also merge duplicate items in your library (with undo) or split linked sources cleanly.
+- **Personal covers and details**: In the Media tab of your work editor (`/@:handle/works/:id/edit?tab=media`), you can customize the display title, category, creator, release year, mature-content setting, or pick your favorite cover across linked sources—affecting only your own space without overwriting shared public entries. You can also merge duplicate items in your library (with undo) or split linked sources cleanly. Read the plain-language **[How the Community Curates the Catalog](https://touched.page/docs/community-workdb)** guide for details.
 
 <img src="/screenshots/en/work-edit-meta-light.png" alt="Customizing personal cover and work details (Light)" class="tp-only-light-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
 <img src="/screenshots/en/work-edit-meta-dark.png" alt="Customizing personal cover and work details (Dark)" class="tp-only-dark-block" style="border-radius:12px;border:1px solid var(--tp-doc-frame-bezel);margin:16px 0;" />
@@ -70,7 +72,7 @@ On **`/works/:id`**, the work header sits above switchable **Reviews** and **Pos
 
 ### Mobile
 - **App-like mobile shell**: A floating bottom navigation bar, quick single-row toolbar, clean borderless list rows with untruncated titles, and private lock indicators.
-- **Quick link sharing (`/share`)**: Paste or share links directly on mobile to prefill details and save in seconds.
+- **Quick link sharing (`/share`)**: Paste links in any mobile browser—or share directly from other apps using the **[`touched` app](/guide/app)**—to prefill details and save in seconds.
 - **Grouped settings**: Clean mobile settings overview drilling into dedicated sub-pages for Profile & Tiers, Extension & Keys, Data & Protocol, and App & Account.
 
 ---
@@ -79,4 +81,4 @@ On **`/works/:id`**, the work header sits above switchable **Reviews** and **Pos
 
 - **Shareable Topics (`/t/:topicId`)**: Every custom topic has its own playlist-style page with an automatic safe cover collage, instant **List | Tier** view switching, and **Public**, **Unlisted**, or **Private** visibility.
 - **5-Tier Ranking Boards**: Drag and drop works across all five tiers for your whole library or any single topic, hover over covers to inspect notes and status, adjust cover size, and share clean read-only tier walls on desktop or mobile.
-- **Poster Studio (`/@handle/poster`)**: Export crisp high-resolution PNG posters of your rankings or collection, with safe blur or hide defaults for mature covers.
+- **Poster Studio (`/@handle/poster`)**: Export crisp high-resolution PNG posters of your rankings or collection with safe blur or hide defaults for mature covers; the **[`touched` app](/guide/app)** also handles complete local PNG export directly on your device without a server image proxy.
